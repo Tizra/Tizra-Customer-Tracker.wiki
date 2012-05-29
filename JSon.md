@@ -43,6 +43,9 @@ When a list is too long, it is paged. The following two items can be used to man
 * **limit**: number of items to include in a list result as a maximum.
 * **start**: zero-based starting item index of the list to return. (_i.e._ the first item is 0, the fourth item is 3).
 
+## paginated results
+List results all take the form of a hash with a `result` field containing an array of the results. If the list has been paginated, there will also be a `next` field. The contents of the `next` field are a relative URL of the next set of results for the query. The form of these URLs may change over time, and `next` will always contain the preferred url to get the rest of a query result.
+
 ## Operations
 
 All operations are relative to the site host name. This means that relative URLs can be used to access the staging or live version of a site as appropriate. Like links to graphics assets, this approach will not work on the small number of pages accessed via secure URLS.
