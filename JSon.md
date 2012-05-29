@@ -1,0 +1,168 @@
+# Tizra JSon Interface
+
+The Tizra Json interface allows a lot of information to be pulled from the Tizra system in Json format, for easy manipulation by browsers. The api is accessed from a site URL which may be the live site URL, or a Staging or Test site URL. In the case of published objects, the returned information will reflect the state of that object on the staging or live, as determined by the name of the server.
+
+This means that relative URLs can be used to fetch Json information relating to the the appropriate version of the site. There are a limited number of pages that are delivered by the secure server, and for which the page base URL will not be appropriate. For these pages javascript can be included on the page to set base URL using the Tizra macros, as described in the solution to [an old Tizra navigation link issue](Tizra/Tizra-Customer-Tracker/issues/24).
+
+## API description and version
+
+The API is self-describing, so that the version can be checked and code can behave appropriately. The version numbers use semantic versioning: 
+
+* Changes in the last digit reflect bug fixes, and should be compatible with no changes to correct client code. 
+
+* Changes in the second digit reflect upward-compatible changes or fixes, where old code should continue to work but changes _may_ be needed to take advantage of new features. 
+
+*Changes in the first digit imply larger changes that will require some re-work of client code.
+
+## API organization
+
+Query strings are used to select objects for information retrieval. The API currently is read-only, only returning information various objects in a Tizra site.
+
+### search parameters
+
+* **tizra-id**: The id for a tizra-managed object is represented by a short string of numbers and letters. These IDs are visible in the admin interface, and in exports from Tizra. 
+
+* **url-id**: This is the custom URL for an object, or alternatively the tizra-id of an object.
+
+* **db-id**: This is a number representing a Tizra object -- equivalent to the _tizra-id_, but sometimes convenient. Also displayed in the administrative interface.
+
+* **meta-type**: some queries can be limited by the meta-type of the object (objects with meta-types are content objects like pages, documents, excerpts, and offers, which are access-controlled and can be delivered directly to users). Some other objects, like Licenses, do not have meta-types and must be selected by other means.
+
+### Result Selection
+
+These parameters are used to limit the information returned either about a single object, or about each of the objects in a list. All Tizra objects are represented as hashes with fields. Objects with meta-types also have user-defined properties. The properties of an object are represented as a hash contained in the "props" field. Normally all properties for an object are returned, but the results can be limited to those contained in a specific list.
+
+* **fields**: By defaults, all results return all fields that exist for an object. This parameter allows limiting the results to named fields. This parameter takes a field to be displayed in the result as its value. The field can be repeated if more than one field should be included in the result, so that a query string like: `?fields=url-id&fields=tizra-id` would filter results to include only the custom URL and tizra-id.
+
+* **props**: This parameter can repeat in the same way as the `fields` parameter can, but it filters the items contained in the `props` field of the object. The props field will automatically be included if property filtering is on.
+
+### Paging parameters
+
+When a list is too long, it is paged. The following two items can be used to manually adjust list delivery if desired. Because of the need to prevent potential problems and manage performance, lists may be shorter than requested, even if additional items exist. It is not necessary to use these parameters or arithmetic to retrieve a list, since list results include a URL for the next chunk.
+
+* **limit**: number of items to include in a list result as a maximum.
+* **start**: zero-based starting item index of the list to return. (_i.e._ the first item is 0, the fourth item is 3).
+
+## Operations
+
+All operations are relative to the site host name. This means that relative URLs can be used to access the staging or live version of a site as appropriate. Like links to graphics assets, this approach will not work on the small number of pages accessed via secure URLS.
+
+* `/api/` This is the root operation, and returns a JSon description of the operations available on the site, and the parameters that can be passed to them.
+* `/api/query/` Looks up a particular object based on its `tizra-id`, `url-id` or `db-id`. If none of those are specified, but `meta-type` is specified, returns a list of all objects with the specified meta-type.
+* `/api/query/attachments` Looks up a particular object based on its `tizra-id`, `url-id` or `db-id`. returns a list of the attachments to this object.
+* `/api/query/excerpts` Looks up a particular object based on its `tizra-id`, `url-id` or `db-id`. returns a list of excerpts from this object. If no object is specified, returns a list of all excerpts on the entire site.
+* `/api/query/contents` Looks up a particular object based on its `tizra-id`, `url-id` or `db-id`. The object named should be a collection. Returns a list of the contents of this collection.
+* `/api/query/collections` returns a list of all collections on the site.
+* `/api/query/publications` returns a list of all publications ("Books") on the site.
+* `/api/query/logged-in-users` returns a list of all user accounts logged onto the site for this session, with their associated information.
+* `/api/query/licenses` returns a list of all active licenses for user accounts logged into the site for this session. This includes account and group information associated with each identity.
+
+
+```
+http://www.example.com/api/
+```
+will return a description of the methods allowed. This is in the form of a JSon record describing the URLS and parameters that make up the API, and the version of the API implemented by the server. 
+```
+{
+    "tizra-api-version": "1.0.0",
+    "href": "\/api\/",
+    "parameters": {
+        "tizra-id": {
+            "name": "tizra-id",
+            "description": "alphanumerical Tizra identifier for an object"
+        },
+        "url-id": {
+            "name": "url-id",
+            "description": "The url component for an object -- either a tizra-id, or the custom URL, if one exists."
+        },
+        "db-id": {
+            "name": "db-id",
+            "description": "numerical database id for a an object"
+        },
+        "props": {
+            "name": "props",
+            "description": "the names of any metadata properties to be included in the results.
+Names not listed here will not be included in the results."
+        },
+        "fields": {
+            "name": "fields",
+            "description": "the names of any top level fields to be included in the results.
+ Names not listed here will not be included in the results, except that if a props value is specified
+the props field will be included automatically."
+        },
+        "meta-type": {
+            "name": "meta-type",
+            "description": "The name of a Tizra meta type for objects."
+        },
+        "start": {
+            "name": "start",
+            "description": "Zero-based starting offset for results of a list query."
+        },
+        "limit": {
+            "name": "limit",
+            "description": "maximum number of items desired in a list result. Fewer results may
+be returned, even if more are available, to limit system resources used in satisfying a request."
+        }
+    },
+    "operations": [{
+        "href": "\/api\/query",
+        "operation": "query-object",
+        "params": ["tizra-id", "db-id", "props", "fields"],
+        "description": "query properties of a given object, specified by tizra-id or db-id, and
+filtered by 'props' (metadata properties) or 'fields' (system defined properties)"
+    },
+    {
+        "href": "\/api\/query\/attachments",
+        "operation": "attachments",
+        "params": ["tizra-id", "db-id", "props", "fields", "start", "limit"],
+        "description": "list the attachments of an object"
+    },
+    {
+        "href": "\/api\/query\/excerpts",
+        "operation": "excerpts",
+        "params": ["tizra-id", "db-id", "props", "fields", "start", "limit"],
+        "description": "list excerpts from this object"
+    },
+    {
+        "href": "\/api\/query\/contents",
+        "operation": "contents",
+        "params": ["tizra-id", "db-id", "props", "fields", "start", "limit"],
+        "description": "list the contents of an object (a collection)"
+    },
+    {
+        "operation": "query-by-type",
+        "params": ["meta-type"],
+        "description": "get a list of all objects with a specified meta type."
+    },
+    {
+        "operation": "collections",
+        "params": ["props", "fields", "start", "limit"],
+        "description": "get a list of all collections."
+    },
+    {
+        "operation": "publications",
+        "params": ["props", "fields", "start", "limit"],
+        "description": "get a list of all publications."
+    },
+    {
+        "operation": "excerpts",
+        "params": ["props", "fields", "start", "limit"],
+        "description": "get a list of all excerpts."
+    },
+    {
+        "operation": "licenses",
+        "params": ["start", "limit"],
+        "description": "get a list of all licenses for the current user."
+    },
+    {
+        "operation": "logged-in-users",
+        "params": ["start", "limit"],
+        "description": "get a list of all logins and licenses associated with the current session."
+    },
+    {
+        "operation": "licenses",
+        "params": ["start", "limit"],
+        "description": "get a list of all objects with a specified meta type."
+    }]
+}
+```
