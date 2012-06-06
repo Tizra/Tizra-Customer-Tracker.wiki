@@ -82,7 +82,7 @@ easy, and the URL is good for a reasonable period of time. Take the Unix time, d
 ### Calculating the validation key
 
 The complete validation URL (without any validation_key) is first constructed:
-````
+```
 http://amonline.trb.com/authcallback/10u3t4/internal?account_email=joe@foo.com&group_ids=attendeee;member&target=http://amonline.trb.org/&u_FirstName=Joe&u_LastName=RandomUser
 ```
 This should then be appended to the secret key, and the time code appended
@@ -96,7 +96,7 @@ calculated, and that digest is appended to the URL as the value of
 the validation_key, giving the result (code not accurate in this example):
 ```
 http://amonline.trb.com/authcallback/10u3t4/internal?account_email=joe@foo.com&group_ids=attendeee;member&target=http://amonline.trb.org/&u_FirstName=Joe&u_LastName=RandomUser&validation_key=75bd9486e54d36b7045513697e6080de
-````
+```
 The URL must be represented in UTF-8. (Default for Java, but apparently not for ASP.)
 
 The Tizra system will validate that the URL was correct by removing the
