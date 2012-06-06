@@ -112,3 +112,76 @@ The validation check is actually with a small window in the time code
 is too stale, the time calculations are in error, or the URL has been tampered with. In that case, the user will be presented with a Tizra login failure page, and will have a chance to log in again.
 
 If you wish the website to delegate all authentication to your servers, we need an https URL and sample login form, and we can deliver credentials to your server, and you can redirect to the site if they are in order. This last is a convenience to keep all login data in one place, but is not a requirement.
+
+The following Java class is one we use in testing the URLS:
+
+```
+
+import com.cubchicken.common.util.CryptUtils;
+
+/**
+ * 4995edcd5ed2dbc2d17e1c532068506e, 3694f7878ea9bc9262eaa0b4d0c564cc, cacef4a1fe723057c9b07da77acff3b1
+ */
+
+/**
+ * command line tool to test remote URLs by generating validation strings.
+ * 
+ * @author dgd
+ * 
+ */
+public class DateCode {
+
+	/**
+	 *
+	 */
+	private static final long TIME_VALIDITY_PERIOD = 1800000L;
+
+	public static void main(String[] args) {
+		if (args.length < 2) {
+			System.err.println("usage: DateCode <secret> <url> <time>? ");
+			System.exit(2);
+		}
+		java.util.Date now = new java.util.Date();
+		long time = now.getTime();
+		String key = args[0];
+		String UrlToHash = args[1];
+		if (args.length > 2) {
+			time = Integer.parseInt(args[2]);
+		}
+		calculateCode(time, key, UrlToHash);
+		calculateCode(time * TIME_VALIDITY_PERIOD, key, UrlToHash);
+	}
+
+	/**
+	 * @param time
+	 * @param key
+	 * @param UrlToHash
+	 */
+	protected static void calculateCode(long time, String key, String UrlToHash) {
+		System.out.println("raw time was: " + time);
+		System.out.println("truncated time was: " + Long.toString(time / TIME_VALIDITY_PERIOD));
+		System.out.println();
+		String hashme = key + UrlToHash + time / TIME_VALIDITY_PERIOD;
+		String md5Hex = CryptUtils.md5Hex(hashme);
+		System.out.println("\n----------\n");
+		System.out.println("Hashing string: " + hashme);
+		System.out.println("hash: " + md5Hex);
+		System.out.println();
+		System.out.println(UrlToHash + "&validation_key=" + md5Hex);
+		hashme = key + UrlToHash + ((time / TIME_VALIDITY_PERIOD) - 1);
+		md5Hex = CryptUtils.md5Hex(hashme);
+		System.out.println("\n----------\n");
+		System.out.println("Hashing string: " + hashme);
+		System.out.println("hash: " + md5Hex);
+		System.out.println("hash: " + md5Hex);
+		System.out.println(UrlToHash + "&validation_key=" + CryptUtils.md5Hex(hashme));
+		hashme = key + UrlToHash + ((time / TIME_VALIDITY_PERIOD) + 1);
+		md5Hex = CryptUtils.md5Hex(hashme);
+		System.out.println("\n----------\n");
+		System.out.println("Hashing string: " + hashme);
+		System.out.println("hash: " + md5Hex);
+		System.out.println();
+		System.out.println(UrlToHash + "&validation_key=" + CryptUtils.md5Hex(hashme));
+	}
+}
+```
