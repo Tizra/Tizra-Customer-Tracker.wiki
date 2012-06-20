@@ -6,7 +6,7 @@ A sampling URL looks just like the ones that the system provides for testing. So
 ```
 s23-test.tizrapublisher.com
 ```
-Then your sampling access to an excerpt with a URL `/Sample1` would look like this\
+Then your sampling access to an excerpt with a URL `/Sample1` would look like this:
 ```
 http://s23-test.tizrapublisher.com/Sample1
 ```
