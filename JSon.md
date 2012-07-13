@@ -18,7 +18,7 @@ The API is self-describing, so that the version can be checked and code can beha
 
 Query strings are used to select objects for information retrieval. The API currently is read-only, returning information about various objects in a Tizra site.
 
-### Field visibility
+### field visibility
 
 For security reasons, the Tizra API will not expose fields to JSon that are completely hidden from users, except for a few explicit exceptions (like the BypassToC field, which is non-sensitive, and useful for controlling displays and links). This prevents the inadvertent leakage of internal system information, and allows sites to include metadata that is not appropriate for end users to see. If such fields were available via JSon anyone could see them simply by reading the javascript for a page, and then issuing their own JSon calls.
 
