@@ -28,6 +28,8 @@ We've seen significant performance improvements by using JSon to fetch these lar
 
 To hide a property from visibility in list blocks you need to uncheck the "show to user" flag on the property. That will also hide the field from JSon (defeating the purpose). The way around this is to also make that field "Show in Search" which will add that field to the advanced search dialog (fine for an abstract, for instance).
 
+This was first implemented in the as a response to [User issue 79.](https://github.com/Tizra/Tizra-Customer-Tracker/issues/79).
+
 ### search parameters
 
 * **tizra-id**: The id for a tizra-managed object is represented by a short string of numbers and letters. These IDs are visible in the admin interface, and in exports from Tizra. 
