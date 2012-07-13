@@ -12,11 +12,21 @@ The API is self-describing, so that the version can be checked and code can beha
 
 * Changes in the second digit reflect upward-compatible changes or fixes, where old code should continue to work but changes _may_ be needed to take advantage of new features. 
 
-*Changes in the first digit imply larger changes that will require some re-work of client code.
+* Changes in the first digit imply larger changes that will require some re-work of client code.
 
 ## API organization
 
-Query strings are used to select objects for information retrieval. The API currently is read-only, only returning information various objects in a Tizra site.
+Query strings are used to select objects for information retrieval. The API currently is read-only, returning information about various objects in a Tizra site.
+
+### Field visibility
+
+For security reasons, the Tizra API will not expose fields to JSon that are completely hidden from users, except for a few explicit exceptions (like the BypassToC field, which is non-sensitive, and useful for controlling displays and links). This prevents the inadvertent leakage of internal system information, and allows sites to include metadata that is not appropriate for end users to see. If such fields were available via JSon anyone could see them simply by reading the javascript for a page, and then issuing their own JSon calls.
+
+However, it is often useful to hide a rarely used or very large field from list views and show it on demand when the user clicks on a link. The list view delivers all visible fields, leaving it to javascript and CSS to determine which fields are visible.
+
+We've seen significant performance improvements by using JSon to fetch these large or rarely-needed properties on demand when the user clicks. Once the Ajax delivery completes, the browser modifies the markup on the fly, and the user sees the information. With observed JSon response times under 50ms for a typical abstract, this performs really well!
+
+To hide a property from visibility in list blocks you need to uncheck the "show to user" flag on the property. That will also hide the field from JSon (defeating the purpose). The way around this is to also make that field "Show in Search" which will add that field to the advanced search dialog (fine for an abstract, for instance).
 
 ### search parameters
 
