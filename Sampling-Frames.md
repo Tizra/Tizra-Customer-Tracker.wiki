@@ -8,7 +8,7 @@ s23-test.tizrapublisher.com
 ```
 Then your sampling access to an excerpt with a URL `/Sample1` would look like this:
 ```
-http://s23-test.tizrapublisher.com/Sample1
+http://s23-sample.tizrapublisher.com/Sample1
 ```
 This will display using the simple zoom-mode browser, in image mode. If the user runs off the end of the excerpt, the *"contactUs"* page will be used instead of the traditional Tizra access denied page, with all of its offers, etc. 
 
@@ -18,7 +18,7 @@ The size of the graphic used in the embeddable browser depends on the size of th
 
 For example to get a half-sized page, you could use an URL like this
 ```
-http://s23-test.tizrapublisher.com/Sample1?zoomMode=0.5
+http://s23-sample.tizrapublisher.com/Sample1?zoomMode=0.5
 ```
 # example
 markup for the simplest widget might look like this:
