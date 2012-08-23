@@ -8,3 +8,10 @@ Describes the Tizra JSon data retrieval interfaces, which can be used by javascr
 
 ### [Sampling Frames](wiki/Sampling Frames)
 Describes a widget approach to making embedding Tizra sample content in other web pages.
+
+### [Customizing Tizra Forms](/wiki/Customizing-Tizra-forms)
+Describes pitfalls and issues if you want to replace a form that the Tizra server generates with one of your own.
+
+
+###[Email templating reference](wiki/Email-templates-reference)
+How to use Freemarker macros to customize Tizra-generated emails to you and to customers.
