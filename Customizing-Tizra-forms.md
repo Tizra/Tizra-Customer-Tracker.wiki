@@ -6,7 +6,7 @@ I think these are the places you can freely replace tizra-generated forms:
 This list is a work in progress, so if you are replacing other system forms, please let us know, so that the list can be updated, or we can offer a risk estimate and/or an alternative approach to replacing the form.
 
 ##What you *should not* customize by replacing the Tizra form
-I know that these are places where there are likely to be issues:
+Not using the form blocks for these forms may create *issues*:
 * Account update form
 * contactUs form
 * e-commerce form
@@ -14,14 +14,17 @@ I know that these are places where there are likely to be issues:
 * logout button
 * go to page "mini-form"
 
-"Issues" could be anything from "works perfectly today, but might not tomorrow", to "You'd probably never get it working properly even with weeks of effort". In particular, Tizra forms may include any or all of the following:
-* user feedback (which the form must process to prevent issues like this one)
-* pre-population of fields with values from the server (these may be from previous submissions or the result of queries in the Tizra databases)
+"Issues" could be anything from "works perfectly today, but might not tomorrow", to "You'd probably never get it working properly even with weeks of effort".
+
+In particular, Tizra forms may include any or all of the following:
+* user feedback. If a form block is not in place, to process server feedback (which is often done on a field-by-field basis) the feedback will show up in a big ugly default error list at the bottom of the page.
+* pre-population of fields with values from the server (these may be from previous submissions or the result of queries in the Tizra databases). Not pre-populating fields may require users to rekey information from previous forms, or overwrite already saved data with the blank values.
 * hidden fields, which may be:
 ** mandatory or optional
 ** may contain values that can only be correctly generated at the serve
 ** may change status from mandatory to forbidden at any time.
 ** whose content formats and legal values may change at any time.
+
 It is our job to make sure that we generate forms that will work when submitted to the server software that generated the forms, but except in a few cases, we cannot guarantee  that any particular markup will work in perpetuity.
 
 The same thing is true for markup and styles for pages like the dedicated reader -- there will a defined scope of customization in the final feature, and going beyond that means accepting the possibility that system change will affect the results in unpredictable ways.
