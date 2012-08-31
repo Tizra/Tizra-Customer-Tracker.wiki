@@ -1,1 +1,1 @@
-[[wiki/screen-capture.png]]
+[[screen-capture.png]]
