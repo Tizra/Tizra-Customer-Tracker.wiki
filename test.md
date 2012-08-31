@@ -1,0 +1,1 @@
+[[wiki/screen-capture.png]]
