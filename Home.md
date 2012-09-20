@@ -15,3 +15,6 @@ Describes pitfalls and issues if you want to replace a form that the Tizra serve
 
 ###[Email templating reference](wiki/Email-templates-reference)
 How to use Freemarker macros to customize Tizra-generated emails to you and to customers.
+
+###[Advanced user imports](wiki/Advanced-User-Import)
+How to upload lists of users and create accounts from them.
