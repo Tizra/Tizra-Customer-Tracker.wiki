@@ -52,20 +52,39 @@ This is the complicated part of the import process. processing codes are a space
 
 Sometimes an import will include extra "control" or "status" columns, or a set of columns (*e.g.* `product1` `product2` `product3`) that will end up as one Tizra list field -- this is especially true as user imports are often concerned with updating many user tags that determine group membership and thus access control rights. All columns will be included by the system during the import -- any unwanted columns can be deleted afterwards (manually).
 
-#### Processing codes: phase I
+#### Processing codes: phase I (Determining matching fields)
 
-Determining matching fields. The codes for all fields are scanned, and any fields marked `id` are used to match against pre-existing accounts. If 4 or fewer accounts match, one of them will be chosen for update, and the others will be deleted as duplicates. If more than 4 accounts match, that update record will be ignored.
+The codes for all fields are scanned, and any fields marked `id` are used to match against pre-existing accounts. If 4 or fewer accounts match, one of them will be chosen for update, and the others will be deleted as duplicates. If more than 4 accounts match, that update record will be ignored.
 
-#### Processing codes: phase II
+#### Processing codes: phase II (Data extraction)
 
-This phase extracts data fields from the input record. Fields (as always) are processed from left to right. The codes are processed from left to right as well. Codes that apply during this phase are:
+normalize and extract data fields from the input record, and specify how they should be used in updating its value. Fields (as always) are processed from left to right. The codes are processed from left to right as well. Codes that apply during this phase are:
 
-+ `spaced-list` for `-list` properties: this will convert all spaces to `;` allowing subsequent phases to process this as a list value. If semicolon is needed in a list value, it can be escaped as `%3B` (case matters!). Ignored on other property types.
-+ `comma-list` for `-list` properties: converts all `,` to ';'. Ignored on other property types.
 + `toupper` translates all characters to upper case.
 + `tolower` translates all characters to lower case.
 + `#value` sets a fixed value for the field (*e.g.* `#foo` would set the field's value to `foo`). Useful if you need to specify a constant value to import in the load definition itself.
-+ `value/value...` Any code with a `/` in it is taken as a specification of a list of results composed of values from other fields. So for instance a code like `Conference/Session` would prefix the value(s) of the `Conference` field to the value(s) of the `Session` field, and the results would be treated as the value of the field in question. `$` can be used as a shortcut name for the value(s) of the current field.
++ `value/value...` Any code with a `/` in it is taken as a specification of a list of results composed of values from other fields. **This means you can't use a `/` in any other kinds of processing code** For instance a code like `Conference/Session` would prefix the value(s) of the `Conference` field to the value(s) of the `Session` field, and the results would be treated as the value of the field in question. `$` can be used as a shortcut name for the value(s) of the current field.
 
+The following tags are special to list properties only. 
+
++ `spaced-list` will convert all spaces to `;` allowing subsequent phases to process this as a list value. If semicolon is needed in a list value, it can be escaped as `%3B` (case matters!). Ignored on other property types.
++ `comma-list` will convert all `,` to `;`. Ignored on other property types.
++ `add` will cause the values of this field to be added to the current value of the property instead of replacing its value.
++ `remove` will cause the current values of this field to be removed from the current value of the property instead of replacing its value.
+
+#### Processing codes: phase III (Special operations for user accounts)
+
+The following codes apply only to user accounts.
+
++ `add-user-tags` add the values of this list field to the user tags.
++ `set-user-tags` replace the current user tags with the value of this list field.
++ `delete-tag-prefix=something` remove all tags from the user that start with a given string. Note that this **cannot** include a `/` as noted above. The string cannot contain spaces either (as codes are separated by spaces).
++ `password` will set the password of the account to the value of the input. The field value will be set to a confirmation that the password was set, but the password will not be stored in plain text in the system.
++ `license.` codes starting with this string can create one license for an account, and set some of its properties. As each code can set only one license property, adding a license may take several import fields. These are the license codes:
+++ `license.model` This code will copy an existing license to the account, creating a new license. The field value must be the number of a license already in the system. If a `license.` This must be the first license code if a license is to be copied, as a new license will be created from scratch on processing any license code if this code has not already been processed.
+++ `license.start` This will set the start date for a given license from the value of the field.
+++ `license.end` This will set the end date for a given license from the value of the field.
+++ `license.controlled` This will set the product controlled by the license. The value of the field must be the TizraId of an object that the license is to apply to: Collection, Book, Excerpt, Static Page, whatever.
+++ `license.concurrency` will set the number of concurrent sessions allowed by the license.
 
 
