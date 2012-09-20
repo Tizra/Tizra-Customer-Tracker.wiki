@@ -80,11 +80,14 @@ The following codes apply only to user accounts.
 + `set-user-tags` replace the current user tags with the value of this list field.
 + `delete-tag-prefix=something` remove all tags from the user that start with a given string. Note that this **cannot** include a `/` as noted above. The string cannot contain spaces either (as codes are separated by spaces).
 + `password` will set the password of the account to the value of the input. The field value will be set to a confirmation that the password was set, but the password will not be stored in plain text in the system.
-+ `license.` codes starting with this string can create one license for an account, and set some of its properties. As each code can set only one license property, adding a license may take several import fields. These are the license codes:
-++ `license.model` This code will copy an existing license to the account, creating a new license. The field value must be the number of a license already in the system. If a `license.` This must be the first license code if a license is to be copied, as a new license will be created from scratch on processing any license code if this code has not already been processed.
-++ `license.start` This will set the start date for a given license from the value of the field.
-++ `license.end` This will set the end date for a given license from the value of the field.
-++ `license.controlled` This will set the product controlled by the license. The value of the field must be the TizraId of an object that the license is to apply to: Collection, Book, Excerpt, Static Page, whatever.
-++ `license.concurrency` will set the number of concurrent sessions allowed by the license.
 
+##### License codes.
+Codes starting with the string `license.` can be used create one new license for an account, and set some of its properties. As each code can sets one aspect of the license, adding a license that is not just a copy of an existing license will take several fields.
+
+These are the license processing codes:
++ `license.model` This code will copy an existing license to the account, creating a new license. The field value must be the number of a license already in the system. This must be the first license code if a license is to be copied, as a new license will be created from scratch on processing any other license code if `license.model` has not already been processed. The other `license.` codes can be used to adjust the properties of a copied license if desired.
++ `license.start` This will set the start date for a given license from the value of the field.
++ `license.end` This will set the end date for a given license from the value of the field.
++ `license.controlled` This will set the product controlled by the license. The value of the field must be the *TizraId* of an object that the license is to apply to. It can be any type of Tizra object: Collection, Book, Excerpt, Static Page, whatever.
++ `license.concurrency` will set the number of concurrent sessions allowed by the license.
 
