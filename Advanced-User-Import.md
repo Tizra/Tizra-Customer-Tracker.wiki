@@ -4,7 +4,7 @@ This feature allows the importation of a number of accounts for the access contr
 
 * The selection of one or more fields as matching fields to determine which existing account, if any, is to be processed;
 * updating of a field, replacing the value of the field with a new value;
-* updating of list fields (e.g. keyword lists), by adding, replacing, or deleting contents of the fields;
+* updating of list fields (*e.g.* keyword lists), by adding, replacing, or deleting contents of the fields;
 * normalizing values for a field by trimming whitespace, changing case, etc.
 
 Files to be imported must be tab-delimited files, with the same number of fields on each line. Any characters can be present in the files, and there is no way to enter a tab character as the value of a field. The downside of this is that you can't put a tab in a field, but the advantage is that the format is so simple that any system should be able to generate it. If you cut and paste from excel into a plain text document, this is the format that results, which is also convenient.
@@ -46,4 +46,23 @@ As the first step of the input process, a property will be created with that nam
 
 Data is stored in string form internally, so data will not be lost if you change the type of a property, but subsequent editing or use of those fields may be affected if the type definition has changed. A lot of overlap is possible, so `string-list` is interchangeable with `string` *except* when the string may contain a `;`.
 
-###Line 4: Processing codes
+### Line 4: Processing codes
+
+This is the complicated part of the import process. processing codes are a space-delimited set of strings denoting fairly simple operations to be applied to fields being imported. Each code will cause an effect to take place on a record, or a field value to be altered before import. Fields are processed in left-to-right order, in several phases.
+
+Sometimes an import will include extra "control" or "status" columns, or a set of columns (*e.g.* `product1` `product2` `product3`) that will end up as one Tizra list field -- this is especially true as user imports are often concerned with updating many user tags that determine group membership and thus access control rights. All columns will be included by the system during the import -- any unwanted columns can be deleted afterwards (manually).
+
+#### Processing codes: phase I
+
+Determining matching fields. The codes for all fields are scanned, and any fields marked `id` are used to match against pre-existing accounts. If 4 or fewer accounts match, one of them will be chosen for update, and the others will be deleted as duplicates. If more than 4 accounts match, that update record will be ignored.
+
+#### Processing codes: phase II
+
+This phase extracts data fields from the input record. Fields (as always) are processed from left to right. The codes are processed from left to right as well. Codes that apply during this phase are:
+
++ `spaced-list` for `-list` properties: this will convert all spaces to `;` allowing subsequent phases to process this as a list value. If semicolon is needed in a list value, it can be escaped as `%3B` (case matters!). Ignored on other property types.
++ `comma-list` for `-list` properties: converts all `,` to ';'. Ignored on other property types.
++ `toupper` translates all characters to upper case.
++ `tolower` translates all characters to lower case.
++ `#value`
+
