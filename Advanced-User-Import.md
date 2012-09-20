@@ -64,5 +64,8 @@ This phase extracts data fields from the input record. Fields (as always) are pr
 + `comma-list` for `-list` properties: converts all `,` to ';'. Ignored on other property types.
 + `toupper` translates all characters to upper case.
 + `tolower` translates all characters to lower case.
-+ `#value`
++ `#value` sets a fixed value for the field (*e.g.* `#foo` would set the field's value to `foo`). Useful if you need to specify a constant value to import in the load definition itself.
++ `value/value...` Any code with a `/` in it is taken as a specification of a list of results composed of values from other fields. So for instance a code like `Conference/Session` would prefix the value(s) of the `Conference` field to the value(s) of the `Session` field, and the results would be treated as the value of the field in question. `$` can be used as a shortcut name for the value(s) of the current field.
+
+
 
