@@ -1,0 +1,49 @@
+# Advanced User Import
+
+This feature allows the importation of a number of accounts for the access control system, and limited processing and updating of those fields as the records are imported. The operations that can be performed on each record are:
+
+* The selection of one or more fields as matching fields to determine which existing account, if any, is to be processed;
+* updating of a field, replacing the value of the field with a new value;
+* updating of list fields (e.g. keyword lists), by adding, replacing, or deleting contents of the fields;
+* normalizing values for a field by trimming whitespace, changing case, etc.
+
+Files to be imported must be tab-delimited files, with the same number of fields on each line. Any characters can be present in the files, and there is no way to enter a tab character as the value of a field. The downside of this is that you can't put a tab in a field, but the advantage is that the format is so simple that any system should be able to generate it. If you cut and paste from excel into a plain text document, this is the format that results, which is also convenient.
+
+The import process is controlled by another tab-delimited file with the same restrictions. This file contains the names of the columns in the import, the Tizra property types that should be used for each imported value, and any processing steps that should be applied to the values on import.
+
+##  User Import Format
+
+When the advanced user import format is enabled, there is a new advanced site property called `defaultUserImportFormat`. When this property is present, it holds a text value that will control the default settings for the user import process. This can be overridden for a particular import, but since most user import scenarios are repetitive, this removes a possible source of problems for normal production use of the import. The user import is activated by the `upload` button in the user administration area. When advanced imports are enabled, a dropdown in the upload dialog allows the selection of advanced import as an option. When selected the default import specification will be filled into the import field; another value can be pasted in if this import should use nonstandard specifications for some reason (such as an initial import, or some kind of special cleanup like the deletion or alteration of a set of accounts).
+
+I strongly recommend editing import definitions in Excel and then pasting them into the administrative interface as the last step, because it's hard to see the significant alignments of the tab fields in a text editor. This is especially true for complex imports as the import codes may become long in that case. It's best to set the excel cells as "text" cells, and to turn on wrapping, so that editing won't be painful.
+
+## The import definition
+
+The import definition is four lines (and might at some point be allowed as a header on the import file itself).
+### Line 1: Import type
+For account imports this is one word: `UserData`. Additional tab-delimited fields on this line are ignored as long as they are blank; additional values may be allowed later, but ignoring blank fields makes pasting from excel simple.
+### Line 2: Property names
+This line, and the following header lines specify the fields to be interpreted on import. The data file (and subsequent import definition lines) must have the same number of columns on every line.
+
+The values on this line are the names of the properties for the Tizra accounts. You should not put spaces in the property names (although it is allowed), as that will make some kinds of processing codes impossible to specify, as space is the main delimiter in the processing codes.
+
+The field name EmailAddress is special for user accounts, and will define the user account name. It is not checked syntactically, so it does not need to be an email address, but if it is not, system-generated mail will not work for that account.
+
+### Line 3: Property types
+These are the same as Tizra property types (there are actually a few additional ones that we don't currently show in the user interface. The types are:
+
++ `text` a long text field; Tizra 'Text' property
++ `html` a long text field with HTML editing; Tizra 'HTML' property
++ `string` a short text field; Tizra 'String' property
++ `keyword` a single keyword (matched as a whole); Tizra "Single Keyword" property
++ `integer` a whole number; Tizra "Number" property
++ `float` a number that may include fractional values; Tizra "Number with Decimals" property
++ `date` a date; Tizra "Date" property. The following formats are allowed:  `yyyy-MM-dd`, `yyyy/MM/dd`, `MM/dd/yyyy`, `MM-dd-yyyy`, `yyyyMMdd`, `yyyyMMddkkmmss`.
++ `boolean` a binary flag; Tizra "True/False" property
++ List values `keyword-list`, `string-list`, etc. adding -list to the name of any type other than `html` or `text` specifies a property that is a list of values of the specified type. `keyword-list` is one of the most common types in Tizra, as in user tags and AdminTags. `string-list` is the type used for things like the "Authors" field on books.
+
+As the first step of the input process, a property will be created with that name and type -- if the property already exists, the type of that property will be changed. The types of system properties can't be redefined -- attempts will be ignored.
+
+Data is stored in string form internally, so data will not be lost if you change the type of a property, but subsequent editing or use of those fields may be affected if the type definition has changed. A lot of overlap is possible, so `string-list` is interchangeable with `string` *except* when the string may contain a `;`.
+
+###Line 4: Processing codes
