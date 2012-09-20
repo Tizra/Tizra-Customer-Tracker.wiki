@@ -91,3 +91,15 @@ These are the license processing codes:
 + `license.controlled` This will set the product controlled by the license. The value of the field must be the *TizraId* of an object that the license is to apply to. It can be any type of Tizra object: Collection, Book, Excerpt, Static Page, whatever.
 + `license.concurrency` will set the number of concurrent sessions allowed by the license.
 
+### Advanced processing codes
+
+#### Conditional codes
+It is possible to make any code apply conditionally depending on the value of any field. This function is limited to making a code apply if a field is equal to a specific value, or if a field is not equal to a specific value. If the code in question is a Phase II code, being compared may be normalized depending on the order of fields and the other codes in the import.
+
+The conditional code is `when:fieldame=value:anothertag` or `when:fieldame!value:anothertag`.
+
+*fieldname* is the name of a field, and *value* is a literal string. If `$` is used as the *fieldname* the current field being processed is used. The *value* obviously cannot contain a `/`, or a space, but additionally cannot contain a `:` as that marks the end of the `when:` code prefix.
+
+##### deleting a record
+The code `delete` will cause the matching user to be deleted entirely from the system. It is most likely that this will be prefixed by a conditional code to check for a value, but could be used with a list of identifiers, for instance, to mass delete a list of users.
+
