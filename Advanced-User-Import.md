@@ -80,6 +80,10 @@ The following codes apply only to user accounts.
 + `set-user-tags` replace the current user tags with the value of this list field.
 + `delete-tag-prefix=something` remove all tags from the user that start with a given string. Note that this **cannot** include a `/` as noted above. The string cannot contain spaces either (as codes are separated by spaces).
 + `password` will set the password of the account to the value of the input. The field value will be set to a confirmation that the password was set, but the password will not be stored in plain text in the system.
++ `set-status=active` will mark the account as active.
++ `set-status=inactive` will mark the account as inactive.
++ `set-status=email-required` will mark the account as pending confirmation by email round trip.
++ `set-status=pending` will mark the account as pending activation, no confirmation required.
 
 ##### License codes.
 Codes starting with the string `license.` can be used create one new license for an account, and set some of its properties. As each code can sets one aspect of the license, adding a license that is not just a copy of an existing license will take several fields.
