@@ -70,3 +70,6 @@ The tizra-id is the database UID for any item in the Tizra system. So each recor
  I didn't really explain the e-commerce before. Here the object model in a (hopefully) simple paragraph. Capitalized words are objects in the system.
 
 A User gets access to an Object, because they have a License which links a (User,Object) pair to a Termsheet (a description of the access control rules that limit that User's access to that Object). A user gets a License in a few ways, but the in this case by making a purchase described by an Offer. An Offer specifies the Termsheet for the license the user will get once the offer is purchased (or accepted for free). That offer may be restricted to different user groups, etc. (It's also possible for people to get Licenses by being assigned one by an administrator, or based on their membership in a Group, as determined by a boolean test on the AdminTags associated with an account). 
+
+yes, we're literally pulling these components from our object models. That's why you may see other fields which you can ignore. The "props" section of Offers and Users is something that can be reconfigured at any time. Other fields are more wired into the system's workings. It's worth noting that tizra-ids are strings, and not numbers.
+ 
