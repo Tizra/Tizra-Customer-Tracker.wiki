@@ -4,25 +4,11 @@ The remote server will encrypt the connection using https and authenticate by me
 
 Messages are sent via POST to single service URL, and are in JSon format.
 
-
-## purchase
-```
-{     "event" : "purchase",
-      "tizra-id": "transactionId",
-      "user":    { ... as above ... },
-      "items" : [
-           {
-                  "offer": { ... as above ... },
-                  "license-id": integer
-           }, 
-           { other purchases in same transaction} ...
-      ]
-}
-```
-
+# Operations
 ## account property update
-```
+This is essentially a user record, with the field `event` added to it.
 
+```
 {
         "event": "account-update"
         "tizra-id":"Id of the account",
@@ -40,6 +26,30 @@ Messages are sent via POST to single service URL, and are in JSon format.
 }
 ```
 
+## purchase
+```
+{     "event" : "purchase",
+      "tizra-id": "transactionId",
+      "user":    { ... as in account-update minus the "event" field ... },
+      "items" : [
+           {
+                "offer":
+                        {  "tizra-id":"something",
+                           "email":"david.durand@tizra.com",
+                           "price": float,
+                           "currency-code": "USD",
+                           "props":{
+                                    "name": "product name",
+                                    ... perhaps others ...
+                         },
+                  "license-id": integer
+           }, 
+           { other purchases in same transaction} ...
+      ]
+}
+```
+
+# Operation responses
 HTTP response codes should be used to signal errors, according to the [standard](https://tools.ietf.org/html/rfc2616#section-10).
 
 Currently, the only codes that we will process are: 
@@ -60,4 +70,3 @@ The tizra-id is the database UID for any item in the Tizra system. So each recor
  I didn't really explain the e-commerce before. Here the object model in a (hopefully) simple paragraph. Capitalized words are objects in the system.
 
 A User gets access to an Object, because they have a License which links a (User,Object) pair to a Termsheet (a description of the access control rules that limit that User's access to that Object). A user gets a License in a few ways, but the in this case by making a purchase described by an Offer. An Offer specifies the Termsheet for the license the user will get once the offer is purchased (or accepted for free). That offer may be restricted to different user groups, etc. (It's also possible for people to get Licenses by being assigned one by an administrator, or based on their membership in a Group, as determined by a boolean test on the AdminTags associated with an account). 
-
