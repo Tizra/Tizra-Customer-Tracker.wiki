@@ -26,6 +26,28 @@ This is essentially a user record, with the field `event` added to it.
 }
 ```
 
+## create an account
+This is essentially identical to the update operation, but notes that that account did not 
+previously exist in the Tizra system.
+
+```
+{
+        "event": "account-create"
+        "tizra-id":"Id of the account",
+        "email":"some.user@some.server",
+        "props":{
+                "FirstName":"david",
+                "LastName":"durand",
+                "Some account property": "sub1;sub2;sub3",
+                ...
+         },
+         ... other properties, as system is extended.
+            Expect that other fields may show up here (generally you should ignore them,
+            and in any case do not count on their presence or meaning
+             unless they are documented.
+}
+```
+
 ## purchase
 ```
 {     "event" : "purchase",
