@@ -1,0 +1,61 @@
+Description of interface for updating a remote server on certain User Administration events.
+
+The remote server will encrypt the connection using https and authenticate by means of Client certificates. Basic authentication (acceptable over an encrypted, validated connection) can perhaps be added as an optional additional protection.
+
+Messages are sent via POST to single service URL, and are in JSon format.
+
+
+## purchase
+```
+{     "event" : "purchase",
+      "tizra-id": "transactionId",
+      "user":    { ... as above ... },
+      "items" : [
+           {
+                  "offer": { ... as above ... },
+                  "license-id": integer
+           }, 
+           { other purchases in same transaction} ...
+      ]
+}
+```
+
+## account property update
+```
+
+{
+        "event": "account-update"
+        "tizra-id":"Id of the account",
+        "email":"some.user@some.server",
+        "props":{
+                "FirstName":"david",
+                "LastName":"durand",
+                "Some account property": "sub1;sub2;sub3",
+                ...
+         },
+         ... other properties, as system is extended.
+            Expect that other fields may show up here (generally you should ignore them,
+            and in any case do not count on their presence or meaning
+             unless they are documented.
+}
+```
+
+HTTP response codes should be used to signal errors, according to the [standard](https://tools.ietf.org/html/rfc2616#section-10).
+
+Currently, the only codes that we will process are: 
+* `200` Success. The information will be marked as transmitted at the Tizra end, and the operation will not be retried.
+* `400` bad syntax. The request cannot even be parsed properly, and retrying won't help. This can be used for any non-retryable error. In general, 400 errors should be used when retrying won't help.
+* `403` bad semantics. The request is not valid, and retrying won't help.
+* `401` Additional authentication over the SSL channel may be supported at some point, and this is the only 401 code on which the Tizra server might retry an operation.
+* `503` or `500` or will indicate an operation
+failure, and the content of the message-body will be the error
+message. 500 should be used for errors when retrying may work at a later time.
+
+
+## A few preliminary notes on access control
+The tizra-id is the database UID for any item in the Tizra system. So each record or subrecord that has a tizra-id is an object on our database.
+
+ I didn't really explain the e-commerce before. Here the object model in a (hopefully) simple paragraph. Capitalized words are objects in the system.
+
+A User gets access to an Object, because they have a License which links a (User,Object) pair to a Termsheet (a description of the access control rules that limit that User's access to that Object). A user gets a License in a few ways, but the in this case by making a purchase described by an Offer. An Offer specifies the Termsheet for the license the user will get once the offer is purchased (or accepted for free). That offer may be restricted to different user groups, etc. (It's also possible for people to get Licenses by being assigned one by an administrator, or based on their membership in a Group, as determined by a boolean test on the AdminTags associated with an account). 
+
