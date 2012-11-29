@@ -9,7 +9,7 @@ Decribes some new features of the attachments uploader and manager.
 
 How to configure data entry for administrators, and also for end-user account properties that can be required on registration.
 
-### [[JSon]] Interface
+### [[JSon Interface]]
 
 Describes the Tizra JSon data retrieval interfaces, which can be used by javascript to implement complex features, and improve performance by incremental content delivery.
 
