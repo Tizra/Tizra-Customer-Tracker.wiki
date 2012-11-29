@@ -1,8 +1,8 @@
-### [URL-based SSO](URLValidation)
+### [URL-based SSO](wiki/URLValidation)
 
 Documents the techniques used to create secure URLs that update (and/or create) user accounts, and set their access privileges on the Tizra system. These urls can also log in a user and refer them to any page on a Tizra site. This provides a simple, but quite flexible, mechanism for sign-on integrations between Tizra sites and other web sites.
 
-### [New attachment features](New-attachment-features)
+### [New attachment features][New-attachment-features]
 Decribes some new features of the attachments uploader and manager.
 
 ### [New Properties settings (popups and more)](Value-Restrictions-on-Properties)
