@@ -32,5 +32,7 @@ If `Are values limited?` is set to `yes` then input values for this property wil
 
 In particular, making values limited means that the Tizra tag picker will not offer the "add tag" option, and drop down menus for `Single Keyword` properties will not include the `Enter Value` option.
 
+When this is set to false, use of values outside of the listed values will not cause any error indications in the administrative interface, and options will be provided to enter any non-listed values.
 
-When the this is set to false, 
+#### example controls:
+[[NewPickers.png]]
