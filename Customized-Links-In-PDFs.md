@@ -11,7 +11,7 @@ Links in the Tizra system are now divided into several types, depending on what 
 Tizra supports the following kinds of links:
 
 
-Default link-out target property: defaultLinkTarget
+Default link-out target property: `defaultLinkTarget`
 
 ```
 ability to set properties of specific URL links:
@@ -23,12 +23,14 @@ tizra-define-anchor:id (define a div overlaying the page, with a
 particular id.
 ```
 
-+ *Page references* are any internal links in a PDF, and they are treated as they always were: they navigate within the reader. Until the link upgrade, they were treated as URL links to the URL for the page.
-+ *Attachment references* are links that target a Tizra attachment. They are created by Acrobat links that specify a file top be opened. In the conversion from a file link to an attachment link, the filename found in the PDF is used as the name of the attachment -- minus any leading path components. The path information is eliminated as most applications use absolute file paths encumbered with extra levels of directory information. It is the publisher's job to make sure that any needed attachments are uploaded to the publication, or the links will return page not found.
-+ *URL references* are links that specify a URL as the destination. In Acrobat they are opened by an external web browser. In Tizra, they are normally rendered as inline links within the reader window.  Previous to the link upgrade, all relative URLs were treated as filenames (and turned into attachment links), because Microsoft word generates file links as URL links, while the destination of absolute URLs have remained as-is, navigating to their destinations in the reader's browser window. Because all portions of URL links are under the author's control, most of the extensions are in the processing of URL links.
++ **Page references** are any internal links in a PDF, and they are treated as they always were: they navigate within the reader. Until the link upgrade, they were treated as URL links to the URL for the page.
++ **Attachment references** are links that target a Tizra attachment. They are created by Acrobat links that specify a file top be opened. In the conversion from a file link to an attachment link, the filename found in the PDF is used as the name of the attachment -- minus any leading path components. The path information is eliminated as most applications use absolute file paths encumbered with extra levels of directory information. It is the publisher's job to make sure that any needed attachments are uploaded to the publication, or the links will return page not found.
++ **URL references** are links that specify a URL as the destination. In Acrobat they are opened by an external web browser. In Tizra, they are normally rendered as inline links within the reader window.  Previous to the link upgrade, all relative URLs were treated as filenames (and turned into attachment links), because Microsoft word generates file links as URL links, while the destination of absolute URLs have remained as-is, navigating to their destinations in the reader's browser window. Because all portions of URL links are under the author's control, most of the extensions are in the processing of URL links.
+
 ### _Coming soon_
-+ *Script links* are links that specify a javascript to be executed in the browser. They are drawn from the Acrobat script links that execute Adobe's dialect of Javascript within Acrobat. Because Acrobat scripts won't work in a browser, these links have traditionally been ignored. Soon there will be an option to preserve these links and place the javascript into the browser link for execution.
-+ *Anchors* are rectangular areas of a page with names. They can be targeted by other links, and highlight on arrival.
+
++ **Script links** are links that specify a javascript to be executed in the browser. They are drawn from the Acrobat script links that execute Adobe's dialect of Javascript within Acrobat. Because Acrobat scripts won't work in a browser, these links have traditionally been ignored. Soon there will be an option to preserve these links and place the javascript into the browser link for execution.
++ **Anchors** are rectangular areas of a page with names. They can be targeted by other links, and highlight on arrival.
 
 ## Link markup in the browser:
 
