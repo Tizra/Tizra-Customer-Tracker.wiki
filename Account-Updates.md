@@ -2,7 +2,7 @@ Description of interface for updating a remote server on certain User Administra
 
 The remote server will encrypt the connection using https and authenticate by means of Client certificates. Basic authentication (acceptable over an encrypted, validated connection) can perhaps be added as an optional additional protection.
 
-Messages are sent via POST to single service URL, and are in JSon format. The JSon formats described here are very similar to the [general Tizra JSon Interface](JSon).
+Messages are sent via PUT to single service URL, and are in JSon format. The JSon formats described here are very similar to the [general Tizra JSon Interface](JSon).
 
 # Operations
 ## account property update
