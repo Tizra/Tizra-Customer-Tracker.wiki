@@ -79,7 +79,7 @@ Currently, the only codes that we will process are:
 * `3XX` Redirects will not be accommodated for this interface, and will be treated as a fatal
 error and not retried.
 * `400` bad syntax. The request cannot even be parsed properly, and retrying won't help. This can be used for any non-retryable error. In general, 400 errors should be used when retrying won't help.
-* `403` bad semantics. The request is not valid, and retrying won't help.
+* `406` bad semantics. The request is not valid, and retrying won't help.
 * `401` Additional authentication over the SSL channel may be supported at some point, and this is the only 401 code on which the Tizra server might retry an operation.
 * `503` or `500` or will indicate an operation
 failure, and the content of the message-body will be the error
