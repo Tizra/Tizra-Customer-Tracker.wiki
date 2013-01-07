@@ -10,7 +10,7 @@ This is essentially a user record, with the field `event` added to it.
 
 ```
 {
-        "event": "account-update"
+        "event": "account-update",
         "tizra-id":"Id of the account",
         "email":"some.user@some.server",
         "props":{
@@ -32,7 +32,7 @@ previously exist in the Tizra system.
 
 ```
 {
-        "event": "account-create"
+        "event": "account-create",
         "tizra-id":"Id of the account",
         "email":"some.user@some.server",
         "props":{
