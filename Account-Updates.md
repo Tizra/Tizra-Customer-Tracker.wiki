@@ -51,20 +51,20 @@ previously exist in the Tizra system.
 ## purchase
 ```
 {     "event" : "purchase",
-      "tizra-id": "transactionId",
+      "orderId": "some string",
       "user":    { ... as in account-update minus the "event" field ... },
       "items" : [
-           {
-                "offer":
-                        {  "tizra-id":"something",
-                           "email":"david.durand@tizra.com",
-                           "price": float,
-                           "currency-code": "USD",
-                           "props":{
-                                    "name": "product name",
-                                    ... perhaps others ...
-                         },
-                  "license-id": integer
+           {   "item": { "tizra-id": "232kj",
+                          "product-code": "",
+                          "product-name": "",
+                          ....
+                          ....
+                       },
+                "offer-id": "tizra-id",
+                "price": float,
+                "currency-code": "USD",
+                "license-id": integer
+                  ... perhaps others ...
            }, 
            { other purchases in same transaction} ...
       ]
