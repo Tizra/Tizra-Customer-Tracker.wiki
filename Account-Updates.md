@@ -33,7 +33,7 @@ previously exist in the Tizra system.
 ```
 {
         "event": "account-create",
-        "tizra-id":"Id of the account",
+        "tizra-id": "Id of the account",
         "email":"some.user@some.server",
         "props":{
                 "FirstName":"david",
@@ -51,15 +51,16 @@ previously exist in the Tizra system.
 ## purchase
 ```
 {     "event" : "purchase",
-      "orderId": "some string",
+      "tizra-id": "some string",
       "user":    { ... as in account-update minus the "event" field ... },
       "items" : [
-           {   "item": { "tizra-id": "232kj",
-                          "product-code": "",
-                          "product-name": "",
-                          ....
-                          ....
-                       },
+           {   "tizra-id": "232kj",
+               "name": "",
+               "props": {
+                       "product-code": "",
+                       ... potentially other properties ...
+                },
+
                 "offer-id": "tizra-id",
                 "price": float,
                 "currency-code": "USD",
