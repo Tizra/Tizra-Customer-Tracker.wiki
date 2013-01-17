@@ -53,6 +53,8 @@ previously exist in the Tizra system.
 {     "event" : "purchase",
       "tizra-id": "some string",
       "user":    { ... as in account-update minus the "event" field ... },
+      "total": float,
+      "currency-code": "USD",
       "items" : [
            {   "tizra-id": "232kj",
                "name": "",
@@ -67,8 +69,11 @@ previously exist in the Tizra system.
                 "license-id": integer
                   ... perhaps others ...
            }, 
-           { other purchases in same transaction} ...
-      ]
+           { other purchases in same transaction} ...,
+           { If taxes were charged, they will be treated as special items, with the a unique name
+              and product code identifying the specific type of tax }
+
+      ],
 }
 ```
 
