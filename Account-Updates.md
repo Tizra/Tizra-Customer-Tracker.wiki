@@ -1,8 +1,25 @@
-Description of interface for updating a remote server on certain User Administration events.
+# Introduction to Tizra account event logging
 
-The remote server will encrypt the connection using https and authenticate by means of Client certificates. Basic authentication (acceptable over an encrypted, validated connection) can perhaps be added as an optional additional protection.
+The Acccount update interface allows a Tizra server to notify a customer system of certain events that take place on the Tizra server relating to user accounting and e-Commerce.
+
+This is based on encrypted connections from the Tizra server to a remote web server that accepts updates on Tizra server events. The Tizra server will post updates to the remote web server as needed. Events will be queued and reposted in case of errors until a retry limit is reached. The remote server will accept updates at a URL which will be configured into the Tizra web site.
 
 Messages are sent via PUT to single service URL, and are in JSon format. The JSon formats described here are very similar to the [general Tizra JSon Interface](JSon).
+
+## Authentication
+Authentication is automatic, using SSL client certificates. Tizra will provide the customer with an authorization root certificate. That certificate will be used to authenticate connections from the Tizra server when it needs to post an update. The Tizra server will present a valid Client Certificate as part of the SSL connection negotiation.
+
+This has the advantage that the authentication protocol is entirely built into the SSL layer, simplifying implementation at both ends.
+
+## Data model
+
+The following are a few notes on the data models that are behind Tizra commerce and that are realized in the JSon records.
+
+The tizra-id is the database UID for any item in the Tizra system. So each record or subrecord that has a tizra-id is an object on our database.
+
+A User gets access to an Object, because they have a License which links a (User,Object) pair to a Termsheet (a description of the access control rules that limit that User's access to that Object). A user gets a License in a few ways, but the in this case by making a purchase described by an Offer. An Offer specifies the Termsheet for the license the user will get once the offer is purchased (or accepted for free). That offer may be restricted to different user groups, etc. (It's also possible for people to get Licenses by being assigned one by an administrator, or based on their membership in a Group, as determined by a boolean test on the AdminTags associated with an account). 
+
+Tizra JSon records are built on a general data facility, and may expose additional fields not documented here. These extra fields may be ignored, and other extra fields may appear at a later time. The "props" section of Offers and Users holds properties defined in Tizra content management, and can be reconfigured at any time. Non-props fields are more wired into the system back end, and are less likely to change. It's worth noting that tizra-ids are strings, and not numbers.
 
 # Operations
 ## account property update
@@ -100,14 +117,3 @@ error and not retried.
 * `503` or `500` or will indicate an operation
 failure, and the content of the message-body will be the error
 message. 500 should be used for errors when retrying may work at a later time.
-
-
-## A few preliminary notes on access control
-The tizra-id is the database UID for any item in the Tizra system. So each record or subrecord that has a tizra-id is an object on our database.
-
- I didn't really explain the e-commerce before. Here the object model in a (hopefully) simple paragraph. Capitalized words are objects in the system.
-
-A User gets access to an Object, because they have a License which links a (User,Object) pair to a Termsheet (a description of the access control rules that limit that User's access to that Object). A user gets a License in a few ways, but the in this case by making a purchase described by an Offer. An Offer specifies the Termsheet for the license the user will get once the offer is purchased (or accepted for free). That offer may be restricted to different user groups, etc. (It's also possible for people to get Licenses by being assigned one by an administrator, or based on their membership in a Group, as determined by a boolean test on the AdminTags associated with an account). 
-
-yes, we're literally pulling these components from our object models. That's why you may see other fields which you can ignore. The "props" section of Offers and Users is something that can be reconfigured at any time. Other fields are more wired into the system's workings. It's worth noting that tizra-ids are strings, and not numbers.
- 
