@@ -77,6 +77,16 @@ previously exist in the Tizra system.
 }
 ```
 
+The purchase operation includes a product-code property in the item record. This is available for synchronization with the external agent's product-code database. The product code is filled in based on the Offer under which a purchase was made, or based on product that was purchased, in that order of priority. So if the Offer has a `productCode` property, that is the value that will be used in the purchase record. If the Offer does not have an associated `productCode` then the value of the `productCode` property on the purchased content will be used instead. If neither of these two properties are present, a unique tizra-assigned product code string will be used, composed of the TizraId of the item sold, a hyphen, and the TizraId of the offer.
+
+In planning a commerce integration with a separate data management engine, the first decision to be made is whether the Tizra product database is the authoritative source for product identities, or whether that is at the external database. Where the many offers or remixed products are being managed, we recommend that Tizra's database be the primary source for product identifiers. This is the easiest scenario:
+ * no `productCode` properties are defined
+ * Tizra will create identifiers for all distinct purchasable items.
+
+When Tizra is not controlling the identifiers, product codes should be used. If the terms of sale for each distinct unit of content are the same, product codes should be assigned to content. If the same content can be sold with different access control rules at different price points, or to different audiences at different price points, then the `productCode` should be attached to the various Offers.
+
+Because each purchase will have just one product code, care is required if you need to mix product codes on both Offers and on content.
+ 
 # Operation responses
 HTTP response codes should be used to signal errors, according to the [standard](https://tools.ietf.org/html/rfc2616#section-10).
 
