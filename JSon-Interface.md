@@ -1,4 +1,4 @@
-# Tizra JSon Interface
+# Tizra JSon GET Interface
 
 The Tizra Json interface allows a lot of information to be pulled from the Tizra system in Json format, for easy manipulation by browsers. The api is accessed from a site URL which may be the live site URL, or a Staging or Test site URL. In the case of published objects, the returned information will reflect the state of that object on the staging or live, as determined by the name of the server.
 
@@ -79,105 +79,113 @@ http://www.example.com/api/
 will return a description of the methods allowed. This is in the form of a JSon record describing the URLS and parameters that make up the API, and the version of the API implemented by the server. 
 ```
 {
-    "tizra-api-version": "1.0.0",
-    "href": "\/api\/",
-    "parameters": {
-        "tizra-id": {
-            "name": "tizra-id",
-            "description": "alphanumerical Tizra identifier for an object"
-        },
-        "url-id": {
-            "name": "url-id",
-            "description": "The url component for an object -- either a tizra-id, or the custom URL, if one exists."
-        },
-        "db-id": {
-            "name": "db-id",
-            "description": "numerical database id for a an object"
-        },
-        "props": {
-            "name": "props",
-            "description": "the names of any metadata properties to be included in the results.
-Names not listed here will not be included in the results."
-        },
-        "fields": {
-            "name": "fields",
-            "description": "the names of any top level fields to be included in the results.
- Names not listed here will not be included in the results, except that if a props value is specified
-the props field will be included automatically."
-        },
-        "meta-type": {
-            "name": "meta-type",
-            "description": "The name of a Tizra meta type for objects."
-        },
-        "start": {
-            "name": "start",
-            "description": "Zero-based starting offset for results of a list query."
-        },
-        "limit": {
-            "name": "limit",
-            "description": "maximum number of items desired in a list result. Fewer results may
-be returned, even if more are available, to limit system resources used in satisfying a request."
-        }
-    },
-    "operations": [{
-        "href": "\/api\/query",
-        "operation": "query-object",
-        "params": ["tizra-id", "db-id", "props", "fields"],
-        "description": "query properties of a given object, specified by tizra-id or db-id, and
-filtered by 'props' (metadata properties) or 'fields' (system defined properties)"
-    },
-    {
-        "href": "\/api\/query\/attachments",
-        "operation": "attachments",
-        "params": ["tizra-id", "db-id", "props", "fields", "start", "limit"],
-        "description": "list the attachments of an object"
-    },
-    {
-        "href": "\/api\/query\/excerpts",
-        "operation": "excerpts",
-        "params": ["tizra-id", "db-id", "props", "fields", "start", "limit"],
-        "description": "list excerpts from this object"
-    },
-    {
-        "href": "\/api\/query\/contents",
-        "operation": "contents",
-        "params": ["tizra-id", "db-id", "props", "fields", "start", "limit"],
-        "description": "list the contents of an object (a collection)"
-    },
-    {
-        "operation": "query-by-type",
-        "params": ["meta-type"],
-        "description": "get a list of all objects with a specified meta type."
-    },
-    {
-        "operation": "collections",
-        "params": ["props", "fields", "start", "limit"],
-        "description": "get a list of all collections."
-    },
-    {
-        "operation": "publications",
-        "params": ["props", "fields", "start", "limit"],
-        "description": "get a list of all publications."
-    },
-    {
-        "operation": "excerpts",
-        "params": ["props", "fields", "start", "limit"],
-        "description": "get a list of all excerpts."
-    },
-    {
-        "operation": "licenses",
-        "params": ["start", "limit"],
-        "description": "get a list of all licenses for the current user."
-    },
-    {
-        "operation": "logged-in-users",
-        "params": ["start", "limit"],
-        "description": "get a list of all logins and licenses associated with the current session."
-    },
-    {
-        "operation": "licenses",
-        "params": ["start", "limit"],
-        "description": "get a list of all objects with a specified meta type."
-    }]
+	"tizra-api-version": "1.1.0",
+	"href": "\/api\/",
+	"parameters": {
+		"descending": {
+			"name": "descending",
+			"repeatable": false,
+			"description": "boolean value as to direction of sort."
+		},
+		"start": {
+			"name": "start",
+			"description": "Zero-based starting offset for results of a list query."
+		},
+		"sort-prop": {
+			"name": "sort-prop",
+			"repeatable": false,
+			"description": "the name of a property to be used to sort the results."
+		},
+		"meta-type": {
+			"name": "meta-type",
+			"description": "The name of a Tizra meta type for objects."
+		},
+		"limit": {
+			"name": "limit",
+			"description": "maximum number of items desired in a list result. Fewer results may\nbe returned, even if more are available, to limit system resources used in satisfying a request."
+		},
+		"url-id": {
+			"name": "url-id",
+			"description": "The url component for an object -- either a tizra-id, or the custom URL, if one exists."
+		},
+		"fields": {
+			"name": "fields",
+			"repeatable": true,
+			"description": "the names of any top level fields to be included in the results.\n Names not listed here will not be included in the results, except that if a props value is specified\nthe props field will be included automatically."
+		},
+		"db-id": {
+			"name": "db-id",
+			"description": "numerical database id for a an object"
+		},
+		"tizra-id": {
+			"name": "tizra-id",
+			"description": "alphanumerical Tizra identifier for an object"
+		},
+		"props": {
+			"name": "props",
+			"repeatable": true,
+			"description": "the names of any metadata properties to be included in the results.\n Names not listed here will not be included in the results."
+		}
+	},
+	"operations": [{
+		"href": "\/api\/query",
+		"operation": "query-object",
+		"params": ["tizra-id", "db-id", "props", "fields"],
+		"description": "query properties of a given object, specified by tizra-id or db-id, and\nfiltered by 'props' (metadata properties) or 'fields' (system defined properties)"
+	},
+	{
+		"href": "\/api\/query\/attachments",
+		"operation": "attachments",
+		"params": ["tizra-id", "db-id", "start", "limit"],
+		"description": "list the attachments of an object"
+	},
+	{
+		"href": "\/api\/query\/excerpts",
+		"operation": "excerpts",
+		"params": ["tizra-id", "db-id", "props", "fields", "start", "limit"],
+		"description": "list excerpts from a given object"
+	},
+	{
+		"href": "\/api\/query\/contents",
+		"operation": "contents",
+		"params": ["tizra-id", "db-id", "props", "fields", "start", "limit", "sort-prop"],
+		"description": "list the contents of an object (a collection)"
+	},
+	{
+		"href": "\/api\/query\/",
+		"operation": "query-by-type",
+		"params": ["meta-type", "props", "fields", "start", "limit", "sort-prop"],
+		"description": "get a list of all objects with a specified meta type."
+	},
+	{
+		"href": "\/api\/query\/collections",
+		"operation": "collections",
+		"params": ["props", "fields", "start", "limit", "sort-prop"],
+		"description": "get a list of all collections."
+	},
+	{
+		"href": "\/api\/query\/publications",
+		"operation": "publications",
+		"params": ["props", "fields", "start", "limit", "sort-prop"],
+		"description": "get a list of all publications."
+	},
+	{
+		"href": "\/api\/query\/excerpts",
+		"operation": "excerpts",
+		"params": ["props", "fields", "start", "limit", "sort-prop"],
+		"description": "get a list of all excerpts."
+	},
+	{
+		"href": "\/api\/query\/logged-in-users",
+		"operation": "logged-in-users",
+		"params": ["start", "limit"],
+		"description": "get a list of all logged-in users associated with the current session."
+	},
+	{
+		"href": "\/api\/query\/licenses",
+		"operation": "licenses",
+		"params": ["start", "limit"],
+		"description": "get a list of all logged-in users associated with the current session, and all licenses those users hold, including group information."
+	}]
 }
 ```
