@@ -2,7 +2,7 @@
 
 The Tizra Json interface allows a lot of information to be pulled from the Tizra system in Json format, for easy manipulation by browsers. The api is accessed from a site URL which may be the live site URL, or a Staging or Test site URL. In the case of published objects, the returned information will reflect the state of that object on the staging or live, as determined by the name of the server.
 
-This means that relative URLs can be used to fetch Json information relating to the the appropriate version of the site. There are a limited number of pages that are delivered by the secure server, and for which the page base URL will not be appropriate. For these pages javascript can be included on the page to set base URL using the Tizra macros, as described in the solution to [an old Tizra navigation link issue](Tizra/Tizra-Customer-Tracker/issues/24).
+This means that relative URLs can be used to fetch Json information relating to the the appropriate version of the site. There are a limited number of pages that are delivered by the secure server, and for which the page base URL will not be appropriate. For these pages javascript can be included on the page to set base URL using the Tizra macros, as described in the solution to [an old Tizra navigation link issue](/Tizra/Tizra-Customer-Tracker/issues/24).
 
 ## API description and version
 
