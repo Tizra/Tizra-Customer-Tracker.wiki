@@ -4,7 +4,7 @@ The Acccount update interface allows a Tizra server to notify a customer system 
 
 This is based on encrypted connections from the Tizra server to a remote web server that accepts updates on Tizra server events. The Tizra server will post updates to the remote web server as needed. Events will be queued and reposted in case of errors until a retry limit is reached. The remote server will accept updates at a URL which will be configured into the Tizra web site.
 
-Messages are sent via PUT to single service URL, and are in JSon format. The JSon formats described here are very similar to the [general Tizra JSon Interface](JSon).
+Messages are sent via PUT to single service URL, and are in JSon format. The JSon formats described here are very similar to the [general Tizra JSon Interface](JSon Query Interface).
 
 ## Authentication
 Authentication is automatic, using SSL client certificates. Tizra will provide the customer with an authorization root certificate. That certificate will be used to authenticate connections from the Tizra server when it needs to post an update. The Tizra server will present a valid Client Certificate as part of the SSL connection negotiation.
