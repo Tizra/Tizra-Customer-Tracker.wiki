@@ -5,7 +5,7 @@ How to customize the Tizra reader.
 ### [[Sampling Frames]]
 Describes a widget approach to making embedding Tizra sample content in other web pages.
 
-### [[Customizing-Tizra-forms]]
+### [[Customizing Tizra forms]]
 Describes pitfalls and issues if you want to replace a form that the Tizra server generates with one of your own.
 
 ## Advanced (or new) administration features:
