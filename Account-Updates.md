@@ -44,7 +44,7 @@ This is essentially a user record, with the field `event` added to it.
 ```
 
 ## create an account
-This is essentially identical to the update operation, but notes that that account did not 
+This is essentially identical to the update operation, but notes that an  account did not 
 previously exist in the Tizra system.
 
 ```
