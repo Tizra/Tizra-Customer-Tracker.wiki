@@ -13,10 +13,10 @@ Describes a widget approach to making embedding Tizra sample content in other we
 Describes pitfalls and issues if you want to replace a form that the Tizra server generates with one of your own.
 
 ## Advanced (or new) administration features:
-### [[New attachment features]]
-Decribes some new features of the attachments uploader and manager.
+### [Advanced Attachments](New-attachment-features)
+Describes some new features of the attachments uploader and manager.
 
-### [New Properties settings (dropdowns, checkboxes and more)](wiki/Value-Restrictions-on-Properties)
+### [Advanced Properties settings (edit properties with dropdowns, checkboxes and more)](Value-Restrictions-on-Properties)
 
 How to configure data entry for administrators, and also for end-user account properties that can be required on registration.
 
@@ -28,7 +28,7 @@ How to use Freemarker macros to customize Tizra-generated emails to you and to c
 
 Describes the Tizra JSon data retrieval interfaces, which can be used by javascript to implement complex features, and improve performance by incremental content delivery.
 
-### [URL-based SSO](wiki/URLValidation)
+### [URL-based SSO](URLValidation)
 
 Documents the techniques used to create secure URLs that update (and/or create) user accounts, and set their access privileges on the Tizra system. These urls can also log in a user and refer them to any page on a Tizra site. This provides a simple, but quite flexible, mechanism for sign-on integrations between Tizra sites and other web sites.
 
@@ -36,5 +36,7 @@ Documents the techniques used to create secure URLs that update (and/or create) 
 How to upload lists of users and create accounts from them.
 
 ###[[Account Updates]]
+This is the first instance of a Tizra notification interface, which can securely post information in JSon format to a remote server when Tizra accounts are updated.
 
-This is the first instance of a Tizra notification interface, which can securely post information about Tizra account updates to a remote server.
+<!-- ###[Tizra WebDAV for programmers](WebDAV)
+A description of the details of using WebDAV to update a site. -->
