@@ -2,6 +2,10 @@
 ###[[Customizing New Reader]]
 How to customize the Tizra reader.
 
+###[[Customized Links In PDFs]]
+
+Describes how it's possible to customize some aspects of links (like whether they open a new window) by using special Tizra fragment-identifiers (URL hash-strings).
+
 ### [[Sampling Frames]]
 Describes a widget approach to making embedding Tizra sample content in other web pages.
 
