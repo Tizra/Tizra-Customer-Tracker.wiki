@@ -1,5 +1,5 @@
 ## Advanced customization
-###[[Customizing Tizra Reader](wiki/Customizing-New-Reader)
+###[Customizing Tizra Reader](wiki/Customizing-New-Reader)
 How to customize the Tizra reader.
 
 ###[[Customized Links In PDFs]]
