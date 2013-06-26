@@ -1,3 +1,15 @@
+## Newest Version
+
+We are beta-testing a new version of the reader. The experience is similar, but the default look is a little more streamlined. It also is able to send a lot less data for each page, so should be snappier.
+
+You can enable the beta reader for a design by defining a new `true/false` design property called `useBetaReader`. Any design that has that property and in which it is set to true, will use the new iteration of the reader.
+
+New features include lightboxes for linked content, so that you can have pop-up magnified illustrations and/or videos. We were also able to use some new features of jQuery Mobile, to simplify the page layout. We expect that these new features will let us offer some more ways to tailor the reader for customers who wish to do so.
+
+CSS customizations have changed a bit (and small changes may continue as we trim excess, and test on more platforms).
+
+Read about it at [Reader Beta].
+
 ## Adjusting properties
 
 This is preliminary, but the notes can help you get started tailoring the new reader.
