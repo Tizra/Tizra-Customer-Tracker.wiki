@@ -8,7 +8,7 @@ New features include lightboxes for linked content, so that you can have pop-up 
 
 CSS customizations have changed a bit (and small changes may continue as we trim excess, and test on more platforms).
 
-Read about it at [Reader_Beta].
+Read about it at [[Reader_Beta]].
 
 ## Adjusting properties
 
