@@ -4,6 +4,8 @@ The beta reader, like the earlier reader, uses jQuery mobile as its UI framework
 
 The new reader, unlike the previous version uses more jQM built-in widgets and less custom Javascript.
 
+Aside from a more modern version of the javascript framework, and a certain number of bugs squashed, the new reader has significant performance improvements due to greatly reduced data transmission. Link targets that can highlight regions on the page are now implemented. A new lightbox feature makes popup illustration expansion a snap -- and can be customized to create other kinds specialized presentations for other kinds of attachments like flash and HTML. The look, especially in the tables of contents, has been streamlined to be a bit more readable.
+
 #### To enable the beta reader
 
 create a new `true/false` design property called `useBetaReader`, and set it to true.
