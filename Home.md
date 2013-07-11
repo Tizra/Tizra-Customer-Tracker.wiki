@@ -1,6 +1,6 @@
 ## Advanced customization
 ###[Customizing Tizra Reader](wiki/Customizing-New-Reader)
-How to customize the Tizra reader. Read about the new beta reader [[Reader-Beta]]. Enable it for your staging site and see what it's like. (faster for one thing!).
+How to customize the Tizra reader. Also, read about the new beta reader [[Reader-Beta]]. Enable it for your staging site and see what it's like. (faster for one thing!).
 
 ###[[Customized Links In PDFs]]
 
