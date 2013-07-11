@@ -4,6 +4,10 @@ The beta reader, like the earlier reader, uses jQuery mobile as its UI framework
 
 The new reader, unlike the previous version uses more jQM built-in widgets and less custom Javascript.
 
+#### To enable the beta reader
+
+create a new `true/false` design property called `useBetaReader`, and set it to true.
+
 ##Downloads Panel
 
 The list of downloads now includes all attachments, including Free Attachments if there are any. The order of items is in terms of specificity and relevance, with content downloads, if present, taking first place. The contents of the downloads panel contain:
