@@ -72,7 +72,7 @@ All operations are relative to the site host name. This means that relative URLs
 * `/api/query/logged-in-users` returns a list of all user accounts logged onto the site for this session, with their associated information.
 * `/api/query/licenses` returns a list of all active licenses for user accounts logged into the site for this session. This includes account and group information associated with each identity.
 * `/api/query/match` returns a list of all objects with a certain meta-type, that match a particular value. Calls to match must specify the parameters `match-prop`, `match-value` and `meta-type`. The value of meta-type must be an exact match for the meta-type of the given object; being a supertype is not enough.
-
+* `/api/type-info` returns a record associating the name of each meta-type defined for the site with a map of the properties defined on that type, and their data types and indexing characteristics.
 
 ```
 http://www.example.com/api/
