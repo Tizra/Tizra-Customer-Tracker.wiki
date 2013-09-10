@@ -63,6 +63,7 @@ The following customizations are defined at this time:
 + **tizra-define-anchor:**  defines a new link destination on the page to be highlighted on arrival when the browser URL contains a matching fragmentID.
 + **tizra-page:** sets the type of this link to a page link, and specifies the page number within the current PDF.
 + **link-rel:** configures the html `rel` attribute for this link to a particular value. The value `lightbox`, for instance, will configure an image to appear in a popup lightbox window.
++ **link-title:** configures the html `title` attribute for this link to a particular value. This is used for accessibility access, and browser popup prompts when a link is rolled over. For `lightbox` links, the title is used to configure the caption for the popup window. As an attribute, titles are limited in length.
 
 Any remaining URL components are preserved intact (after the Tizra pieces are removed). So, for instance, a link to page 3, anchor "foo" could be made like this (in the pdf):
 ```
