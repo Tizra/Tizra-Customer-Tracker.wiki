@@ -72,6 +72,8 @@ All operations are relative to the site host name. This means that relative URLs
 * `/api/query/logged-in-users` returns a list of all user accounts logged onto the site for this session, with their associated information.
 * `/api/query/licenses` returns a list of all active licenses for user accounts logged into the site for this session. This includes account and group information associated with each identity.
 * `/api/query/match` returns a list of all objects with a certain meta-type, that match a particular value. Calls to match must specify the parameters `match-prop`, `match-value` and `meta-type`. The value of meta-type must be an exact match for the meta-type of the given object; being a supertype is not enough.
+* `/api/query/table-of-contents` returns a list of table of contents entries for a given object. If the extra parameter `link-excerpt-field` the value is regarded as the name of a property on the bookmark which should be used to fetch the `url-id` and `is-free` flag for that excerpt and add that information to the table of contents entry record.
+* `/api/query/search` runs a search for objects matching a given meta property with name given by the `field` parameter and value given by the `value` parameter.
 * `/api/type-info` returns a record associating the name of each meta-type defined for the site with a map of the properties defined on that type, and their data types and indexing characteristics. This a decent chunk of pretty static information and is probably better cached than repeatedly queried.
 
 ```
