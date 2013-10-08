@@ -13,7 +13,7 @@ Describes a widget approach to making embedding Tizra sample content in other we
 Describes pitfalls and issues if you want to replace a form that the Tizra server generates with one of your own.
 
 ## Advanced (or new) administration features:
-### [Advanced Attachments](New-attachment-features)
+### [Advanced Attachments](wiki/New-attachment-features)
 Describes some new features of the attachments uploader and manager.
 
 ### [Advanced Properties settings (edit properties with dropdowns, checkboxes and more)](Value-Restrictions-on-Properties)
