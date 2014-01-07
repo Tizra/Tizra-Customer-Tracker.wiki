@@ -1,4 +1,4 @@
-## Advanced customization
+# Advanced customization
 ###[Customizing Tizra Reader](wiki/Customizing-New-Reader)
 How to customize the Tizra reader. Also, read about the new beta reader [[Reader-Beta]]. Enable it for your staging site and see what it's like. (faster for one thing!).
 
@@ -16,14 +16,15 @@ Describes pitfalls and issues if you want to replace a form that the Tizra serve
 ### [Advanced Attachments](wiki/New-attachment-features)
 Describes some new features of the attachments uploader and manager.
 
-### [Advanced Properties settings (edit properties with dropdowns, checkboxes and more)](Value-Restrictions-on-Properties)
+### [Advanced Properties settings (edit properties with dropdowns, checkboxes and more)](wiki/Value-Restrictions-on-Properties)
 
 How to configure data entry for administrators, and also for end-user account properties that can be required on registration.
 
 ###[[Email templates reference]]
 How to use Freemarker macros to customize Tizra-generated emails to you and to customers.
 
-## For programmers and large sites
+# For programmers and large sites
+## Site building and scripting tools
 ### [[JSon Query Interface]]
 
 Describes the Tizra JSon data retrieval interfaces, which can be used by javascript to implement complex features, and improve performance by incremental content delivery.
@@ -40,3 +41,13 @@ This is the first instance of a Tizra notification interface, which can securely
 
 <!-- ###[Tizra WebDAV for programmers](WebDAV)
 A description of the details of using WebDAV to update a site. -->
+
+## Administrative APIs
+
+These APIs allow for advanced remote administration of Tizra sites, including updates, publication, etc.  Contact Tizra before using these interfaces to ensure that you receive appropriate support, and that you can be notified of any changes or adjustments to the APIs.
+
+### Information about the Tizra data model
+
+[Introduction to issues in document modeling with Tizra](wiki/document-modeling)
+
+
