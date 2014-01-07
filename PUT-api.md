@@ -16,4 +16,4 @@ As background, note that on a Tizra web site, Source files are accessed at URLs 
 
 A `PUT` operation to an object management url like `https://secure.agilepdf.com/admin-api/dfdfds/objects/3r3`  will set all the included metadata fields for a particular object directly, without the kind of matching that POST operations perform on the **operation** field.
 
-[See the `POST`][POST-api] description details.
+[See the `POST`](POST-api) description details.

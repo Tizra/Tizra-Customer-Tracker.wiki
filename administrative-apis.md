@@ -7,17 +7,17 @@ Tizra has adopted the use of JSon data formats for the transmission of informati
 This page attempts to give the context needed to understand and get started with the API. as well as the practival details (authentication) needed to use it. The actual calls are summarized here:
 
 
-* [getting content and status][GET-api]
-* [updating content directly][PUT-api]
-* [changing status, updating matching documents, etc.][POST-api]
+* [getting content and status](GET-api)
+* [updating content directly](PUT-api)
+* [changing status, updating matching documents, etc.](POST-api)
 
 # Information about the Tizra data model
 
 In managing publications in the Tizra system, there are many options for how to divide, aggregate, and tag data. Understanding the options is the best way to ensure that your efforts remain flexible, and that the results are maintainable. While you can orient yourself to the structure of the API without it, a basic undestanding of the Tizra data is a prerequisite to understanding the the specifics of the API operations.
 
-[Introduction to issues in document modeling with Tizra][document-modeling]
+[Introduction to issues in document modeling with Tizra](document-modeling)
 
-[Tizra objects are represented by hierarchical data records using JSon notation.][Tizra-data-records]
+[Tizra objects are represented by hierarchical data records using JSon notation.](Tizra-data-records)
 
 # General considerations on REST and Tizra APIs
 
@@ -33,7 +33,7 @@ HTTP `POST` is used for non-idempotent operations. These are operations that may
 
 2xx responses indicate success, 3xx redirects (which may not be supported by all clients]), 4xx responses indicate some form of error that cannot be retried, while 5xx errors indicate server problems that may be resolved at a later time, or an unexpected error such as a bug.
 
-[Full description of error and result returns can be found in the http response documentation][HTTP-status-conventions]
+[Full description of error and result returns can be found in the http response documentation](HTTP-status-conventions)
  
 ## API Versions and undocumented features
 A documented version of a Tizra JSon interface establishes a contract about information that is guaranteed to be provided or accepted (depending on the verb).A Tizra interface may provide additional fields or information, or accept additional options or information. Clients should not treat the delivery of extra information as an error, and may make use of it in any way. If your application *depends* on undocumented fields or operational options, you should make sure that the features in question will persist, and Tizra will commit to support of that feature by documenting the additional protocol elements.

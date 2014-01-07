@@ -42,7 +42,7 @@ This is the first instance of a Tizra notification interface, which can securely
 <!-- ###[Tizra WebDAV for programmers](WebDAV)
 A description of the details of using WebDAV to update a site. -->
 
-## Administrative APIs
+## [Administrative APIs](wiki/administrative-apis)
 
 These APIs allow for advanced remote administration of Tizra sites, including updates, publication, etc.  Contact Tizra before using these interfaces to ensure that you receive appropriate support, and that you can be notified of any changes or adjustments to the APIs.
 
