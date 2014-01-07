@@ -1,5 +1,7 @@
 # Advanced User Import
 
+**We are contemplating changes to this interface to make the metadata rewriting capabilities available for content as well as user accounts. Please contact us before starting to use this interface. **
+
 This feature allows the importation of a number of accounts for the access control system, and limited processing and updating of those fields as the records are imported. The operations that can be performed on each record are:
 
 * The selection of one or more fields as matching fields to determine which existing account, if any, is to be processed;
