@@ -20,6 +20,14 @@ Describes some new features of the attachments uploader and manager.
 
 How to configure data entry for administrators, and also for end-user account properties that can be required on registration.
 
+### [System Property overrides and *Automatic HTML <meta> tag generation*](wiki/Property-overrides)
+
+Change the definitions of system properties so that they automatically add metadata to the HTML head for your documents.
+
+This also allows you to apply the advanced property settings to system-defined tags like Title, Authors, AdminTags. For instance, you could restrict or pre-seed the vocabulary of document tags to make site management easier.
+
+Custom URLs are now handled as properties \[except that they are always the same in staging and live\], so you can use the filter to look up a URL while administering a site.
+
 ###[[Email templates reference]]
 How to use Freemarker macros to customize Tizra-generated emails to you and to customers.
 
