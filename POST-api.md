@@ -191,7 +191,7 @@ The operation field is mandatory.
 + **`name`** The filename of this file. If this name is changed the URL for subsequent updates will have to reflect the new name. The name will not be changed on any error return.
 + **`content-type`** sets the content type associated with the file, and that will be used when delivering it via HTTP.
 + **`sort-field`** set a value to be used in sorting the list of files. Files without a value for this field appear earlier in the list, and all files with a value for this are sorted by the unicode value of the string. Sort values may be discarded once the files have been reordered, as administrative users can manually rearrange file order -- however, even if the sort value is discarded the resulting file order will be preserved unless overriden.
-+**`purge-excerpts`** if true, existing excerpts for this document should be deleted before processing the bookmarks. This will remove licenses attached to the earlier excerpts, so should be done with some caution, but does provide a way to ensure that no excerpts will remain with the document that do _not_ correspond to table of contents entries.
++ **`purge-excerpts`** if true, existing excerpts for this document should be deleted before processing the bookmarks. This will remove licenses attached to the earlier excerpts, so should be done with some caution, but does provide a way to ensure that no excerpts will remain with the document that do _not_ correspond to table of contents entries.
 
 #### Props values for source files
 
