@@ -12,14 +12,10 @@ The first thing you'll notice about the change is the new editing links to the l
 
 If you edit the definition of a property, a new link `[remove override]` will appear next to the property, to allow you to revert to the system defaults. Abstract (and other HTML fields) present these options in a special entry immeidately below the entry box, just as they do for user-defined HTML properties.
 
-The new property dialog just has an extra field for the external names of the tags.
+The new property dialog just has an extra field for the external names of the tags:
 
 [[images/external-meta-dialog.png]]
 
-Here's an example of customizing a property in this way:
+If this external name definition were in  place the markup for the document head, might be similar to this:
 
-
-The property definition edit link is now present on many system properties, in case you have custom needs that 
-
- As for other fields, changing the data type may require republishing all affected documents for indexes and 
- Property overrides can also be removed if they have been p
+[[images/external-meta-tags.png]]
