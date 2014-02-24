@@ -8,6 +8,16 @@ It also includes a minor feature: you can select documents by Custom URL in the 
 
 The first thing you'll notice about the change is the new editing links to the left of some fields in the admin. Once you have edited a system property, there will an additional link allowing you to remove your overriding definition for that property. You can't delete system properties, however. Most of the time, you won't want to change the data type of a system field, but we expect that changing the sort order of system fields, adding prompts or restrictions 
 
+[[images/property-editing.png]]
+
+If you edit the definition of a property, a new link `[remove override]` will appear next to the property, to allow you to revert to the system defaults. Abstract (and other HTML fields) present these options in a special entry immeidately below the entry box, just as they do for user-defined HTML properties.
+
+The new property dialog just has an extra field for the external names of the tags.
+
+[[images/external-meta-dialog.png]]
+
+Here's an example of customizing a property in this way:
+
 
 The property definition edit link is now present on many system properties, in case you have custom needs that 
 
