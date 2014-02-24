@@ -20,7 +20,7 @@ Describes some new features of the attachments uploader and manager.
 
 How to configure data entry for administrators, and also for end-user account properties that can be required on registration.
 
-### [System Property overrides and *Automatic HTML <meta> tag generation*](wiki/Property-overrides)
+### [System Property overrides and *Automatic HTML \<meta\> tag generation*](wiki/Property-overrides)
 
 Change the definitions of system properties so that they automatically add metadata to the HTML head for your documents.
 
