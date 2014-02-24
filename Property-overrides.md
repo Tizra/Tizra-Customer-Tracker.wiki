@@ -18,4 +18,4 @@ The new property dialog just has an extra field for the external names of the ta
 
 If this external name definition were in  place the markup for the document head, might be similar to this:
 
-[[images/external-meta-tags.png]]
+[[images/meta-tags.png]]
