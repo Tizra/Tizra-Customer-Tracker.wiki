@@ -19,3 +19,5 @@ The new property dialog just has an extra field for the external names of the ta
 If this external name definition were in  place the markup for the document head, might be similar to this:
 
 [[images/meta-tags.png]]
+
+When generating metadata for individual pages, the metadata of excerpts that overlap the page will be added, if there are values for fields with external names. This can be useful for collections of articles with authorship different from the book as a whole, or to include chapter title information along with book-level information. This doesn't make much difference in the reader, but search engines like google get a simple text-only variant of a page when you let them into access-controlled content; and this can increase the relevance of the metadata delivered.
