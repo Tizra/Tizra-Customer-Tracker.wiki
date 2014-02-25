@@ -1,6 +1,6 @@
 This includes two major features:
  
-1. All properties now have an optional External Name. If present, the value of the field will be delivered along with site pages in a `<meta>` tag in the <head> of the HTML document. List-valued fields will create several `<meta>` tags, one for each value. Missing or blank values will not be included.
+1. All properties now have an optional External Name. If present, the value of the field will be delivered along with site pages in a `<meta>` tag in the `<head>` of the HTML document. List-valued fields will create several `<meta>` tags, one for each value. Missing or blank values will not be included.
 
 2. System-defined metadata properties can be overridden with new definitions. This means that you can set the new External name, control the sort order of Tizra's built-in properties, add value restrictions or requirements (see [Value-Restrictions-on-Properties]), or even change the data type of a field.
 
