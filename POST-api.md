@@ -121,6 +121,7 @@ Publishing or unpublishing a document is done by posting to the specific control
 + **`operation`** = "live". The resource in question will be published to the live site and the staging site.
 + **`operation`** = "staging". The resource in question will be published to the staging site only.
 + **`operation`** = "unpublish" The document will be unpublished from the live and staging versions of the site.
++ **`operation`** = "delete" The document will be completely deleted. This cannot be undone.
 + **`update-publish-date`** this boolean parameter specifies if the publishing dates should be updated when the publication takes place. Defaults to true if omitted.
 + **`metadata-only`** this boolean parameter specifies whether the publishing process should only include metadata, leaving all file and full-text content untouched. Allows for fast update of metadata without reprocessing and indexing an entire document. Defaults to false if omitted.
 

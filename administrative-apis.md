@@ -10,6 +10,7 @@ This page attempts to give the context needed to understand and get started with
 * [getting content and status](GET-api)
 * [updating content directly](PUT-api)
 * [changing status, updating matching documents, etc.](POST-api)
+* [deleting things](DELETE-api)
 
 # Information about the Tizra data model
 
