@@ -61,10 +61,6 @@ Just as the query API is located in the  `/api/` URL tree, the administrative AP
 
 [Administrative access to the query API](GET-api) is required to search [information about user accounts](Account-Updates) and will return additional information (_e.g._ about unpublished documents and non-user-visible properties of an object). 
 
-There is an additional query parameter allowed for administrative queries:
-
-+ **`pub-type`** indicates which state of a publication object should be accessed. The values `cms`, `staging`, and `live` are used to identify the state currently stored in the admin, the version published to the staging (preview) site, and the version published to the live site.
-
 ## Server names (Live, Staging, Content management)
 
 Every Tizra site has a published state with a custom hostname, like (http://abedemo.tizrapublisher.com/). Each site also has some system generated hostnames that are permanently available (indeed the public hostname is implemented by a `CNAME` DNS entry to one of these).
