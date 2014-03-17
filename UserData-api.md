@@ -64,7 +64,7 @@ The UserData meta-type can be used in the [[JSon Query Interface]], however [the
 ## Licenses
 
 A license record looks like this:
-
+```
 {
    "active": true, 
    "controlled": "hed", 
@@ -79,5 +79,5 @@ A license record looks like this:
        "start-date": null
    }
 }
-
-In case where you are examining a license to allow an external system to make an access control decision (as for an external resource), you should create a Tizra-local resource to represent the external resources and identify it by the `tizra-id` of that resource. Licenses on that resource will have `controlled` values containing that `tizra-id`.
+```
+In cases where you are examining a license to allow an external system to make an access control decision (as for an external resource), you should create a Tizra-local resource to represent the external resources and identify it by the `tizra-id` of that resource. Licenses on that resource will have `controlled` values containing that `tizra-id`.
