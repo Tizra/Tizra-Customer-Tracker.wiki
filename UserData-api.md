@@ -6,11 +6,11 @@ The MetaType for user information is `UserData`.
 
 Associated with a User is a list of the `Licenses` attached to that user that define the user's privileges and purchases.
 
-It is possible to directly fetch the information for a user by use of a `GET` operation on that user's management API URL. See [the `GET` API documentation for details](wiki/GET-api)
+It is possible to directly fetch the information for a user by use of a `GET` operation on that user's management API URL. See [the `GET` API documentation for details](GET-api)
 
 ## UserData Type
 
-Both user accounts and licenses can have associated properties which can be tailored as needed. These show up as the "props" field in the JSon record descriptions below. The basic types that you might be interested in using in this scenario are: keywormost useful data typs for use in access control are `keyword`, `boolean`, `integer`, `date`, or the associated list types: `keyword-list`, `boolean-list`, `integer-list`.  [more on Types](wiki/MetaTypes)
+Both user accounts and licenses can have associated properties which can be tailored as needed. These show up as the "props" field in the JSon record descriptions below. The most useful data types for use in access control are `keyword`, `boolean`, `integer`, `date`, or the associated list types: `keyword-list`, `boolean-list`, `integer-list`.  [more on Types](MetaTypes)
 
 A UserData record represents the identity of a user in the Tizra system. As always, Tizra JSon records may contain additional fields that are not described here -- additional fields can be safely ignored. In actual records, you will see some duplicate fields with slightly different names (included to support older uses of the JSon records).
 
@@ -45,7 +45,7 @@ Here's a typical example:
 }
 ```
 
-In this example, I've added an IsTeacher property with a boolean value to indicate whether the individual is a teacher. User groups in Tizra are based on the "AdminTags" property. The presence of a value in that keyword list indicates a property of the user in question. Instead of a boolean value keyword propety, we could instead add a "teacher" tag to this list, which would allow it to control group membership (and access control) directly.
+In this example, I've added an IsTeacher property with a boolean value to indicate whether the individual is a teacher. User groups in Tizra are based on the "AdminTags" property. The presence of a value in that keyword list indicates a property of the user in question. Instead of a boolean value keyword property, we could instead add a "teacher" tag to this list, which would allow it to control group membership (and access control) directly.
 
 As with publication updates each field or property is updated individually, (but all at once, even if it's a list); this means that adding a tag to a user must be done by first reading the current tags for the user, updating the list, and submitting the update.
 
@@ -80,4 +80,4 @@ A license record looks like this:
    }
 }
 
-In case where you are examining a license to allow an external system to make an access control decision (as for an external resource), you should create a Tizra-local resource to represent the external resources and indentify it by the `tizra-id` of that resource. Licenses on that resource will have `controlled` values containing that `tizra-id`.
+In case where you are examining a license to allow an external system to make an access control decision (as for an external resource), you should create a Tizra-local resource to represent the external resources and identify it by the `tizra-id` of that resource. Licenses on that resource will have `controlled` values containing that `tizra-id`.
