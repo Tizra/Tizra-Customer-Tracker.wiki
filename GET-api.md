@@ -6,6 +6,10 @@ The current use of the `GET` method for JSon data exchange is via a [JSon query 
 
 ## (Server): Administrative access (via the `/admin-api/site-id/query` version of the query interface)
 
+There is an additional query parameter allowed for administrative queries:
+
++ **`pub-type`** indicates which state of a publication object should be accessed. The values `cms`, `staging`, and `live` are used to identify the different states of a document, the one currently stored in the admin editing tools, the version published to the staging (preview) site, and the version published to the live site.
+
 The administrative version of the query interface produces a significant amount of additional information, including information about the MetaSource files that make up a document's content and attachments. These fields are "read-only," since source file information is updated separately.
 
 A document record with these additional fields would look like this:
