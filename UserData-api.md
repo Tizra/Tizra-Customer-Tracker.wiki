@@ -10,7 +10,7 @@ It is possible to directly fetch the information for a user by use of a `GET` op
 
 ## UserData Type
 
-Both user accounts and licenses can have associated properties which can be tailored as needed. These show up as the "props" field in the JSon record descriptions below. The most useful data types for use in access control are `keyword`, `boolean`, `integer`, `date`, or the associated list types: `keyword-list`, `boolean-list`, `integer-list`.  [more on Types](MetaTypes)
+Both user accounts and licenses can have associated properties which can be tailored as needed. These show up as the "props" field in the JSon record descriptions below. The most useful data types for use in access control are `keyword`, `boolean`, `integer`, `date`, or the associated list types: `keyword-list`, `boolean-list`, `integer-list`.  [more on Types](Meta-Types)
 
 A UserData record represents the identity of a user in the Tizra system. As always, Tizra JSon records may contain additional fields that are not described here -- additional fields can be safely ignored. In actual records, you will see some duplicate fields with slightly different names (included to support older uses of the JSon records).
 
