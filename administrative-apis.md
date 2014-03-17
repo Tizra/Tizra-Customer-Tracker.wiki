@@ -11,6 +11,7 @@ This page attempts to give the context needed to understand and get started with
 * [updating content directly](PUT-api)
 * [changing status, updating matching documents, etc.](POST-api)
 * [deleting things](DELETE-api)
+* [User Account Management] (UserData-api)
 
 # Information about the Tizra data model
 
@@ -56,7 +57,13 @@ The API token can be set in the Advanced Site properties tab of a site.
 
 # URLs
 
-Just as the query API is located in the  `/api/` URL tree, the administrative APIs are located in the `/admin-api/` URL tree. Each admin-api URL includes the site code of the site in question as part of the URL, _e.g._ `/admin-api/19gb/` 
+Just as the query API is located in the  `/api/` URL tree, the administrative APIs are located in the `/admin-api/` URL tree. Each admin-api URL includes the site code of the site in question as part of the URL, _e.g._ `/admin-api/19gb/`
+
+Administrative access to the query API is required to access [information about user accounts] and will return additional information (_e.g._ about unpublished documents and non-user-visible properties of an object). Access to this is via the admin-api root URL. _e.g._ `/admin-api/9p2/query`.
+
+There is an additional query parameter allowed for administrative queries:
+
++ **`pub-type`** indicates which state of a publication object should be accessed. The values `cms`, `staging`, and `live` are used to identify the state currently stored in the admin, the version published to the staging (preview) site, and the version published to the live site.
 
 ## Server names (Live, Staging, Content management)
 

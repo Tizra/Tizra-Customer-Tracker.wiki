@@ -1,22 +1,28 @@
 # `POST` operations
 
-## (Server): Creating a new Tizra object
+## (Server): Creating a new Tizra object or updating an existing one
 
-The Tizra server responds to `POST` messages, encoded in JSon, to create new documents. These are directed to the root of the object tree for the server, at a relative url of `objects`. Thus for an admin-api URL based at: `https://secure.agilepdf.com/admin-api/3h5u1u/`, `POST` requests to create a new object would be made to the URL `https://secure.agilepdf.com/admin-api/3h5u1u/objects`.
+The Tizra server responds to `POST` messages, encoded in JSon, to create or update documents. These `Post` requests can be directed to the management URL for a specific object, or to the *object root* URL. This is a well-known endpoint relative to the root of the API object tree for the server, at a relative url of `objects`. Thus for an admin-api URL based at: `https://secure.agilepdf.com/admin-api/3h5u1u/`, `POST` requests to create a new object would be made to the URL `https://secure.agilepdf.com/admin-api/3h5u1u/objects`.
 
-`POST` requests can also be used to update a document, if the final document to be updated may need to be matched for identity. The common case is where there is a field like ISBN or DOI that is a unique identifier for a Book, and a POST request should update the attributes of an existing document with that identifier, or create a new one.
+It is possible for one `POST` to specify multiple operations to be performed at the same endpoint. Such an operation is performed by posting a JSon Array instead of a JSon Object. The array is treated as a series of requests to be performed. Each request has the standard form, and is performed as if made individually on the same resource. Array requests are generally performed asynchronously, will callbacks made to the system-configured callback target.
 
-A post request specifies content to be updated, as well as information about how the content should be processed.
+`POST` requests to the management URL for an object will be directed at that object, if it exists, without any form of matching.
 
-A `POST` request contains the following fields:
+In many applications, the document to be updated will be identified by the metadata properties defined on the site, and the external system will not be using `tizra-id`s to manage the content. Typical fields like this would include ISBN or DOI. `POST` requests to the `/objects` URL can also be used to update a document, and will match against the database to find the document to update.
+
+Each request specifies an operation (the kind of update being requested), any options specifying how the operation should be performed, matching parameters if matching is required, as well as the content of the update.
+
+A `POST` request to an object management URL `/objects/id` (or the root URL  `/objects`)contains the following fields:
 
 + **`operation`** specifies what kind of resource creation request is desired:
-     + `update-only` specifies that the object should already exist, and it will be updated, or an error will be returned.
+     + `update` specifies that the object is to be updated. This operation will only work when invoked on the management URL for the specific object.
+     + `update-only` specifies that the object will be selected by matching the object should already exist, and it will be updated, or an error will be returned.
      + `update-add` specifies that an existing matching document should be updated, and if none exists, one should be created,
      + `id-update` specifies that the object should already exist, as in the `update-only` case, and that matching will be done on the `tizra-id`. This last operation is essentially the same as a `PUT` to the unique resource for an object.
 + **`match-props`** for any of the update operations, specifies that the object should be the _unique_ object that matches the values specified for a list of property names ("props" subfields).
 + **`delete-duplicate-limit`**  specifies a limit on the number of duplicate entries that should be removed if the match is not unique. If there is more than one match, and the number of matches exceeds this number the request will return an error and no update will be performed. If the number of duplicates is below this number all but one of them will deleted. The only time that the choice of which duplicate will survive is deterministic is when there is a tizra-id specified in the request record, and one of the results has that tizra-id.
 + **`data`** holds a Tizra resource record (as described below), or a list of such records.
+
 + **`status-callback-url`** If this request contains many items in its "data" field, a synchronous response may not be sensible. If a synchronous response cannot be provided, this URL will be used by the Server to post a completion result. If this is not provided, the requestor will not be directly notified of completion, though polling via the query interface will still be possible.
 
 So an example operation would be:
@@ -93,6 +99,7 @@ An example of a list operation would be something like this:
 }
 ```
 This would create two documents. In the case of a multiple document operation, the result might not be returned synchronously.
+
 ### `POST` document creation result records:
 
 The result of successfully creating or updating a document is a JSon Record:
@@ -114,7 +121,11 @@ header, and indicates the URL path representing the newly created document. It s
 
 The `web-dav` URL is the URL for the accessing the file content of the resource via WebDAV; alternate methods are described later in this document.
 
-## Resource Operatons (`POST` to a specfic resource URL returned on resource creation)
+### Updating content within a publication
+
+In addition to metadata records, each publication contains multiple `Sources`. These are areas within which files are stored, which are either deliverable verbatim (as "Attachments"), or are used in the publication process to create the pages of the document. The update of Sources and their file is described in [POST to update Sources and Files](wiki/POST-sources)
+
+## Resource Operations (`POST` to a specific resource URL returned on resource creation)
 
 Publishing or unpublishing a document is done by posting to the specific control URL for that document. All `POST`s to an object have an "operation" field, which specifies the operation to be performed, as follows:
 
@@ -141,103 +152,6 @@ or:
         "metadata-only": true
 }
 ```
-
-## `POST`: Updating Source information
-### File metadata
-
-Updates to the metadata associated with a file can be made by a JSon requests via `POST` to the management URL for the file. The URL for a file consists of the management URL for the source, followed by the filename (just the same as is used for a `GET`.
-
-A JSon update record for a file looks like the record describing a file, with an operation field. The following values are allowed for `operation`:
-
-+ **`update`** This value signifies that the information about the file should be updated.
-+ **`contents`** This value signifies that the metadata information about this file should be returned as a JSon record.
-
-An example JSon record including values for all fields that can currently be set would look like this:
-```
-{
-        "operation": "update",
-        "name": "newname.pdf",
-        "props": {
-                "test-prop": "test-value"
-        },
-        "content-type": "content-test/weird",
-        "pagination-info": {
-                "logical-pages": ["I", "ii", "iii", "iv", "1", "7", "8", "9"],
-                "toc-entries": [{
-                        "level": 0,
-                        "page-number": 1,
-                        "props": {},
-                        "proc-props": {},
-                        "logical-page": "I",
-                        "title": "Dumb bookmark 1",
-                        "is-displayed": true
-                }, {
-                        "level": 1,
-                        "page-number": 7,
-                        "props": {},
-                        "proc-props": {},
-                        "logical-page": "8",
-                        "title": "Stupid bookmark 2",
-                        "is-displayed": true
-                }]
-        }
-}
-
-```
-
-The operation field is mandatory.
-
-**All other** fields and subfields are **optional**.
-
-+ **`name`** The filename of this file. If this name is changed the URL for subsequent updates will have to reflect the new name. The name will not be changed on any error return.
-+ **`content-type`** sets the content type associated with the file, and that will be used when delivering it via HTTP.
-+ **`sort-field`** set a value to be used in sorting the list of files. Files without a value for this field appear earlier in the list, and all files with a value for this are sorted by the unicode value of the string. Sort values may be discarded once the files have been reordered, as administrative users can manually rearrange file order -- however, even if the sort value is discarded the resulting file order will be preserved unless overriden.
-+ **`purge-excerpts`** if true, existing excerpts for this document should be deleted before processing the bookmarks. This will remove licenses attached to the earlier excerpts, so should be done with some caution, but does provide a way to ensure that no excerpts will remain with the document that do _not_ correspond to table of contents entries.
-
-#### Props values for source files
-
-There are several properties defined on source files that affect system behavior:
-
-+ `isDownload` the value "true" specifies that the file should be delivered to a browser with the `Content-Disposition: attachment` header set. This requests that the file to be downloaded, rather than displayed in the browser directly. False will not specify the attachment option to `Content-disposition:`, but will still set the filename attribute on the `Content-Disposion:` header, which will ensure that a meaningful name is available to a browser performing a "save as".
-+ `DisplayName` the value of this is a string name that should be used in displaying links to this attachment in the Tizra reader interface.
-+ `isVisible` if "true" this file will be displayed in reader download lists; if "false", it will not.
-+ `isUrlName` if "true" The filename of this file will be rendered as a URL in the reader. With proper URL %-escaping, this URL can be an absolute URL for another site. While it is currently possible to store file content in a "URL file" this may not be supported in the future. ** check with Tizra before setting this value, as this mechanism make change.**
-
-File metadata updates can, however re-order files within a source (thus changing the rendering of the document by reordering pages in multiple PDF files). The default behavior stores files in chronological order of creation. Using `PUT` to update the contents of a file does not affect file ordering once a file has been created.
-### Pagination-info
-
-This sub-record includes information about pagination and tables of contents. This information initially determined automatically based on the contents of a PDF file, but can be explicitly managed after a file is created. It contains two parts:
-
-#### The `logical-pages` array
-
-This array of strings contains the logical page identifier for each page in the document. The logical pages specified in a PDF files will be used to initialize this array on initial file upload. Updates can be made, and will be used in all Tizra operations subsequently. The logical page numbers on table of contents entries are in fact redundant with this array, and they will probably be phased out over time.
-
-#### The `toc-entries` array
-This array lists the table of contents entries for pages in this file. The fields of a toc record are as follows:
-
-+ **`level`** Level of this toc entry within the toc hierarchy. 0-based. The system does not require that levels be contiguous (you can have a level 2 without a level 1), but this may lead to anomalies in automatic generation of Excerpts or premature cut-off of levels in short table of contents blocks.
-+ **`page-number`** The 1-based page number of this toc-entry in the book. It is not required that the order of pages match the order of ToC entries -- this can be useful to create ToC subsections to index Illustrations, and the like. However automatic Excerpt generation for such ToC entries may produce unusual results.
-+ **`logical-page`** The logical page identifier for the page this indexes. Redundant with the logical-pages array, and perhaps to be phased out over time.
-+ **`title`** The text for this ToC entry. May be any UTF-8 text. This can include HTML, and is rendered without HTML/XML escaping in page templates, so that characters like & should be properly escaped, if present.
-+ **`is-displayed`** Whether this table of contents entry will be displayed to users, or is just to be tracked by the system.
-+ **`props`** Properties for this table of contents entry. Properties are used as general metadata.
-+ **`proc-props`** Processing Properties for this table of contents entry. Processing properties are used to determine how a bookmark is processed. Often this takes the form of declaring a persistent relationship to another object in the system, like a Excerpt created based on the data in this bookmark.
-
-#### `proc-props` for toc entries
-
-The proc-props hash specifies aspects of how a bookmark is processed by the system. In particular, these properties can be used to control the creation and properties of Excerpts, based on metadata associated with the bookmark. Linkage of a toc-entry to an Excerpt is by means of an identifying property which must have an identical value on the Excerpt and the bookmark. Matching against an Excerpt property, or setting a value on an Excerpt will have no effect unless the property has been defined for the Excerpt metatype in the administrative UI.
-
- The following values can  be set in the `proc-props` map: 
-
-+ **`match-prop`** This string-valued property gives the name of the property that should be used to match this bookmark against Excerpts in the system. Most sites will have one property that they will use in all cases (holding some form of chapter ID). It is possible for different toc entries to match against Excerpts on different properties, but the need for this is likely to be uncommon.
-
-     The match is made against any Excerpts for the containing document, and is an exact string match. Tizra generally trims leading and trailing spaces, and these should not be used. The value matched is determined by the props value for that name. For instance a `match-prop=foo` for a bookmark with `props={"foo": "bar"}` would match to any Excerpts on the document with the value `bar` for its `foo` property.
-
-     If more than one matching Excerpt is found for a toc-entry being processed, the request will fail. If there is no matching entry (the typical case on a first-time upload of toc-entries), a new Excerpt will be created, and the match property will be added to that Excerpt.
-+ **`copy-props`** This boolean value determines if the *props* fields in the bookmark will be copied to the matched or newly created Excerpt. This need not be set to true even if a new Excerpt is being created: the relevant match-prop will be set on the Excerpt even if other properties are not to be copied in.
-+ **`range-expression`** The contents of this string will be set as the range-expression of the matched or created Excerpt. The syntax for range expressions is a comma-separated seqence of page ranges, where a page range can be a single page number, or a two pages separated by hyphens, representing an (inclusive range). For instance the value "1,3-4" would identify 3 pages of a document: 1, 3, and 4. While the administration interface can automatically attempt to deduce the pages covered by a toc-entry, direct setting is used in the API so that Excerpts associated with a Toc entry can include additional frontmatter and backmatter if necessary.
-+ **`auto-publish`** If this boolean property is true, the created except will have its "AutoPublishExcerpt" metadata property set to true, which will ensure that the Excerpt will be published whenever the document is published.
-
 
 # Callbacks
 

@@ -79,7 +79,8 @@ All operations are relative to the site host name. This means that relative URLs
 ```
 http://www.example.com/api/
 ```
-will return a description of the methods allowed. This is in the form of a JSon record describing the URLS and parameters that make up the API, and the version of the API implemented by the server. 
+will return a description of the methods allowed. This is in the form of a JSon record describing the URLS and parameters that make up the API, and the version of the API implemented by the server.
+
 ```
 {
 	"tizra-api-version": "1.1.0",

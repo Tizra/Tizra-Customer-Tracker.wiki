@@ -63,7 +63,11 @@ Extra information in this result includes the Sources in the document, along wit
 This example document has a custom URL containg a Unicode character `–` (which is %-encoded in UTF-8 as `%E2%80%93`).
 
 
-## (Server): Access to Source information for a document (via `GET`)
+## (Server): Access to Source information for a Tizra object (via `GET`)
+
+Tizra objects that may be accessed by management URLs include user accounts as well as publications.
+
+### Tizra Documents
 
 Given the `API URL` for a resource, the MetaSources in that object can be access by appending the name of that source as a path-component to the object URL. So, for instance, the `PdfSource` content for an object with a management URL like this: `https://secure.agilepdf.com/admin-api/3h5u1u/objects/11ax` could be accessed at URLs based on `https://secure.agilepdf.com/admin-api/3h5u1u/objects/11ax/PdfSource`.
 
@@ -115,8 +119,52 @@ Attachments have several properties (values in the `props` structure) that are m
 + `DisplayName` (if present and not blank) is the name that will be used as the content of a link anchor in the downloads list for a site rather than the filename.
 + `isDownload` determines whether attachment headers will be added to HTTP results for the delivery of a file, causing browsers to download it rather than to display in in a browser if possible.
 
-## (Server):  Access to Source contents (PDF files or attachments)
+#### (Server):  Access to Source contents (PDF files or attachments)
 
 Files within a source are keyed by their names. The name of a file can include `/` characters, so that packages of files corresponding to a portion of a web site can be put in place, with their relative URLs continuing to work properly. These slashes do _not_ correspond to directories on the server side, and it is not possible to get any kind of directory listings based on the internal slashes within file names.
 
-The `GET` operation on the a Source file's management URL will return the content, with content-type, content-disposition, etc. all set as approprige.
+The `GET` operation on the a Source file's management URL will return the content, with content-type, content-disposition, etc. all set as appropriate.
+
+### User accounts
+
+When a GET is performed on a management URL for a user account a description of that account is returned as a JSon record. This includes account status, any defined metadata for the account and so on. Accounts are treated as objects of meta-type `UserData`, but have some custom fields, just as offers and excerpts do. An example user record might be:
+
+```
+{
+    "email": "frosa@tizra.com", 
+    "meta-type": "UserData", 
+    "props": {
+        "AdminTags": [
+            "tizra.com", 
+            "blarg", 
+            "avectra", 
+            "sdfsdf", 
+            "code", 
+            "remote"
+        ], 
+        "City": [
+            "Providence"
+        ], 
+        "CountryCode": "PL", 
+        "Email": "", 
+        "EmailAddress": "", 
+        "FirstName": "david", 
+        "JobFunction": "232", 
+        "LastName": "testo", 
+        "Province": [], 
+        "SchoolDistrictOrg": "", 
+        "State": "", 
+        "Street": "9 Catalpa Road", 
+        "Street2": "", 
+        "Zip": "02906"
+    }, 
+    "tizra-id": "pfss", 
+    "url-id": "pfss", 
+    "user-status": 1, 
+    "user-status-description": "Active"
+}
+
+```
+Records returned by the system may include document-oriented information on publishing status, MetaSources, etc. These document-oriented aspects may have future applications in account management, but should be ignored at this time. The system man also return duplicate data with alternate field names (for compatibility). The response shown above includes only those fields whose use is both supported and preferred at this time.
+
+The account name appears as `email`; this reflects Tizra's preference for the use of email addresses as account names, but this is not a requirement imposed by the system. As shown, it is possible to configure a custom property to hold an email address if preferred.
