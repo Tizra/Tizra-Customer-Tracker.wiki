@@ -59,7 +59,7 @@ When updating a User account the `meta-data` property must be specified and equa
 
 ## Finding Users
 
-The UserData meta-type can be used in the [[JSon Query Interface]], however the secure variant of the query interface must be used, based at `/admin-api/site-id/query`, since user account data is privileged information. 
+The UserData meta-type can be used in the [[JSon Query Interface]], however [the secure variant of the query interface must be used](GET-api), based at `/admin-api/site-id/query`, since user account data is privileged information. 
 
 ## Licenses
 
