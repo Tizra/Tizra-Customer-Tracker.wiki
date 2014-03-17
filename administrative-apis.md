@@ -59,7 +59,7 @@ The API token can be set in the Advanced Site properties tab of a site.
 
 Just as the query API is located in the  `/api/` URL tree, the administrative APIs are located in the `/admin-api/` URL tree. Each admin-api URL includes the site code of the site in question as part of the URL, _e.g._ `/admin-api/19gb/`
 
-Administrative access to the query API is required to access [information about user accounts] and will return additional information (_e.g._ about unpublished documents and non-user-visible properties of an object). Access to this is via the admin-api root URL. _e.g._ `/admin-api/9p2/query`.
+[Administrative access to the query API](GET-api) is required to search [information about user accounts](Account-Updates) and will return additional information (_e.g._ about unpublished documents and non-user-visible properties of an object). 
 
 There is an additional query parameter allowed for administrative queries:
 
