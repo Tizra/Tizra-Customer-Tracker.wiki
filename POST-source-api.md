@@ -61,3 +61,5 @@ The files field can be updated by the following operations:
 
 + `add-update` This operation will go through each element of the `files` array and update or replace the earlier information for that file with the new information provided. Files are always identified by their `name`, which holds the URL of an externally stored resource, so updating a URL essentially always amounts to deleting the old URL, and creating a new one. It is not possible to delete a file by means of this operation.
 + `replace` This operation will update the files of a source to match the given list, deleting any other files that may be in the source.
+
+**Note:** neither `add-update`, nor `replace`, will delete any file content of a surviving file that has uploaded content already. Thus, you can use the replace operation to replace the metadata for a number of existing files, and to delete files not on the list, without having to re-upload the content of previously created files. The criterion for identity is the `name` of a file, which is its primary key within a source. This means that replace is safe to use to update a file list without requring the retransmission of all content. 
