@@ -1,12 +1,12 @@
 ## Introduction
 
-The beta reader, like the earlier reader, uses jQuery mobile as its UI framework. This gives a modern look, Ajax prefetching and page transitions that improve performance, and nice set of UI elements. It also imposes some limitations, so be sure that you read the jQuery Mobile documentation. Currently the beta reader uses version 1.3.1 of jQM, and version 1.9.1 of jQuery.
+The 2.0 reader, like the earlier reader, uses jQuery mobile as its UI framework. This gives a modern look, Ajax prefetching and page transitions that improve performance, and nice set of UI elements. It also imposes some limitations, so be sure that you read the jQuery Mobile documentation. Currently the reader uses version 1.3.1 of jQM, and version 1.9.1 of jQuery.
 
 The new reader, unlike the previous version uses more jQM built-in widgets and less custom Javascript.
 
 Aside from a more modern version of the javascript framework, and a certain number of bugs squashed, the new reader has significant performance improvements due to greatly reduced data transmission. Link targets that can highlight regions on the page are now implemented. A new lightbox feature makes popup illustration expansion a snap -- and can be customized to create other kinds specialized presentations for other kinds of attachments like flash and HTML. The look, especially in the tables of contents, has been streamlined to be a bit more readable.
 
-#### To enable the beta reader
+#### To enable the 2.0 reader
 
 create a new `true/false` design property called `useBetaReader`, and set it to true.
 
