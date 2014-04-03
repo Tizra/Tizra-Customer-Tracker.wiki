@@ -1,17 +1,17 @@
-# `POST`: Updating Source and File Metadata
+# `POST`: Updating Source File Metadata
 
 Each file in a publishing source is either an attachment (an HTTP resource, stored on the server with a content-type, just like any static file on a web server), or it's a source file for publication (the `PdfSource`) which is processed to produce the pages delivered for a document.
 
 The management URL for a source consists of the management URL for the document, followed by a path component naming the source, e.g.
 `/objects/id/PdfSource`.  The URL for a file consists of the management URL for the source, followed by the desired path for the file (just the same as is used for a `GET`. Publication sources should simply have a filename, but attachments may have multi-component path names, allowing the transparent storage and use of static HTML resources on a Tizra site.
 
-The [`PUT`](wiki/PUT-api) operation update the content of an attachment or publication file. `POST` operations to a file's management URL change the metadata for that file (filename path, content-type, whether it should be delivered as an attachment, etc.). Publication  sources support the same medata, but additional option control the publishing behavior of a publication resource (logical page numbering, table of contents organization,  automatic creation of excerpts, etc.)
+The [`PUT`](wiki/PUT-api) operation updates the content of an attachment or publication file. `POST` operations to a file's management URL change the metadata for that file (filename path, content-type, whether it should be delivered as an attachment, etc.). Publication  sources support the same medata, but additional option control the publishing behavior of a publication resource (logical page numbering, table of contents organization,  automatic creation of excerpts, etc.)
 
 ## update operation and JSon records
 A JSon update record for a file looks like the descriptive record returned for a file, with an operation field. The following values are allowed for `operation`:
 
 + **`update`** This value signifies that the information about the file should be updated.
-+ **`contents`** This value signifies that the metadata information about this file should be returned as a JSon record.
++ **`contents`** This value signifies that the JSon metadata record for this file should be returned as the body of the response.
 
 An example JSon record including values for all fields that can currently be set would look like this:
 ```
@@ -19,7 +19,11 @@ An example JSon record including values for all fields that can currently be set
         "operation": "update",
         "name": "newname.pdf",
         "props": {
-                "test-prop": "test-value"
+                "DisplayName": "This is a URL", 
+                "isDownload": "false", 
+                "isUrlName": "true", 
+                "isVisible": "true", 
+                "rel": "lightbox"
         },
         "content-type": "content-test/weird",
         "pagination-info": {
@@ -62,7 +66,7 @@ There are several properties defined on source files that affect system behavior
 + `isDownload` the value "true" specifies that the file should be delivered to a browser with the `Content-Disposition: attachment` header set. This requests that the file to be downloaded, rather than displayed in the browser directly. False will not specify the attachment option to `Content-disposition:`, but will still set the filename attribute on the `Content-Disposion:` header, which will ensure that a meaningful name is available to a browser performing a "save as".
 + `DisplayName` the value of this is a string name that should be used in displaying links to this attachment in the Tizra reader interface.
 + `isVisible` if "true" this file will be displayed in reader download lists; if "false", it will not.
-+ `isUrlName` if "true" The filename of this file will be rendered as a URL in the reader. With proper URL %-escaping, this URL can be an absolute URL for another site. While it is currently possible to store file content in a "URL file" this may not be supported in the future. ** check with Tizra before setting this value, as this mechanism make change.**
++ `isUrlName` if `true` The filename of this file will be rendered as a URL in the reader. With proper URL %-escaping, this URL can be an absolute URL for another site. While it is currently possible to store file content in a "URL file" this may not be supported in the future.
 
 File metadata updates can re-order files within a source (thus changing the rendering of the document from its publication source files). The default behavior stores files in chronological order of creation. Using `PUT` to update the contents of a file does not affect file ordering once a file has been created.
 

@@ -8,6 +8,10 @@ Described in [[POST-metaobject-api]].
 
 Decribed in [[POST-source-api]].
 
+## (Server) Updating Source File information for a document
+
+Decribed in [[POST-source-file-api]].
+
 # Callbacks
 
 ## `POST` (Client): status tracking 
