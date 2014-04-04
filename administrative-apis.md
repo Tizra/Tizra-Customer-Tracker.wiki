@@ -50,7 +50,7 @@ will work for the administrative API, this is supported to allow browser-side to
 and to accomodate use of the administrative version of the query API in a browser.
 
 Most remote agents will access the administrative APIs over a secure connection using a simple API token to authorize a JSon API call.
-The token is included in a custom Tizra-Authentication-Token header on each API. This method can only be used over a secure connection, and
+The token is included in a custom `Tizra-Authentication-Token` header on each API. This method can only be used over a secure connection, and
 provides security against traffic sniffing, though it does not protect against man in the middle attacks or DNS poisoning.
 
 The API token can be set in the Advanced Site properties tab of a site.
