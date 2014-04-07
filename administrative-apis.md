@@ -11,7 +11,8 @@ This page attempts to give the context needed to understand and get started with
 * [updating content directly](PUT-api)
 * [changing status, updating matching documents, etc.](POST-api)
 * [deleting things](DELETE-api)
-* [User Account Management] (UserData-api)
+* [User Account Management](UserData-api)
+* [How asynchronous request processing works](POST-asynch-api)
 
 # Information about the Tizra data model
 

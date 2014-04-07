@@ -2,7 +2,7 @@
 
 The Tizra server responds to `POST` messages, encoded in JSon, to create or update documents. These `Post` requests can be directed to the management URL for a specific object, or to the *object root* URL. This is a well-known endpoint relative to the root of the API object tree for the server, at a relative url of `objects`. Thus for an admin-api URL based at: `https://secure.agilepdf.com/admin-api/3h5u1u/`, `POST` requests to create a new object would be made to the URL `https://secure.agilepdf.com/admin-api/3h5u1u/objects`.
 
-It is possible for one `POST` to specify multiple operations to be performed at the same endpoint. Such an operation is performed by posting a JSon Array instead of a JSon Object. The array is treated as a series of requests to be performed. Each request has the standard form, and is performed as if made individually on the same resource. Array requests are generally performed asynchronously, will callbacks made to the system-configured callback target.
+It is possible for one `POST` to specify multiple operations to be performed at the same endpoint. Such an operation is performed by posting a JSon Array instead of a JSon Object. The array is treated as a series of requests to be performed. Each request has the standard form, and is performed as if made individually on the same resource. Array requests are generally performed asynchronously (see [[POST-asynch-api]]), will callbacks made to the system-configured callback target.
 
 `POST` requests to the management URL for an object will be directed at that object, if it exists, without any form of matching.
 
