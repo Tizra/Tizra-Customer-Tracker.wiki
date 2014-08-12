@@ -25,7 +25,8 @@ The addition of more attachment sources means that the design parameters used to
 + `downloadHeader` is still the main header for the download block (H2)
 + `pdfDownloadHeader` is the header for the list of all Excerpt downloads for the current publication.
 + `${sourceName}Header` Each type of attachment has its own default header and override parameter, for most sites these will be the `AttachmentsHeader` and `FreeAttachmentsHeader` Note the case and the lack of spaces.
-
++ `readerLogoLink` if defined, this design parameter contains the home page link that should be included in the reader header. The default value is "/" the site home page. If the link is to a page within the Tizra-hosted pages, you should treat it like other intra-site links and use a URL that does not specify the server name. This way the link will also work properly on the staging and test sites. Of course, this does not apply if the appropriate home page is hosted elsewhere.
+ 
 ## Customization
 Custom markup elements in the reader can now be uploaded and managed as files. If the customCSS design parameter is a file parameter, it will be linked and downloaded as images are. This improves browser rendering speed by taking advantage of the cache. It may also make for easier site development with web design tools that can override a particular style sheet file during editing.
 
