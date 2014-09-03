@@ -12,6 +12,10 @@ Decribed in [[POST-source-api]].
 
 Decribed in [[POST-source-file-api]].
 
+## (Server) Allocating and using Redemption Codes
+
+Described in [[Post-redemption-api]]
+
 # Callbacks
 
 ## `POST` (Client): status tracking 
