@@ -4,15 +4,15 @@ These APIs allow for advanced remote administration of Tizra sites, including up
 
 Tizra has adopted the use of JSon data formats for the transmission of information in our APIs. We lose a little bit in terms of XML tooling (most significantly the several XML schema languages that could be used). The tradeoff makes good sense given the overall gain in the simplicity of the programming at both ends, the widespread adoption of JSon in many places, as well as its inherent integration with browser technology.
 
-This page attempts to give the context needed to understand and get started with the API. as well as the practival details (authentication) needed to use it. The actual calls are summarized here:
+This page attempts to give the context needed to understand and get started with the API. as well as the practical details (authentication) needed to use it. The actual calls are summarized here:
 
 
-* [getting content and status](GET-api)
-* [updating content directly](PUT-api)
-* [changing status, updating matching documents, etc.](POST-api)
-* [deleting things](DELETE-api)
-* [User Account Management](UserData-api)
-* [How asynchronous request processing works](POST-asynch-api)
+* [getting content and status (GET-api)](GET-api)
+* [updating content directly (PUT-api)](PUT-api)
+* [changing status, updating matching documents, etc. (POST-api)](POST-api)
+* [deleting things (DELETE-api)](DELETE-api)
+* [User Account Management (UserData-api)](UserData-api)
+* [How asynchronous request processing works (POST-asynch-api)](POST-asynch-api)
 
 # Information about the Tizra data model
 

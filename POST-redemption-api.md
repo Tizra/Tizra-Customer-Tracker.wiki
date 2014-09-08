@@ -34,7 +34,7 @@ A redemption code is represented as a JSon Object which contains a subset of the
 
 ### Requesting redemption codes:
 
-A sample redemption code request might look like as follows:
+A simple redemption code request might look like as follows:
 
 ```
 {
@@ -52,3 +52,23 @@ The result is a JSON array of newly created codes:
 ```
 ["5416ab331fee496e", ...]
 ```
+
+A request that applies privileges to specific piece of content might look like this:
+
+```
+{
+	"access-type": "apply-offer-to-matching",
+	"batch": "test batch",
+	"number-of-codes": 10,
+	"search-specification" : {
+		"required": "ProductId:09238443"
+	}
+}
+```
+In this request,  we assume that the publisher is using a Tizra property, `ProductId`, to identify the publication asall or part part of a particular salable item managed in another system.
+
+The ability of a license to match more than one object when claimed means that there is a choice between using a collections to represent a multiple publication product, or simply having multiple publication match when the code is redeemed. These two options have different implications when site content changes.
+
+When a license is created it is a connection between a user account and a Tizra object (publication, Collection, etc.). That connection is made once. Later updates to the `ProductID` properties of publications will not affect past redemptions. This can be handy in the case of new editions, for instance.
+
+A license on a Tizra collection works the same way, but because the contents of the collection _can_ change over time, the specific documents licensed by a collection license may change over time, if the membership of the collection changes.
