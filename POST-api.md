@@ -14,7 +14,7 @@ Decribed in [[POST-source-file-api]].
 
 ## (Server) Allocating and using Redemption Codes
 
-Described in [[Post-redemption-api]]
+Described in [[POST-redemption-api]]
 
 # Callbacks
 
