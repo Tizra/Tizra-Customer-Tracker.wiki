@@ -37,7 +37,7 @@ A simple redemption code request might look like as follows:
 
 ```
 {
-	"access-type": "add-user-tag",
+	"action-type": "add-user-tag",
 	"batch": "test batch",
 	"number-of-codes": 10,
 	"user-tags": ["member", "institution"]
@@ -56,7 +56,7 @@ A request that applies privileges to specific piece of content might look like t
 
 ```
 {
-	"access-type": "apply-offer",
+	"action-type": "apply-offer",
         "access-control-id": "2dfe",
 	"batch": "test batch",
 	"number-of-codes": 10,
