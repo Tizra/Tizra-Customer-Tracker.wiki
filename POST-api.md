@@ -12,6 +12,10 @@ Decribed in [[POST-source-api]].
 
 Decribed in [[POST-source-file-api]].
 
+## (Server) Simple Tizra Authentication for an external site
+
+Decribed in [[POST-authentication-api]].
+
 ## (Server) Allocating and using Redemption Codes
 
 Described in [[POST-redemption-api]]

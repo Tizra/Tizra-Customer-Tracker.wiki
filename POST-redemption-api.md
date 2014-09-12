@@ -1,8 +1,6 @@
-## Using POST to create redemption codes
+## (Server) POST to create redemption codes
 
 Redemption codes have URLs that are based at `/admin-api/<site>/redemptions`
-
-**This is a description of a new facility, not yet available**
 
 To create a one or more redemption codes, you submit a POST operation, and the result will return the a JSON array of strings, each of which is a single code to be used to redeem content.
 
