@@ -58,7 +58,7 @@ A request that applies privileges to specific piece of content might look like t
         "access-control-id": "2dfe",
 	"batch": "test batch",
 	"number-of-codes": 10,
-	"search-specification" : {
+	"match-specification" : {
 		"required": "ProductId:09238443"
 	}
 }
