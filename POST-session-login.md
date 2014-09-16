@@ -11,9 +11,11 @@ A `POST` operation to the `/admin-api/<site-code>/session-login` will create the
          "FirstName": "David",
          "LastName": "Durand",
       },
+      "site-path": "URL path for site",
       licenses: [
           {
               "offer": "tizra-id",
+              "match-objects": true,
               "match-property": "prop-name",
               "match-values": [
                  "value1", "value2", ...
@@ -24,4 +26,14 @@ A `POST` operation to the `/admin-api/<site-code>/session-login` will create the
 }
 ```
 
-Fie
+This record can contain the following fields:
+
+* `user-name` an account name to be used for the virtual acccount associated with the session to be created.
+* `props` properties of the virtual account to be created for the session.
+* `site-path` if present, is a URL path to a page on the site to which the user should be redirected once they are logged in.
+* `licenses` an array of specifications of licenses to be created for the session. Each license specification is a map with the following fields:
+    * `offer` This field is mandatory and represents an offer describing rights that should be applied to the session.
+	* `match-objects` if this field is false or not present, the offer should be applied as-is, granting access to the object that owns it. If this field is present, and has the value true, the terms of the offer will be applied to all matching Tizra objects as determined by the `match-property` and `match-values` fields. 
+    * `match-property` The name of a Tizra property that should be used as a key to match values to determine access rights.
+    * `match-values`  If the value is an array, each item in it represents a value. Any Tizra object that matches any of these values, will get access.
+
