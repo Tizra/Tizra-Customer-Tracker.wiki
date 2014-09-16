@@ -13,7 +13,7 @@ This page attempts to give the context needed to understand and get started with
 * [deleting things (DELETE-api)](DELETE-api)
 * [User Account Management (UserData-api)](UserData-api)
 * [How asynchronous request processing works (POST-asynch-api)](POST-asynch-api)
-
+* [Session-based login (POST-session-login) **Unimplemented Draft**](POST-session-login)
 # Information about the Tizra data model
 
 In managing publications in the Tizra system, there are many options for how to divide, aggregate, and tag data. Understanding the options is the best way to ensure that your efforts remain flexible, and that the results are maintainable. While you can orient yourself to the structure of the API without it, a basic undestanding of the Tizra data is a prerequisite to understanding the the specifics of the API operations.
