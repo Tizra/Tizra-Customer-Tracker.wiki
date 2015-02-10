@@ -18,8 +18,6 @@ There is one special case: a two part query with a `propertyName` of `MetaType` 
 
 To search full text, rather than metadata you must use the pseudo-property `pageFullText`. This is normally present only on the hidden `Page` objects, but advanced site settings can be used so that Excerpts (or even books) will have a full text search field containing the entire text. This is generally useful for "article-style" searches of book chapters where page-level results are not desired.
 
-It is possible to do a "full-text-like" search in the values of a metadata property, rather than the usual literal match. This can be done by prefixing the `propertyName` with the string `(s)`.
-
 It is not currently possible to set the language of a search term, though this will change in the future.
 
 ### The `/api/search` operation
