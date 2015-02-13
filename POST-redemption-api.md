@@ -54,7 +54,7 @@ A request that applies privileges to specific piece of content might look like t
 
 ```
 {
-	"action-type": "apply-offer",
+	"action-type": "apply-offer-match",
         "access-control-id": "2dfe",
 	"batch": "test batch",
 	"number-of-codes": 10,
