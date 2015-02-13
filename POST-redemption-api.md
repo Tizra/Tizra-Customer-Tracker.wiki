@@ -59,7 +59,7 @@ A request that applies privileges to specific piece of content might look like t
 	"batch": "test batch",
 	"number-of-codes": 10,
 	"match-specification" : {
-		"required": "ProductId:09238443"
+		"required":  [ "ProductId:09238443" ]
 	}
 }
 ```
