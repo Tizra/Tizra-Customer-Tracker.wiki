@@ -1,6 +1,6 @@
 # `POST` operations
 
-## (Server) Creating or updating a document
+## (Server) Creating, updating or publishing a document
 
 Described in [[POST-metaobject-api]].
 
