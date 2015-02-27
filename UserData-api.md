@@ -55,7 +55,7 @@ The email field is the account name of the account. It need not be an email addr
 
 It is not currently possible to create User accounts using the API.
 
-When updating a User account the `meta-data` property must be specified and equal to `UserData`. It is not possible to change the username of an account,  or the `user-status` of the account via the API at this time, but all props, including `AdminTags` can be updated.
+When updating a User account the `meta-type` property must be specified and equal to `UserData`. It is not possible to change the username of an account,  or the `user-status` of the account via the API at this time, but all props, including `AdminTags` can be updated.
 
 ## Finding Users
 
