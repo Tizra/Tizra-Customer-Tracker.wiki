@@ -7,9 +7,7 @@ This is based on encrypted connections from the Tizra server to a remote web ser
 Messages are sent via PUT to single service URL, and are in JSon format. The JSon formats described here are very similar to the [general Tizra JSon Interface](JSon Query Interface).
 
 ## Authentication
-Authentication is automatic, using SSL client certificates. Tizra will provide the customer with an authorization root certificate. That certificate will be used to authenticate connections from the Tizra server when it needs to post an update. The Tizra server will present a valid Client Certificate as part of the SSL connection negotiation.
-
-This has the advantage that the authentication protocol is entirely built into the SSL layer, simplifying implementation at both ends.
+Authentication is via Tizra administrative API tokens.
 
 ## Data model
 
