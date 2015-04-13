@@ -215,6 +215,8 @@ will return a description of the methods allowed. This is in the form of a JSon 
             "operation": "publications", 
             "params": [
                 "meta-type", 
+                "props", 
+                "fields", 
                 "field", 
                 "value", 
                 "start", 
