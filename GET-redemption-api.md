@@ -27,6 +27,7 @@ a `GET` from a batch URL will return an array of records, each describing a code
 
 * `redeemed-users` A list of user-account names that have redeemed this code.
 * `used-date` The most recent date that this code was redeeemed.
+* `redemption-url` A URL to which a user can be directed and which will prompt for registration or login, on arrival.
 
 The `access-control-id` is may be returned as an integer or as a *tizra-id*. If the value is a string, it's a *tizra-id*. In either case, it identifies the offer describing the terms and content to be licensed to a claiming user, or the terms to be applied to matching content for the claiming user.
 
