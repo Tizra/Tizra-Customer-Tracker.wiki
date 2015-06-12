@@ -69,10 +69,10 @@ The following parameters are File Parameters. A File value cannot be overridden 
 
 + `readerLogo` _(text)_ Javascript source to be added to the reader view. Please read about configuring the reader before using. Macro substitution is done within the Javascript.
 
++ `alwaysUsePageImages` If set to true, the system will refuse to deliver page PDF files to any browser other than iOS. Exception is currently made for iOS on devices as a way to support pinch-to-zoom. If you are logged in as a Tizra administrator you will still be able to download a single-page PDF, for debugging purposes.
+
 ### Legacy parameters
 
 +`supportOldMarkup` generate tags corresponding to Tizra V1.0. Default `true` (for compatibility), but we set it to `false` for all new sites. `true` is the recommended value.
 
 + `useNewAttachmentLists` enables better lists of attachments, for sites that still have `supportOldMarkup` set to `true`. Does nothing for other sites.
-
-+ `alwaysUsePageImages` This parameter is in transition and may be eliminated.
