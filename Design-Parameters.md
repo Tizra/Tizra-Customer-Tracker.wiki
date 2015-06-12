@@ -1,0 +1,78 @@
+# Design Parameters
+
+Design parameters can be used to hold information for customizing a design more easily. There are also special parameters that control what version of the Reader will be used, customize its display, and affect other features of a Tizra site.
+
+
+## Controlling design parameters
+
+Design parameters have always been associated with a site design, allowing settings to be tested on staging before deployment to live. However, it was not possible to override these parameters on a title-by-title basis, or to set them to special values for other content, like Static Pages.
+
+There are now more options for controlling design parameters for a site, or portions of a site, which include checking for properties with the same name, and using their values as overrides, if found. The following list describes the checks performed, ordered from highest to lowest priority:
+
++ **User override** If the user account has a property defined with the same name, with a non-blank value, that property value will be used. This is designed to allow customization of a design based on the logged-in account, typically used for instititutional customers.
+
++ **Object override** If the currently displayed object has a non-blank value for the property, it will be used. 
+
++ **Normal design parameter** The property is exists in the design, and the value defined there is used (whether or not it is blank).
+
++ **Site level default** If you need to enable a site-wide default setting, Tizra can enable this as an advanced property setting. 
+
+### Advanced site properties
+
+Over time we will be making many existing advanced site properties into design properties wherever it makes sense, as existing settings will be preserved, but new override capabilities will be added.
+
+### The Main object for a pages
+
+Tizra has a concept of the *current object* for each distinct URL on a site. This is either the site itself, or the Tizra object named in the URL, but if there is no such object, advanced site properties will still be checked.
+
+So if you wanted to control the page thumbnail feature on a document-by-document basis, you would create a new document property `UseThumbnailBrowser` -- defining it as a `true/false` property (just as you would have defined the design parameter). Setting this property to true, would enable the Browser, and setting it to false would disable it.
+
+## List of Special Design Parameters
+
+Some of these are described in more detail elsewhere, but this list is intended to summarize what parameters exist in a single place:
+
++ `siteFavicon` _(string)_ URL of favicon to use for the site. Defaults to `/aa_images/favicon.ico`.
+
++ `enableReadSpeaker` _(true/false)_ Determines whether ReadSpeaker text reading should be used. (The ReadSpeaker feature requires a paid vendor agreement, and additional configuration). Default `false`.
+
++ `tizraMobileBrowserMatch` _(string)_ Regular expression used to match browser strings to determine if the mobile version of the reader should be used on that browser. This is a Java regular expression. The default value is ` ".*(iPad|iPhone|Android|iPod|Silk).*"`
+
++ `defaultLinkTarget` _(string)_ Value of the link target attribute to be used for content links that do not have one specified in the source document. Defaults to `_self`
+
++ `readerCSS` _(text)_ CSS source to be added to the reader view. Please read about configuring the reader before using. Macro substitution is done within the CSS.
+
++ `readerLogoLink` _(text)_ URL to be used in the href of the link from the Logo in the default reader header. Defaults to `/` (site home page).
+
++ `useBetaReader` _(true/false)_ Should the current production version of the reader be used, or the original version? Default `false`. (for compatibility, but we set to true for all new sites)
+
++ `UseThumbnailBrowser` _(true/false)_ Should page thumbnails should appear across the bottom of the reader for orientation and navigation. Default `false` (for compatibility; we recommend their use).
+
++ `enableAddThis` _(true/false)_ Should the AddThis social media plugin be active on reader pages. Default: `true`.
+
++ `EnableNewReader` _(true/false)_ Should the Tizra reader be active for the site? (At this point very few sites attempt to create their own readers). Default `false`.
+
++ `downloadHeader` _(string)_ The content of the header tag for the entire downloads area. Defaults to `${document name} resources`.
+
++ `pdfDownloadHeader` _(string)_ The header that should be put above Excerpt downloads if enabled and present for a document. Default: `All section downloads (PDF)`
+
++ `AttachmentsHeader`, `FreeAttachmentsHeader`, `${source.name}Header` _(text)_ Header text to replace the system-generated header for an attachment source in the downloads area. Defaults: display name of source, if set, else name of source.
+
++ `attachments-url-prefix`, `freeAttachments-url-prefix`,`"${sourceName?lower_case}-url-prefix` _(string)_ A prefix for URL attachments in this source. Can be used to create Tizra-managed links to an external site whose base URL can be redefined without republishing documents. Default: no prefix used.
+
++ `t-page-body-class` _(string)_ HTML classes to add the the `<body>` tag for a page. Default: no classes added.
+
++ `doctypeDeclaration` _(text)_ You can include an HTML doctype to be used for all non-reader Tizra pages.
+
++ `contentTypeForHTML` _(string)_ You can set an alternate content-type for the delivery of HTML pages, for instance `application/xhtml+xml`
+
+The following parameters are File Parameters. A File value cannot be overridden by an object property.
+
++ `readerLogo` _(text)_ Javascript source to be added to the reader view. Please read about configuring the reader before using. Macro substitution is done within the Javascript.
+
+### Legacy parameters
+
++`supportOldMarkup` generate tags corresponding to Tizra V1.0. Default `true` (for compatibility), but we set it to `false` for all new sites. `true` is the recommended value.
+
++ `useNewAttachmentLists` enables better lists of attachments, for sites that still have `supportOldMarkup` set to `true`. Does nothing for other sites.
+
++ `alwaysUsePageImages` This parameter is in transition and may be eliminated.

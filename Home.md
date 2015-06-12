@@ -1,4 +1,8 @@
 # Advanced customization
+
+###[[Design Parameters]]
+In addition to design parameters that are created to enable easy variation of a Tizra design, there are special built-in design parameters that control special features.
+
 ###[Customizing Tizra Reader](wiki/Customizing-New-Reader)
 How to customize the Tizra reader. Also, read about the 2.0 reader interface [[Reader-2.0]]. Enable it for your staging site and see what it's like. (faster for one thing!).
 
