@@ -65,6 +65,8 @@ Some of these are described in more detail elsewhere, but this list is intended 
 
 + `contentTypeForHTML` _(string)_ You can set an alternate content-type for the delivery of HTML pages, for instance `application/xhtml+xml`
 
++`macroTemplatesIncludeMarkup` _(true/false)_ Set this on a site, (or publication) if you want any special templates in the markup to suppress automatically generated display of metadata. Can be used to create highly customized markup.
+
 The following parameters are File Parameters. A File value cannot be overridden by an object property.
 
 + `readerLogo` _(text)_ Javascript source to be added to the reader view. Please read about configuring the reader before using. Macro substitution is done within the Javascript.
