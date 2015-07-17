@@ -23,7 +23,7 @@ Currently the batch URL is predictable from the name, but it is best to use the 
 
 ### Information about the codes within a batch
 
-a `GET` from a batch URL will return an array of records, each describing a code in that batch. The results contain some fields that are not explained in the [[POST-redemptions-api]] documentation, because they are not updatable:
+a `GET` from a batch URL will return an array of records, each describing a code in that batch. The results contain some fields that are not explained in the [[POST-redemption-api]] documentation, because they are not updatable:
 
 * `redeemed-users` A list of user-account names that have redeemed this code.
 * `used-date` The most recent date that this code was redeeemed.
