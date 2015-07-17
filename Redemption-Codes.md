@@ -2,10 +2,9 @@
 
 Redemption codes are a way to create a code that will grant privileges to a Tizra User. Redemption codes can package up any Tizra access control privileges (as specified in Licenses and Offers), or can add tags to an account (which can make that account a member of a User Set).
 
-The Tizra Commerce tools include the ability to manually create and update access codes in batches. There are also API calls that allow allocation of new codes and management of existing codes:
+One unique capability of Redemption codes is the ability to create a *Session License*, which only lasts for the duration of a single web session. Combined with control over the number times a code can be used, it provides another way to provide sampling or review access to content.
 
-+ **[[POST-redemption-api]]**
-+ **[[GET-redemption-api]]**
+The details of how the different types of codes work is explained in the [[API documentation|POST-redemption-api]]. More documentation on Codes and their management is forthcoming in the Tizra User Guide.
 
 ## Using a code
 
@@ -31,3 +30,10 @@ So for instance, a minimal redemption code form might look like this:
 If the user is already logged into Tizra, the code is applied to the user account, and the user is redirected. Otherwise, the codes is recorded, and the Registration template page is used, offering the user the ability to log in or registers a new account, after which the account privileges are updated, and the user redirected to the `targetUrl`.
 
 If no `targetUrl` is specified (or a blank one is given), the user will remain on the registration page, which will show a notification that redemption was successful.
+
+## API access and management
+The Tizra Commerce tools include the ability to manually create and update access codes in batches. There are also API calls that allow allocation of new codes and management of existing codes:
+
++ **[[POST-redemption-api]]**
++ **[[GET-redemption-api]]**
+
