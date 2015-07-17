@@ -18,7 +18,7 @@ Describes pitfalls and issues if you want to replace a form that the Tizra serve
 
 ## Advanced (or new) administration features:
 
-### [[Redemption-Codes]]
+### [[Redemption Codes]]
 Create unique codes that grant access to Tizra-hosted content. The redemption process either applies to the user's current account, or allows them to log in or create a new one. These codes support all of Tizra's access control options, including some special ones.
 
 ### [Advanced Attachments](wiki/New-attachment-features)
