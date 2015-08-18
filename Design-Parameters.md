@@ -36,9 +36,8 @@ Some of these are described in more detail elsewhere, but this list is intended 
 + `enableReadSpeaker` _(true/false)_ Determines whether ReadSpeaker text reading should be used. (The ReadSpeaker feature requires a paid vendor agreement, and additional configuration). Default `false`.
 
 + `tizraMobileBrowserMatch` _(string)_ Regular expression used to match browser strings to determine if the mobile version of the reader should be used on that browser. This is a Java regular expression. The default value is
-````
-.*(iPad|iPhone|Android|iPod|Silk).*
-````
+
+    `.*(iPad|iPhone|Android|iPod|Silk).*`
 
 + `defaultLinkTarget` _(string)_ Value of the link target attribute to be used for content links that do not have one specified in the source document. Defaults to `_self`
 
