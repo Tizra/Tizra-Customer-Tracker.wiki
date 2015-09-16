@@ -35,7 +35,11 @@ HTTP `POST` is used for non-idempotent operations. These are operations that may
 
 ## HTTP response codes and operation results
 
-2xx responses indicate success, 3xx redirects (which may not be supported by all clients]), 4xx responses indicate some form of error that cannot be retried, while 5xx errors indicate server problems that may be resolved at a later time, or an unexpected error such as a bug.
++ 2xx responses indicate success, 3xx redirects (which may not be supported by all clients]);
+
++ 4xx responses indicate some form of error in the request itself, so the request should not be retried as is.  This could be a syntactic problem with the request, or due to its referring to nonexistent data on the server (e.g. 404);
+
++ 5xx errors indicate server problems that may be resolved at a later time, or an unexpected error such as a bug. Recording such requests for later retry may make sense.
 
 [Full description of error and result returns can be found in the http response documentation](HTTP-status-conventions)
  
