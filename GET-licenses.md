@@ -1,7 +1,7 @@
 ## License `GET` method
 
 #### Listing licenses
-A list if the management URLs for all licenses in a site is available by a  `GET` operation to the admin-api `/licenses' URL path, for instance a URL like `https://secure.agilepdf.com/admin-api/<site-code>/licenses` will return a potentially paginated list of all the licenses for a particular site.
+A list if the management URLs for all licenses in a site is available by a  `GET` operation to the admin-api `/licenses` URL path, for instance a URL like `https://secure.agilepdf.com/admin-api/<site-code>/licenses` will return a potentially paginated list of all the licenses for a particular site.
 
 An example return value from a `GET` request to `https://secure.agilepdf.com/admin-api/9p2/licenses` might look like this:
 
