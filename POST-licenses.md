@@ -21,7 +21,7 @@ A simpler specification could be:
 	   "offer-id": "qdp"
 	}
 
-License specifications are also used in session-login requests to specify privileges to be applied to a newly logged-in user, in which case, the account and user set information should not be used, as the affected account is already known. See the (discussion of session logins for examples)[wiki/POST-session-login]
+License specifications are also used in session-login requests to specify privileges to be applied to a newly logged-in user, in which case, the account and user set information should not be used, as the affected account is already known. See the (discussion of session logins for examples)[POST-session-login]
 
 
 A license specification is a map with the following fields:

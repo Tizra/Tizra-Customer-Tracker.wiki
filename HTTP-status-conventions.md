@@ -1,6 +1,6 @@
 # HTTP status conventions
 
-Tizra `POST` operations follow use simplified HTTP-compatible status indication (extending the ones describer for destination servers for [the account status service](/Tizra/Tizra-Customer-Tracker/wiki/Account-Updates)).
+Tizra `POST` operations follow use simplified HTTP-compatible status indication (extending the ones described for destination servers for [the account status service](Account-Updates)).
 
 # Operation response codes
 HTTP response codes should be used to signal errors, according to the [standard](https://tools.ietf.org/html/rfc2616#section-10).
@@ -40,7 +40,7 @@ The Content-Body of API results from a server are JSon records indicating inform
 + `status` duplicates the HTTP status.
 + `message` A human-readable description of the results. In the case of an error, this may contain a lot of information; normally very short.
 + `api-url` A URL for `POST`, `PUT`, `GET`, etc. requests directed at the newly created object. This URL duplicates the `Location:` header, which is the HTTP default way to signal the location of a newly created resource.
-+ `webdav-url` The URL at which WebDAV operations can be performed as needed for file uploads (the "binary channel"). Currently described in [Tizra WebDAV for developers](/Tizra/Tizra-Customer-Tracker/wiki/WebDAV). This URL will be for the document's location in the server, so for instance it will have folders under it call ~PdfSource, etc.
++ `webdav-url` The URL at which WebDAV operations can be performed as needed for file uploads (the "binary channel"). Currently described in [Tizra WebDAV for developers](WebDAV). This URL will be for the document's location in the server, so for instance it will have folders under it call ~PdfSource, etc.
 + `tizra-id` The Tizra database unique identifier for the created document.
 + `duplicates-deleted`: If an update performed cleanup, the number of duplicate documents purged from the system is given here.
 

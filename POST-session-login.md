@@ -40,7 +40,7 @@ This record can contain the following fields:
 * `user-name` an account name to be used for the virtual acccount associated with the session to be created.
 * `props` properties of the virtual account to be created for the session.
 * `site-path` if present, is a URL path to a page on the site to which the user should be redirected once they are logged in.
-* `licenses` an array of license creation specifications for temporary licenses to be created for the duration of the user's login session. License specifications are described in the [license management documentation](wiki/POST-licenses). **Note that the `user-name` and `user-set-name` values in license specifications as described there would be redundant and should not be used in a login request.**
+* `licenses` an array of license creation specifications for temporary licenses to be created for the duration of the user's login session. License specifications are described in the [license management documentation](POST-licenses). **Note that the `user-name` and `user-set-name` values in license specifications as described there would be redundant and should not be used in a login request.**
 * `permanent-licenses` an array of license specifications for licenses that will be permanently added to the user account to be logged in. Note that this option will create duplicate licenses if specified on more than one login request.
 
 

@@ -104,7 +104,7 @@ A complete result might look like this:
 	    }
 	}
 
-The format of `licenses` is described in the [License Management API documentation](wiki/GET-licenses).
+The format of `licenses` is described in the [License Management API documentation](GET-licenses).
 ### Change account password
 
 The `change-password` operation can update an account's password.

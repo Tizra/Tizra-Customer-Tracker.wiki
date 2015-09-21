@@ -1,6 +1,6 @@
 # (Server): Administrative query access (for site implementation)
 
-The current use of the `GET` method for JSon data exchange is via a [JSon query interface](/Tizra/Tizra-Customer-Tracker/wiki/JSon-Query-Interface). The client can issue queries for specific information about the live, staging, or content-management versions of a Tizra site, by means of the site-specific hostnames. They were originally designed for use by JavaScripts to render dynamic content on public sites.
+The current use of the `GET` method for JSon data exchange is via a [JSon query interface](JSon-Query-Interface). The client can issue queries for specific information about the live, staging, or content-management versions of a Tizra site, by means of the site-specific hostnames. They were originally designed for use by JavaScripts to render dynamic content on public sites.
 
 ## (Server): Administrative access (via the `/admin-api/site-id/query` version of the query interface)
 
