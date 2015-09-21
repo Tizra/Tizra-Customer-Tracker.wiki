@@ -14,6 +14,7 @@ This page attempts to give the context needed to understand and get started with
 * [User Account Management (UserData-api)](UserData-api)
 * [How asynchronous request processing works (POST-asynch-api)](POST-asynch-api)
 * [Session-based login (POST-session-login)](POST-session-login)
+* [Managing Licenses for accounts (licenses-api))](licenses-api)
 
 # Information about the Tizra data model
 
