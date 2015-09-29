@@ -6,7 +6,7 @@ A typical post might be to a URL like `https://secure.agilepdf.com/admin-api/9p2
 
 	{
 		"user-name": "dgd@tizra.com",
-		"offer": "8og9o",
+		"offer-id": "8og9o",
 		"match-objects": true,
 		"match-property": "AdminTags",
 		"match-values": [
