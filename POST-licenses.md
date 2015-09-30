@@ -26,7 +26,7 @@ License specifications are also used in session-login requests to specify privil
 
 A license specification is a map with the following fields:
 
-* `offer` This field is mandatory and represents an offer describing rights that should beused by the new license. The object controlled by the license will be the same as the one controlled by the offer, unless a match on the metadata is specified by the use of the `match-property` and `match-values` fields.
+* `offer-id` This field is mandatory and represents an offer describing rights that should beused by the new license. The object controlled by the license will be the same as the one controlled by the offer, unless a match on the metadata is specified by the use of the `match-property` and `match-values` fields.
 * `user-name` specifies the user-name of an account that should be granted access by this license. **If the specified user account does not exist, it will be created.**
 * `user-set-name` specifies the name of a user set, to which the license created will be be attached. **Only one of the fields `user-name` or `user-set-name` should be specified in any request.**
 * `match-objects` if this field is false or not present, the offer should be applied directly, granting access to the object that owns it. If this field is present, and has the value true, the terms of the offer will be applied to all matching Tizra objects as determined by the `match-property` and `match-values` fields. 
