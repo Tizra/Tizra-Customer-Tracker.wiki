@@ -45,7 +45,7 @@ Some of these are described in more detail elsewhere, but this list is intended 
 
 + `readerLogoLink` _(text)_ URL to be used in the href of the link from the Logo in the default reader header. Defaults to `/` (site home page).
 
-+ `readerCustomScripts` _(text)_ or _(JavaScript file)_. If a text value, the javascript will be included in the a "mobileinit" event handler to be executed when a reader page is displayed. If a File value, it will be added to the `<head>` element of a document, and executed on the first load of the reader. If you wish to customize the reader at this level, please communicate with Tizra to make sure that your changes will fit the technical roadmap.
++ `readerCustomScripts` _(text)_ or _(JavaScript file)_. If a text value, the javascript will be included in the a "mobileinit" event handler to be executed when a reader page is displayed. If a File value, it will be added to the `<head>` element of a document, and executed on the first load of the reader.  Please read about configuring the reader before using. Macro substitution is done within the Javascript. If you wish to customize the reader at this level, please communicate with Tizra to make sure that your changes will fit the technical roadmap.
 
 + `readerMarkup` _(text)_ contains custom markup to replace the default header area in the reader. When defined, design parameters like `readerLogoLink` will no longer be functional unless you new template references them.
 
@@ -74,20 +74,20 @@ Some of these are described in more detail elsewhere, but this list is intended 
 
 + `macroTemplatesIncludeMarkup` _(true/false)_ Set this on a site, (or publication) if you want any special templates in the markup to suppress automatically generated display of metadata. Can be used to create highly customized markup.
 
-+ `suppressAllIndex` Suppress the display of the ALL letters index item in indexes, even if autoPagination is turned on. Allows optimization of response time for sites with very long publication lists.
++ `suppressAllIndex` _(true/false)_ Suppress the display of the ALL letters index item in indexes, even if autoPagination is turned on. Allows optimization of response time for sites with very long publication lists.
 
-+ `autoPaginate` This boolean parameter enables automatic pagination of all list blocks in Tizra pages, and must be set true for the ALL option to be selectable in Index pages.
++ `autoPaginate` _(true/false)_ Enables automatic pagination of all list blocks in Tizra pages, and must be set true for the ALL option to be selectable in Index pages.
 
-+ `alwaysUsePageImages` If set to true, the system will refuse to deliver page PDF files to any browser other than iOS. Exception is currently made for iOS on devices as a way to support pinch-to-zoom. If you are logged in as a Tizra administrator you will still be able to download a single-page PDF, for debugging purposes.
++ `alwaysUsePageImages` _(true/false)_ If set to true, the system will refuse to deliver page PDF files to any browser other than iOS. Exception is currently made for iOS on devices as a way to support pinch-to-zoom. If you are logged in as a Tizra administrator you will still be able to download a single-page PDF, for debugging purposes.
 
 + `Tizra-Tizra-DefaultExclusions` This JSon Array contains the names of views that should normally be marked as excluded from access when a new offer is created.### Legacy parameters
 
-+`supportOldMarkup` generate tags corresponding to Tizra V1.0. Default `true` (for compatibility), but we set it to `false` for all new sites. `true` is the recommended value.
++`supportOldMarkup` _(true/false)_ Whether Tizra should generate tags and markup corresponding to Tizra V1.0. Default `true` (for compatibility), but we set it to `false` for all new sites. `true` is the recommended value.
 
 + `useNewAttachmentLists` enables better lists of attachments, for sites that still have `supportOldMarkup` set to `true`. Does nothing for other sites.
 
 The following parameters are File Parameters (or can be declared as Files in a design). A File value cannot be overridden by an object property or an advanced site setting.
 
-+ `readerLogo` _(text)_ Javascript source to be added to the reader view. Please read about configuring the reader before using. Macro substitution is done within the Javascript.
++ `readerLogo` _(File)_ Image file to be used as the logo in the default reader header area.
 
 + `readerCSS` _(text)_ or _(CSS file)_ CSS source to be added to the reader view. Please read about configuring the reader before using. Macro substitution is done within the CSS. This can be defined either as a text value for inline inclusion, or a File parameter to be linked (and which will be cached).
