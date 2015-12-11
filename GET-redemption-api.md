@@ -102,4 +102,29 @@ https://secure.agilepdf.com/admin-api/redemptions/test%20batch
 
 ```
 GET
+https://secure.agilepdf.com/admin-api/9p2/redemptions/more?target-url=/time
+[
+    {
+        "access-code": "45cf6f1c492ee668",
+        "action-type": "add-user-tag",
+        "batch": "more",
+        "is-valid": false,
+        "redeemed-users": [],
+        "redemption-url": "https://secure.autotest.com:8090/redeem/9p2?redemptionCode=45cf6f1c492ee668&successUrl=%2Ftime",
+        "remaining-redemptions": 0,
+        "used-date": "2013-04-24 17:55:07.874",
+        "user-tags": "code;teg"
+    },
+    {
+        "access-code": "b2a747e3bf42413d",
+        "action-type": "add-user-tag",
+        "batch": "more",
+        "is-valid": false,
+        "redeemed-users": [],
+        "redemption-url": "https://secure.autotest.com:8090/redeem/9p2?redemptionCode=b2a747e3bf42413d&successUrl=%2Ftime",
+        "remaining-redemptions": 0,
+        "used-date": "2013-04-24 19:18:45.043",
+        "user-tags": "code;teg"
+    }
+]
 ```
