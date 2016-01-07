@@ -60,9 +60,10 @@ Some of these are described in more detail elsewhere, but this list is intended 
 + `filterInaccessibleSources` _(true/false)_ indicates whether Sources (attachment areas) should be hidden from view if the user does not have an active license that would grant them access to the contents of that attachment area. Could be be used (for example) to hide even the existence of Teacher resources from accounts with student licenses. Default value: false
 
 + `includeProcessedSources`  _(true/false)_  indicates whether File access ;links should be displayed for Source files for reader content (e.g. `PdfSource`). Default: false.
-+ `pdfDownloadHeader` _(string)_ The header that should be put above Excerpt downloads if enabled and present for a document. Default: `All section downloads (PDF)`
 
-+ `AttachmentsHeader`, `FreeAttachmentsHeader`, `${source.name}Header` _(text)_ Header text to replace the system-generated header for an attachment source in the downloads area. Defaults: display name of source, if set, else name of source.
++ `pdfDownloadHeader` _(html)_ The header that should be put above Excerpt downloads if enabled and present for a document. Default: `All section downloads (PDF)`
+
++ `AttachmentsHeader`, `FreeAttachmentsHeader`, `${source.name}Header` _(text)_ Header text to replace the system-generated header for an attachment source in the downloads area. Defaults: Display Name of source, if set, else Name of source.
 
 + `attachments-url-prefix`, `freeAttachments-url-prefix`,`"${sourceName?lower_case}-url-prefix` _(string)_ A prefix for URL attachments in this source. Can be used to create Tizra-managed links to an external site whose base URL can be redefined without republishing documents. Default: no prefix used.
 
@@ -74,17 +75,19 @@ Some of these are described in more detail elsewhere, but this list is intended 
 
 + `macroTemplatesIncludeMarkup` _(true/false)_ Set this on a site, (or publication) if you want any special templates in the markup to suppress automatically generated display of metadata. Can be used to create highly customized markup.
 
++ `displayOverrideTemplate` _(text)_ Freemarker template that will be used instead of any Tizra-generated pages. This should only be used as a per-object override on a Static page, where it can be useful to create completely custom HTML content, with direct control over the HTML `<head>`, _etc._ While it is possible, defining it in a desing or on a Site level will completely disable all Tizra page formatting (including the reader). This is not recommended and is reserved for potential experimental use by Tizra staff.
+ 
 + `suppressAllIndex` _(true/false)_ Suppress the display of the ALL letters index item in indexes, even if autoPagination is turned on. Allows optimization of response time for sites with very long publication lists.
 
 + `autoPaginate` _(true/false)_ Enables automatic pagination of all list blocks in Tizra pages, and must be set true for the ALL option to be selectable in Index pages.
 
 + `alwaysUsePageImages` _(true/false)_ If set to true, the system will refuse to deliver page PDF files to any browser other than iOS. Exception is currently made for iOS on devices as a way to support pinch-to-zoom. If you are logged in as a Tizra administrator you will still be able to download a single-page PDF, for debugging purposes.
 
-+ `Tizra-Tizra-DefaultExclusions` This JSon Array contains the names of views that should normally be marked as excluded from access when a new offer is created.### Legacy parameters
++ `Tizra-Tizra-DefaultExclusions` _(JSon Array of strings)_ This JSon Array contains the names of views that should normally be marked as excluded from access when a new offer is created.### Legacy parameters
 
-+`supportOldMarkup` _(true/false)_ Whether Tizra should generate tags and markup corresponding to Tizra V1.0. Default `true` (for compatibility), but we set it to `false` for all new sites. `true` is the recommended value.
++ `supportOldMarkup` _(true/false)_ Whether Tizra should generate tags and markup corresponding to Tizra V1.0. Default `true` (for compatibility), but we set it to `false` for all new sites. `true` is the recommended value.
 
-+ `useNewAttachmentLists` enables better lists of attachments, for sites that still have `supportOldMarkup` set to `true`. Does nothing for other sites.
++ `useNewAttachmentLists` _(true/false)_ enables better lists of attachments, for sites that still have `supportOldMarkup` set to `true`. Does nothing for other sites.
 
 The following parameters are File Parameters (or can be declared as Files in a design). A File value cannot be overridden by an object property or an advanced site setting.
 
