@@ -85,14 +85,14 @@ Some of these are described in more detail elsewhere, but this list is intended 
 
 + `Tizra-Tizra-DefaultExclusions` _(JSon Array of strings)_ This JSon Array contains the names of views that should normally be marked as excluded from access when a new offer is created.
 
-### Legacy parameters
-
-+ `supportOldMarkup` _(true/false)_ Whether Tizra should generate tags and markup corresponding to Tizra V1.0. Default `true` (for compatibility), but we set it to `false` for all new sites. `true` is the recommended value.
-
-+ `useNewAttachmentLists` _(true/false)_ enables better lists of attachments, for sites that still have `supportOldMarkup` set to `true`. Does nothing for other sites.
-
 The following parameters are File Parameters (or can be declared as Files in a design). A File value cannot be overridden by an object property or an advanced site setting.
 
 + `readerLogo` _(File)_ Image file to be used as the logo in the default reader header area.
 
 + `readerCSS` _(text)_ or _(CSS file)_ CSS source to be added to the reader view. Please read about configuring the reader before using. Macro substitution is done within the CSS. This can be defined either as a text value for inline inclusion, or a File parameter to be linked (and which will be cached).
+
+### Legacy parameters
+
++ `supportOldMarkup` _(true/false)_ Whether Tizra should generate tags and markup corresponding to Tizra V1.0. Default `true` (for compatibility), but we set it to `false` for all new sites. `true` is the recommended value.
+
++ `useNewAttachmentLists` _(true/false)_ enables better lists of attachments, for sites that still have `supportOldMarkup` set to `true`. Does nothing for other sites.
