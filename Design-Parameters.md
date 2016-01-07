@@ -83,7 +83,9 @@ Some of these are described in more detail elsewhere, but this list is intended 
 
 + `alwaysUsePageImages` _(true/false)_ If set to true, the system will refuse to deliver page PDF files to any browser other than iOS. Exception is currently made for iOS on devices as a way to support pinch-to-zoom. If you are logged in as a Tizra administrator you will still be able to download a single-page PDF, for debugging purposes.
 
-+ `Tizra-Tizra-DefaultExclusions` _(JSon Array of strings)_ This JSon Array contains the names of views that should normally be marked as excluded from access when a new offer is created.### Legacy parameters
++ `Tizra-Tizra-DefaultExclusions` _(JSon Array of strings)_ This JSon Array contains the names of views that should normally be marked as excluded from access when a new offer is created.
+
+### Legacy parameters
 
 + `supportOldMarkup` _(true/false)_ Whether Tizra should generate tags and markup corresponding to Tizra V1.0. Default `true` (for compatibility), but we set it to `false` for all new sites. `true` is the recommended value.
 
