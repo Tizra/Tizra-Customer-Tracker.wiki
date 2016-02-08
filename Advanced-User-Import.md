@@ -34,6 +34,7 @@ The field name EmailAddress is special for user accounts, and will define the us
 ### Line 3: Property types
 These are the same as Tizra property types (there are actually a few additional ones that we don't currently show in the user interface. The types are:
 
++ `keep` preserve the existing field type for a field that already exists. Attempting to `keep` the type of a nonexistent field will cause an error and abort the import.
 + `text` a long text field; Tizra 'Text' property
 + `html` a long text field with HTML editing; Tizra 'HTML' property
 + `string` a short text field; Tizra 'String' property
