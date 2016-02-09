@@ -20,7 +20,9 @@ To search full text, rather than metadata you must use the pseudo-property `page
 
 It is not currently possible to set the language of a search term, though this will change in the future.
 
-### The `/api/search` operation
+### The `/api/search` and `/api/search-count` operations
+
+These two operations return a paginated search result list, or a simple count of the number of results from the search.
 
 A simple search on a list of required terms can be made by posting a JSon Array of search terms:
 
@@ -38,10 +40,15 @@ A full query is made by means of a JSon record:
    "meta-type": "Book",
    "any": ["Region:South America", "Region:North America"],
    "all": ["Keywords:introduction"],
-   "excluding": ["Keywords:advanced"]
+   "excluding": ["Keywords:advanced"],
+   "filter-collection-id": "tizra-id"
 }
 
 ```
+
++ `meta-type` is a mandatory specification of an overall limit for result types. The type `AdminTagged` can be used, as elsewhere, to specify no limitations other than those that might be imposed by the query terms themselves.
++ `any`, `all`, and `excluding` are optional arrays of query terms.
++ `filter-collection-id` if specified further limits the results to items contained in a given Tizra collection. The collection is usually expressed as a tizra-id, but can be a numerical value as well.
 
 ### The `/api/prop-values` operation
 
