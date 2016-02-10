@@ -1,3 +1,31 @@
+## Overview
+
+Tizra objects have a type system, which is hierarchical. Subtypes in the type hierarchy inherit property and metasource definitions from the parent properties. It is possible to manage Tizra Metatypes directly, but 
+
+
+You would want to use the beta of the meta-type api...
+
+For instance you could (and I have done things like this).
+
+To Add "Figures" to Excerpts, you would want to POST something like this:
+
+{
+   "meta-sources": [["Figures", "Figures Attachment Area", "data"]]
+   }
+
+to:
+https://secure.agilepdf.com/admin-api/3fqo4e/types/PageRange 
+
+GET  to https://secure.agilepdf.com/admin-api/3fqo4e/types will get you current information on type names.
+
+Get to https://secure.agilepdf.com/admin-api/3fqo4e/types/PageRange will get you info on that type.
+
+If you wanted Book-level Illustrations or data supplements you would post to https://secure.agilepdf.com/admin-api/3fqo4e/types/Book
+
+Documentation will follow when the interface is complete. You will be able to alter properties and so on (as well as create new types), once the whole interface is complete, but some of those facilities will take a while yet. Updating properties will come pretty soon though.
+
+ 
+
 ## Property types
 
 Tizra properties are stored as strings, but are specified for certain data and interface types. The list of types used is as follows:
