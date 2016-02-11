@@ -1,6 +1,6 @@
 #### Setting Custom Templates
 
-Tizra can customize and configure a lot of individual types of email. The relevant settings are in the email tab of the Settings main admin tab. You can **edit** and email template. There is a popup menu of specific messages, pick one and the current value shows up for editing. The system send emails on the following events: account status change, account creation, account deletion, license addition/deletion to an account, password change, account verification (when email validation is on), and registration, etc.
+Tizra can customize and configure a lot of individual types of email. The relevant settings are in the email tab of the Settings main admin tab. You can **edit** each email template. There is a popup menu of specific messages, pick one and the current value shows up for editing. The system send emails on the following events: account status change, account creation, account deletion, license addition/deletion to an account, password change, account verification (when email validation is on), and registration, etc.
 
 You can **revert** a template to the system default. (This is a good idea when you are customizing for the first time, as the system default may have changed after the site went live). to do this, select a template, delete the entire content and save it. The template will revert to the system default value.
 
@@ -62,12 +62,12 @@ Some values are available in all emails if you want them:
 
 #### Some other global variables:
 * `site`holds a description of the site, and has various fields:
-** `site.hostname` (default host name of the site)
-** `site.homepage` (url of the home page minus the trailing slash)
-** `site.name` (Name of the site, as configured in the admin panel)
-** `site.email` (contact email address specified in site properties)
-** `site.address` (physical address, etc. from site properties)
-** `site.adminHostName` (the permanent site hostname that you use for CNAME records)
+   * `site.hostname` (default host name of the site)
+   * `site.homepage` (url of the home page minus the trailing slash)
+   * `site.name` (Name of the site, as configured in the admin panel)
+   * `site.email` (contact email address specified in site properties)
+   * `site.address` (physical address, etc. from site properties)
+   * `site.adminHostName` (the permanent site hostname that you use for CNAME records)
 
 
 #### Other `From:` Addresses and `To:` addresses
