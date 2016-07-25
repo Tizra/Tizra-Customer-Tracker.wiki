@@ -53,7 +53,7 @@ Some of these are described in more detail elsewhere, but this list is intended 
 
 + `spreadImages` _(number)_ how many pages should be displayed at a time in the reader. Setting this to 2 enables two-page spread display for a site design. Like other design parameters, can be overridden on an item-by-item basis. ** This is feature is a paid upgrade for use on a live site, but can be enabled on staging if you want to try it out **
 
-+`firstLeftPage` _(number)_ number of the first page to be displayed in spread mode. If not specified, all pages of a book are treated as spreads (a default value of 1). All pages following this page will be part of spreads. ** This is feature is a paid upgrade for use on a live site, but can be enabled on staging  **
++ `firstLeftPage` _(number)_ number of the first page to be displayed in spread mode. If not specified, all pages of a book are treated as spreads (a default value of 1). All pages following this page will be part of spreads. ** This is feature is a paid upgrade for use on a live site, but can be enabled on staging  **
 
 + `enableAddThis` _(true/false)_ Should the AddThis social media plugin be active on reader pages. Default: `true`.
 
