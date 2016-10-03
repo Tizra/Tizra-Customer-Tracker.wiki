@@ -43,7 +43,7 @@ How to use Freemarker macros to customize Tizra-generated emails to you and to c
 ## Site building and scripting tools
 ### [[JSon Query Interface]]
 
-Describes the Tizra JSon data retrieval interfaces, which can be used by javascript to implement complex features, and improve performance by incremental content delivery.
+Describes the Tizra JSon data retrieval interfaces, which can be used by javascripts on a web site to implement complex features, and improve performance by incremental content delivery. These API calls do not require administrative access, and results are filtered to reflect that.
 
 ### [URL-based SSO](wiki/URLValidation)
 
