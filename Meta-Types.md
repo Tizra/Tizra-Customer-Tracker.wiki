@@ -48,8 +48,14 @@ Tizra properties are stored as strings, but are specified for certain data and i
 + html
 + text
 + css-color
++ auto-uuid
++ isbn
++ isbn13
++ json-array
++ json-hash
++ json-value
 
-All list types are represented by semicolon-separated strings internally, but in the next version of the JSOn APIs we will return list format properties as JSon Arrays rather than encoded strings.
+All list types are represented by semicolon-separated strings internally, the JSOn APIs return list format properties as JSon Arrays rather than encoded strings.
 
 ## Abbreviated example of meta type information
 

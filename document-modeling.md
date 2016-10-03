@@ -40,7 +40,8 @@ There is a type system associated with MetaObjects, and each MetaType is associa
 ###Metadata properties
 There is no notion of a traditional hierarchical metadata record in Tizra. The primary metadata in the Tizra system is a simple property system. (Tizra could store records in MARC, XML, or other formats, but only as a single field) Any object that can have metadata has a list of named properties with values of various types (as described in this incomplete list):
 
-+ `keyword` a string that is indexed as an unparsed primitive value
++ `keyword` a string that is indexed as an unparsed primitive value; can be used to implement controlled vocabularies as  described in [Advanced Properties settings](wiki/Value-Restrictions-on-Properties)
+
 + `boolean` a value of `true` or `false`
 + `integer` a number (will sort numerically rather than as a string). Numbers are not normalized by the system, but are stored as they were entered.
 + `float` numbers with fractional parts (they are actually sorted as fixed-point decimal strings internally)
@@ -48,17 +49,19 @@ There is no notion of a traditional hierarchical metadata record in Tizra. The p
 + `text` same as string the string type, but intended for longer texts.
 + `html` a `text` field that is intended to hold HTML-tagged text. Administrators get an inline HTML editor for these fields, and text indexing might be extended to ignore tags, etc.
 
-There is one composite type in the Tizra system, `list`. The most important list types are:
+Most primitive value types can also appear as `list` types. The most important list types are:
 
 + `keyword-list` This is a list of unparsed tokens, each indexed as a complete string for search. These are used throughout Tizra as the primary way of creating collections by means of boolean queries on combinations of tags.
 + `string-list` This is a list of tokenized strings. Used in Tizra for things like author lists, where there is a series of components, but each one may be tokenized for search (e.g. on last name)
-+ `boolean-list`, `integer-list`, etc. These exist in the system but are not generally used at this time.
++ `boolean-list` is used in conjunction with value restrictions to implement `Keyword Checklist` properties as  described in [Advanced Properties settings](wiki/Value-Restrictions-on-Properties)
 
-**JSon Note** All list types are represented by semicolon-separated escaped strings internally, but in the next version of the JSOn APIs we will return list format properties as JSon Arrays rather than encoded strings.
++ `integer-list`, etc. Boolean list is used in conjuction with 
 
-We do not anticipate directly supporting more complex metadata as part of suystem operation (rather than as a resource for delivery to users). We believe that all the information needed to control publication could be extracted from such records and stored in Tizra-native form to control access and support search.
+**JSon Note** All list types are represented by semicolon-separated escaped strings internally, but JSOn APIs return list format properties as JSon Arrays rather than encoded strings.
 
-This is the complete list of property types in Tizra: `integer`, `integer-list`, `string`, `string-list`, `date`, `date-list`, `boolean`, `boolean-list`, `float`, `float-list`, `reference` (**not used** Intended for cross-references at some point), `reference-list` **not used**, `keyword`, `keyword-list`, `encrypted-url` ** for amazon streaming content **, `html`, `text`, `css-color`.
+JSon-valued fields are available, and for use in freemarker templates, and in calculated values. They are not currently indexed by the search engine directly, so additional calculated properties may need to be created if you want to implement searching of complex field content.
+
+This is the complete list of property types in Tizra: `integer`, `integer-list`, `string`, `string-list`, `date`, `date-list`, `boolean`, `boolean-list`, `float`, `float-list`, `reference` (**not currently used** Intended for cross-references at some point), `reference-list` **not used**, `keyword`, `keyword-list`, `encrypted-url` ** for amazon streaming content **, `html`, `text`, `css-color`, `auto-uuid`, `isbn`, `isbn13`, `json-array`, `json-hash`, `json-value`.
 ### MetaSources
 These represent assets associated with a document, which might be files to be presented as Downloadable attachments, HTML sub-sites, or to be processed as the content of a document (e.g. source PDF files). MetaSources can also contain URLs representing externally stored resources.
 
@@ -69,11 +72,12 @@ The book metatype is a "normal", full-fledged Tizra publication, with User-manag
 Associated with a book is a table of contents, `ToC`, which is a hierarchical index of pages in the document. While there is only one ToC today, we expect that it will make sense in the long run to use the same abstraction as a way to represent any kind of external index of the content of a Book, e.g. to create lists of Illustrations and tables, or even topic indexes.
 
 A ToC entry consists of the following:
-+ a _title_ a string which labels the refrenced content,
++ a _title_ a string which labels the referenced content,
 + a _ToC level_ the absolute nesting level of this entry,
 + a _visibility flag_ allows the entry to be omitted from the table of contents display (needed because the structures that come from publishers sometimes include extra nesting levels that may not make sense for online display).
 + a _page number_ the page number of the target page
 + a _logical page number_ We might use this at a later stage
++ a set of _props_; these properties are only available via the API, and are discussed in the documentation of the publication api [[POST-source-file-api]].
 
 Tables of contents are currently extracted from the source files in the `PdfSource` when they are uploaded (or upon later administive request). Because page references are stable in PDF books, these are explicitly manageable objects, but that will not make sense for XML content.
 
@@ -81,7 +85,7 @@ The system allows users to use table of contents entries to automatically create
 
 Currently, the table of contents for a book is made up of the concatenation of the lists of TOC entries for each source file. To enable more flexible management of Tables of contents, we would like to implement a (Level offset) that would allow the TOC entries created by a source file to be nested rather than placed at the top level.
 
-We also think that it will make sense to have an option that allows a metadata update to specify that a file should be create a Table of Contents entry for it's first page, and to specify whether the span of pages defined by that entry should be used to define an Excerpt, and to specify the metadata that should be associated with that excerpt.
+We also think that it may make sense to have an option that allows a metadata update to specify that a file should automatically define an Excerpt, and to specify the metadata that should be associated with that excerpt (allowing for additaional sub-part ToCs, for instance).
 
 ## `Page`: The smallest fungible unit
 
