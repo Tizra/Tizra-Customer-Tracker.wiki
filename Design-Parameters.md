@@ -59,11 +59,13 @@ Some of these are described in more detail elsewhere, but this list is intended 
 
 + `EnableNewReader` _(true/false)_ Should the Tizra reader be active for the site? (At this point very few sites attempt to create their own readers). Default `false`.
 
++ `readerHelp` _(html/text)_ Contents of the help block. Cannot be a file parameter.
+
 + `downloadHeader` _(string)_ The content of the header tag for the entire downloads area. Defaults to `${document name} resources`.
 
 + `filterInaccessibleSources` _(true/false)_ indicates whether Sources (attachment areas) should be hidden from view if the user does not have an active license that would grant them access to the contents of that attachment area. Could be be used (for example) to hide even the existence of Teacher resources from accounts with student licenses. Default value: false
 
-+ `includeProcessedSources`  _(true/false)_  indicates whether File access ;links should be displayed for Source files for reader content (e.g. `PdfSource`). Default: false.
++ `includeProcessedSources`  _(true/false)_  indicates whether File access links should be displayed for Source files for reader content (e.g. `PdfSource`). Default: false.
 
 + `pdfDownloadHeader` _(html)_ The header that should be put above Excerpt downloads if enabled and present for a document. Default: `All section downloads (PDF)`
 
