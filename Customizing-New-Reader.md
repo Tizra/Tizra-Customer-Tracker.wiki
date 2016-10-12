@@ -36,7 +36,7 @@ change, but markup that fits within the area allocated by the current
 styles will continue to have a similar environment.
 
 + `readerHelp`  
-contents of the block exposed by the ? icon.
+contents of the block exposed by the ? icon. This contents is copied between the various jMobile pages, so it is only loaded into the browser once. This may complicate the treatment of some controls and event handlers.
 
 ## turning off toolbar tools you don't want:
 
