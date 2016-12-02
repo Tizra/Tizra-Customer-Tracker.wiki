@@ -30,7 +30,9 @@ The values returned from this operation are paginated the same way as values ret
 
 It is also possible to get a list which contains license records directly rather than the URLs to manage them. This can 
 be done by adding a boolean query parameter `full-list`. So for instance, a query similar to the one above, like this:
+
 `https://secure.agilepdf.com/admin-api/19gb/licenses?limit=4&full-list=true`
+
 might return results looking like this:
 
 ````
