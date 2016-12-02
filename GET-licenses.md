@@ -3,7 +3,7 @@
 #### Listing licenses
 A list if the management URLs for all licenses in a site is available by a  `GET` operation to the admin-api `/licenses` URL path, for instance a URL like `https://secure.agilepdf.com/admin-api/<site-code>/licenses` will return a potentially paginated list of all the licenses for a particular site.
 
-An example return value from a `GET` request to `https://secure.agilepdf.com/admin-api/9p2/licenses` might look like this:
+An example return value from a `GET` request to `https://secure.agilepdf.com/admin-api/19gb/licenses` might look like this:
 
 	{
 		"size": 15,
@@ -28,6 +28,136 @@ An example return value from a `GET` request to `https://secure.agilepdf.com/adm
 
 The values returned from this operation are paginated the same way as values returned from the [[JSon Query Interface]].
 
+It is also possible to get a list which contains license records directly rather than the URLs to manage them. This can 
+be done by adding a boolean query parameter `full-list`. So for instance, a query similar to the one above, like this:
+`https://secure.agilepdf.com/admin-api/19gb/licenses?limit=4&full-list=true`
+might return results looking like this:
+
+````
+{
+    "result":[
+        {
+            "user":"remoteuser",
+            "id":214420900,
+            "controlled":"-1",
+            "parsed-props":{
+                "isFreeAccess":false
+            },
+            "status":1,
+            "is-online-sale":false,
+            "props":{
+                
+            },
+            "terms":{
+                "is-expired":false,
+                "is_expired":false,
+                "excluded_views":[
+                    "sourceDownload"
+                ],
+                "duration":"perpetual",
+                "excluded-views":[
+                    "sourceDownload"
+                ]
+            },
+            "active":true,
+            "creation-date":"2014-07-15 14:24:27.536"
+        },
+        {
+            "user":"su@tizra.com",
+            "id":11385982,
+            "controlled":"1qm0",
+            "parsed-props":{
+                "isFreeAccess":false
+            },
+            "status":1,
+            "is-online-sale":true,
+            "props":{
+                
+            },
+            "terms":{
+                "end-date":null,
+                "end_date":null,
+                "is-expired":false,
+                "is_expired":false,
+                "excluded_views":[
+                    "sourceDownload"
+                ],
+                "duration":36,
+                "excluded-views":[
+                    "sourceDownload"
+                ],
+                "start_date":null,
+                "start-date":null
+            },
+            "active":true,
+            "creation-date":"2009-01-06 13:52:13.039"
+        },
+        {
+            "user":"",
+            "id":11385984,
+            "controlled":"1qm0",
+            "parsed-props":{
+                "isFreeAccess":false
+            },
+            "status":1,
+            "is-online-sale":true,
+            "props":{
+                
+            },
+            "terms":{
+                "end-date":"2009-02-19 00:00:00.0",
+                "end_date":"2009-02-19 00:00:00.0",
+                "is-expired":true,
+                "is_expired":true,
+                "excluded_views":[
+                    "sourceDownload"
+                ],
+                "duration":36,
+                "excluded-views":[
+                    "sourceDownload"
+                ],
+                "start_date":"2009-01-14 00:00:00.0",
+                "start-date":"2009-01-14 00:00:00.0"
+            },
+            "active":false,
+            "creation-date":"2009-01-06 13:52:18.817"
+        },
+        {
+            "id":128619993,
+            "controlled":"elsk",
+            "parsed-props":{
+                "isFreeAccess":false
+            },
+            "status":1,
+            "is-online-sale":false,
+            "props":{
+                
+            },
+            "terms":{
+                "sampling_limits":1,
+                "is-expired":false,
+                "sampling-limits":1,
+                "is_expired":false,
+                "excluded_views":[
+                    "attachment",
+                    "sourceDownload",
+                    "pdfdownload"
+                ],
+                "duration":"perpetual",
+                "excluded-views":[
+                    "attachment",
+                    "sourceDownload",
+                    "pdfdownload"
+                ]
+            },
+            "active":true,
+            "creation-date":"2013-06-28 14:12:14.646"
+        }
+    ],
+    "size":40,
+    "next":"/admin-api/19gb/licenses?limit=4&full-list=true&start=4"
+}
+````
 #### Retrieving information about a license
 
 Information about a particular license can be retrieved by performing a get to the license management URL returned by the License listing method. For instance a `GET` from `https://secure.agilepdf.com/admin-api/9p2/licenses/274948339` might return a result like this:
