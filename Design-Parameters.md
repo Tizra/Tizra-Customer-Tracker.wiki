@@ -35,6 +35,8 @@ Some of these are described in more detail elsewhere, but this list is intended 
 
 + `enableReadSpeaker` _(true/false)_ Determines whether ReadSpeaker text reading should be used. (The ReadSpeaker feature requires a paid vendor agreement, and additional configuration). Default `false`.
 
++ `enableAnnotations` _(true/false)_ Determines whether Annotator.js scripts and reader markup should be enabled. You may want additional configuration as described in [[Annotations]]
+
 + `tizraMobileBrowserMatch` _(string)_ Regular expression used to match browser strings to determine if the mobile version of the reader should be used on that browser. This is a Java regular expression. The default value is
 
     `.*(iPad|iPhone|Android|iPod|Silk).*`
@@ -46,6 +48,8 @@ Some of these are described in more detail elsewhere, but this list is intended 
 + `readerLogoLink` _(text)_ URL to be used in the href of the link from the Logo in the default reader header. Defaults to `/` (site home page).
 
 + `readerCustomScripts` _(text)_ or _(JavaScript file)_. If a text value, the javascript will be included directly in the document header whenever the reader is loaded. If a File value, it will be added to the `<head>` element of a document, and executed on the first load of the reader.  The reader is implemented in jQuery Mobile, and you should read about that event model and **avoid** `onLoad` handlers. Please read about configuring the reader before using. Macro substitution is performed within the Javascript. If you wish to customize the reader at this level, please communicate with Tizra to make sure that your changes will fit the technical roadmap.
+
++ `readerHeader` _(text)_ contains custom markup for the header of reader pages. This is intended for additional links to external javascript libraries, and is included after all stylesheets and the jQuery and jQueryMobile libraries, but before the readerCustomScripts.
 
 + `readerMarkup` _(text)_ contains custom markup to replace the default header area in the reader. When defined, design parameters like `readerLogoLink` will no longer be functional unless you new template references them.
 

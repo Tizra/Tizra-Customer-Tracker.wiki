@@ -10,6 +10,10 @@ How to customize the Tizra reader. Also, read about the 2.0 reader interface [[R
 
 Describes how it's possible to customize some aspects of links (like whether they open a new window) by using special Tizra fragment-identifiers (URL hash-strings).
 
+###[[Annotations]]
+
+Tizra implements the Annotator.js V1 protocol, allowing readers to make annotations within the Tizra Reader. Tizra has to take some actions to enable annotations, and there are some templates that need to be added to your design for Annotations to work.
+
 ### [[Sampling Frames]]
 Describes a widget approach to making embedding Tizra sample content in other web pages.
 
