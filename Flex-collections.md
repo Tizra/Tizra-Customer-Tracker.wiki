@@ -52,7 +52,25 @@ API calls to update the properties appear below...
 	            "type":"boolean",
 	            "value-specification":"",
 	            "inherit-value":false
-	        }
+	        },
+{
+  "is-user-defined": false,
+  "is-constrained": false,
+  "lang": "EN",
+  "is-searchable": false,
+  "is-system": false,
+  "display-name": "Initialize this flex collection on creation?",
+  "meta-tag-external-name": "",
+  "sort-field": "",
+  "name": "initContents",
+  "is-json-visible": true,
+  "is-calculated": false,
+  "is-user-visible": false,
+  "type": "boolean",
+  "value-specification": "",
+  "inherit-value": false
+}
+
 	    ]
 	}
 ```
