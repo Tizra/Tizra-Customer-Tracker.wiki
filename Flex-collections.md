@@ -5,9 +5,12 @@ Basic Information needed to make this work.
 The Account monitoring feature has to be turned on, and the namespace should be set to `account-monitoring.flex-collections`.
 
 New properties are needed on 
-+ `Offers` (to allow control of special license properties)...
++ `Offers` (to allow control of special license properties)
+   + ``
 + `Users` (to record the relationship between librarian and user accounts)...
+   + ``
 + `FlexCollections` This is a new metatype for the collection create for the license management.
+   + ``
 
 API calls to update the properties appear below...
 
