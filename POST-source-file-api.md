@@ -20,9 +20,9 @@ An example JSon record including values for all fields that can currently be set
         "name": "newname.pdf",
         "props": {
                 "DisplayName": "This is a URL", 
-                "isDownload": "false", 
-                "isUrlName": "true", 
-                "isVisible": "true", 
+                "isDownload": false, 
+                "isUrlName": true, 
+                "isVisible": true, 
                 "rel": "lightbox"
         },
         "content-type": "content-test/weird",
