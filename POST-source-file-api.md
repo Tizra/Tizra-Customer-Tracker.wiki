@@ -63,10 +63,11 @@ The operation field is mandatory.
 
 There are several properties defined on source files that affect system behavior:
 
-+ `isDownload` the value "true" specifies that the file should be delivered to a browser with the `Content-Disposition: attachment` header set. This requests that the file to be downloaded, rather than displayed in the browser directly. False will not specify the attachment option to `Content-disposition:`, but will still set the filename attribute on the `Content-Disposion:` header, which will ensure that a meaningful name is available to a browser performing a "save as".
++ `isDownload` the value "true" specifies that the file should be delivered to a browser with the `Content-Disposition: attachment` header set. This requests that the file to be downloaded, rather than displayed in the browser directly. False will not specify the attachment option to `Content-disposition:`, but will still set the filename attribute on the `Content-Disposion:` header, which will ensure that a meaningful name is available to a browser performing a "save as". Note that this cannot affect the delivery of URL `isUrlName` meta-files as described below.
 + `DisplayName` the value of this is a string name that should be used in displaying links to this attachment in the Tizra reader interface.
 + `isVisible` if "true" this file will be displayed in reader download lists; if "false", it will not.
 + `isUrlName` if `true` The filename of this file will be rendered as a URL in the reader. With proper URL %-escaping, this URL can be an absolute URL for another site. While it is currently possible to store file content in a "URL file" this may not be supported in the future.
+  +  Sometimes it's desirable to use a URL for an external resource that is relative to a location that can be changed. To provide for that, it is possible to create a design property that will prefix a string to all URL resources in a given Tizra Source. The name of that design property is `${sourceName?lower_case}-url-prefix` where sourceName is the source in question. If defined the value of this property will be appended the beginning of any `isUrlName` meta-files in a given source.
 
 File metadata updates can re-order files within a source (thus changing the rendering of the document from its publication source files). The default behavior stores files in chronological order of creation. Using `PUT` to update the contents of a file does not affect file ordering once a file has been created.
 
