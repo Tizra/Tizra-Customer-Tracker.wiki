@@ -1,16 +1,16 @@
 # Advanced customization
 
-###[[Design Parameters]]
+### [[Design Parameters]]
 In addition to design parameters that are created to enable easy variation of a Tizra design, there are special built-in design parameters that control special features.
 
-###[Customizing Tizra Reader](wiki/Customizing-New-Reader)
+### [Customizing Tizra Reader](wiki/Customizing-New-Reader)
 How to customize the Tizra reader. Also, read about the 2.0 reader interface [[Reader-2.0]]. Enable it for your staging site and see what it's like. (faster for one thing!).
 
-###[[Customized Links In PDFs]]
+### [[Customized Links In PDFs]]
 
 Describes how it's possible to customize some aspects of links (like whether they open a new window) by using special Tizra fragment-identifiers (URL hash-strings).
 
-###[[Annotations]]
+### [[Annotations]]
 
 Tizra implements the Annotator.js V1 protocol, allowing readers to make annotations within the Tizra Reader. Tizra has to take some actions to enable annotations, and there are some templates that need to be added to your design for Annotations to work.
 
@@ -40,7 +40,7 @@ This also allows you to apply the advanced property settings to system-defined t
 
 Custom URLs are now handled as properties \[except that they are always the same in staging and live\], so you can use the filter to look up a URL while administering a site.
 
-###[[Email templates reference]]
+### [[Email templates reference]]
 How to use Freemarker macros to customize Tizra-generated emails to you and to customers.
 
 # For programmers and large sites
@@ -53,13 +53,13 @@ Describes the Tizra JSon data retrieval interfaces, which can be used by javascr
 
 Documents the techniques used to create secure URLs that update (and/or create) user accounts, and set their access privileges on the Tizra system. These urls can also log in a user and refer them to any page on a Tizra site. This provides a simple, but quite flexible, mechanism for sign-on integrations between Tizra sites and other web sites.
 
-###[[Advanced user import]]
+### [[Advanced user import]]
 How to upload lists of users and create accounts from them.
 
-###[[Account Updates]]
+### [[Account Updates]]
 This is the first instance of a Tizra notification interface, which can securely post information in JSon format to a remote server when Tizra accounts are updated.
 
-<!-- ###[Tizra WebDAV for programmers](WebDAV)
+<!-- ### [Tizra WebDAV for programmers](WebDAV)
 A description of the details of using WebDAV to update a site. -->
 
 ## [Administrative APIs](wiki/administrative-apis)
