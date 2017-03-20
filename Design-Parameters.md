@@ -31,7 +31,25 @@ So if you wanted to control the page thumbnail feature on a document-by-document
 
 Some of these are described in more detail elsewhere, but this list is intended to summarize what parameters exist in a single place:
 
+### General Parameters
+
 + `siteFavicon` _(string)_ URL of favicon to use for the site. Defaults to `/aa_images/favicon.ico`.
+
++ `doctypeDeclaration` _(text)_ You can include an HTML doctype to be used for all non-reader Tizra pages.
+
++ `contentTypeForHTML` _(string)_ You can set an alternate content-type for the delivery of HTML pages, for instance `application/xhtml+xml`
+
++ `macroTemplatesIncludeMarkup` _(true/false)_ Set this on a site, (or publication) if you want any special templates in the markup to suppress automatically generated display of metadata. Can be used to create highly customized markup.
+
++ `displayOverrideTemplate` _(text)_ Freemarker template that will be used instead of any Tizra-generated pages. This should only be used as a per-object override on a Static page, where it can be useful to create completely custom HTML content, with direct control over the HTML `<head>`, _etc._ While it is possible, defining it in a desing or on a Site level will completely disable all Tizra page formatting (including the reader). This is not recommended and is reserved for potential experimental use by Tizra staff.
+ 
++ `suppressAllIndex` _(true/false)_ Suppress the display of the ALL letters index item in indexes, even if autoPagination is turned on. Allows optimization of response time for sites with very long publication lists.
+
++ `autoPaginate` _(true/false)_ Enables automatic pagination of all list blocks in Tizra pages, and must be set true for the ALL option to be selectable in Index pages.
+
++ `Tizra-Tizra-DefaultExclusions` _(JSon Array of strings)_ This JSon Array contains the names of views that should normally be marked as excluded from access when a new offer is created.
+
+### Reader-related
 
 + `enableReadSpeaker` _(true/false)_ Determines whether ReadSpeaker text reading should be used. (The ReadSpeaker feature requires a paid vendor agreement, and additional configuration). Default `false`.
 
@@ -43,7 +61,11 @@ Some of these are described in more detail elsewhere, but this list is intended 
 
 + `defaultLinkTarget` _(string)_ Value of the link target attribute to be used for content links that do not have one specified in the source document. Defaults to `_self`
 
++ `EnableNewReader` _(true/false)_ Should the Tizra reader be active for the site? (At this point very few sites attempt to create their own readers). Default `false`.
+
 + `useBetaReader` _(true/false)_ Should the current production version of the reader be used, or the original version? Default `false`. (for compatibility, but we set to true for all new sites)
+
++ *at this point we highly recommend all sites set `EnableNewReader` and `useBetaReader` to true.
 
 + `readerLogoLink` _(text)_ URL to be used in the href of the link from the Logo in the default reader header. Defaults to `/` (site home page).
 
@@ -61,8 +83,6 @@ Some of these are described in more detail elsewhere, but this list is intended 
 
 + `enableAddThis` _(true/false)_ Should the AddThis social media plugin be active on reader pages. Default: `true`.
 
-+ `EnableNewReader` _(true/false)_ Should the Tizra reader be active for the site? (At this point very few sites attempt to create their own readers). Default `false`.
-
 + `readerHelp` _(html/text)_ Contents of the help block. Cannot be a file parameter.
 
 + `downloadHeader` _(string)_ The content of the header tag for the entire downloads area. Defaults to `${document name} resources`.
@@ -79,21 +99,9 @@ Some of these are described in more detail elsewhere, but this list is intended 
 
 + `t-page-body-class` _(string)_ HTML classes to add the the `<body>` tag for a page. Default: no classes added.
 
-+ `doctypeDeclaration` _(text)_ You can include an HTML doctype to be used for all non-reader Tizra pages.
-
-+ `contentTypeForHTML` _(string)_ You can set an alternate content-type for the delivery of HTML pages, for instance `application/xhtml+xml`
-
-+ `macroTemplatesIncludeMarkup` _(true/false)_ Set this on a site, (or publication) if you want any special templates in the markup to suppress automatically generated display of metadata. Can be used to create highly customized markup.
-
-+ `displayOverrideTemplate` _(text)_ Freemarker template that will be used instead of any Tizra-generated pages. This should only be used as a per-object override on a Static page, where it can be useful to create completely custom HTML content, with direct control over the HTML `<head>`, _etc._ While it is possible, defining it in a desing or on a Site level will completely disable all Tizra page formatting (including the reader). This is not recommended and is reserved for potential experimental use by Tizra staff.
- 
-+ `suppressAllIndex` _(true/false)_ Suppress the display of the ALL letters index item in indexes, even if autoPagination is turned on. Allows optimization of response time for sites with very long publication lists.
-
-+ `autoPaginate` _(true/false)_ Enables automatic pagination of all list blocks in Tizra pages, and must be set true for the ALL option to be selectable in Index pages.
-
 + `alwaysUsePageImages` _(true/false)_ If set to true, the system will refuse to deliver page PDF files to any browser other than iOS. Exception is currently made for iOS on devices as a way to support pinch-to-zoom. If you are logged in as a Tizra administrator you will still be able to download a single-page PDF, for debugging purposes.
 
-+ `Tizra-Tizra-DefaultExclusions` _(JSon Array of strings)_ This JSon Array contains the names of views that should normally be marked as excluded from access when a new offer is created.
+### File parameters
 
 The following parameters are File Parameters (or can be declared as Files in a design). A File value cannot be overridden by an object property or an advanced site setting.
 
