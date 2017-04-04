@@ -46,7 +46,7 @@ This record can contain the following fields:
 
 The return result includes a URL that can be used from a browser to login a user and update that user's session privileges appropriately. The URL contains a unique, one-time-use token that links the result of the API request made by a remote server to a site access request made from the user's browser). This URL is returned in the Location header of the result. The JSon record returned will also contain the URL as the value of the `location` field.
 
-### #note A note on Licenses
+### A note on Licenses
 Note that all licenses in a user's session are displayed by the Tizra License List block, as are all the User Sets that a user belongs to as a result of their Tags. This includes Session licenses. The License list block displays the metadata for the controlled object for each license, and takes all the options of the regular Tizra List block, so the list can be extended to include subsidiary resources such as attachments, and/or collection contents.
 
 This means that Tizra can display a list of accessible content, even when all licenses are Session Licenses, added to the user's session upon login.
