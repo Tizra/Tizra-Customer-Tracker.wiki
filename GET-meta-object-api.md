@@ -1,6 +1,6 @@
 ## (Server) `GET` for Tizra objects
 
-Separate pages document the details of specific objects, but anything that has a `tizra-id` can be described by a `GET` operation to its admin URL. (_e.g._ `/admin-api/<site>/objects/<tizra-id>).
+Separate pages document the details of specific objects, but anything that has a `tizra-id` can be described by a `GET` operation to its admin URL. (_e.g._ `/admin-api/<site>/objects/<tizra-id>`).
 
 For example a book might return:
 
