@@ -1,4 +1,4 @@
-#Document Modeling in Tizra
+# Document Modeling in Tizra
 
 These are a few notes on the kinds of representation that Tizra supports, and the kinds of extensions that we expect to support over time, specifically as they apply to the representation of publications. By describing some features in terms of their larger application, I am trying not only to show something of what we think the future holds, but to point out the scope of modeling that makes sense within Tizra.
 
@@ -6,7 +6,7 @@ Tizra was designed to work with long-form content, specifically books, and so is
 
 This focus on long-form content and disaggregation of content makes Tizra somewhat different from a typical journal publishing system, where the most important requirements from a search and access control point of view can be resolved at the article level. This is true at a high level, and is not intended to imply a simplistic view of journal content: there are many reasons to represent articles in more detail (extraction of illustrations, specialized indexing, and reflowable content among them), and these are all things that expanded data formats would bring to Tizra as well.
 
-##Tizra modeling principles
+## Tizra modeling principles
 
 Content modeling generally focuses on identifying the hierarchy of elements that compose a document, in a uniform, complete model that extends from highlighted words and meaningful components of bibliographic entries, up to large-scale components like Chapters, Sections, Volumes ... whatever makes sense for the particular document. This is almost always done in XML. Tizra's design as a publication system means that this kind of complete model is not actually needed (Pdf, in particular, lacks dependable access to much meaningful structure below the page level).
 
@@ -37,7 +37,7 @@ When source files are uploaded to a MetaSource that can be processed
 
 There is a type system associated with MetaObjects, and each MetaType is associated with a simple schema definition, enumerating the names and types of the objects properties, and the name of its MetaSources (and whether they contain content to be processed on publication, or are to be delivered as-is). The built-in metatypes are associated with their system behavior, but subtypes can be created. Subtypes inherit property and MetaSource definitions from their parents.
 
-###Metadata properties
+### Metadata properties
 There is no notion of a traditional hierarchical metadata record in Tizra. The primary metadata in the Tizra system is a simple property system. (Tizra could store records in MARC, XML, or other formats, but only as a single field) Any object that can have metadata has a list of named properties with values of various types (as described in this incomplete list):
 
 + `keyword` a string that is indexed as an unparsed primitive value
