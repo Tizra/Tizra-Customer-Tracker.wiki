@@ -54,11 +54,15 @@ A full query is made by means of a JSon record:
 
 Returns a JSon array of values for a given field, restricted by a search query or metatype. These can be simple strings, or JSon records including values, as well as the number of occurences of those values.
 
-Parameters to the `GET` operation are:
+Parameters to the `GET` and `POST` operations are compatible:
 
 * **meta-type** The type of object being searched
 * **prop-names** Repeatable parameter specifying property values of interest
 * **full-info** If true, specifies that the results should be records of information about each term, including the number of occurrences.
+* **prefix** Prefix that must be present for a value to be enumerated. This field should not repeat. Results are currently undefined if multiple properties are specified for prop-names. 
+* **sort-values** Should the values be sorted alphabetically
+* **filter-licenses** true if views should be limited to content the user and current session can access.
+* **filter-collection-id** tizra-id of a collection to filter by
 
 For example a URL like 	`http://autotest.autotest.com:8080/api/prop-values?meta-type=Book&prop-names=Keywords&full-info=true` might return something like the following:
 
