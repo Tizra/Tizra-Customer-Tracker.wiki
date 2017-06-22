@@ -1,4 +1,4 @@
-### SSL Delivery
+### SSL Delivery (https: URLs)
 
 Tizra can configure your site to use secure (encrypted) delivery of content via the `https` protocol. This keeps data private during transmission to the user's browser, and verifies the identity of your site with an external authority (a registrar).
 
