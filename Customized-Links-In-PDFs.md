@@ -11,9 +11,11 @@ Links in the Tizra system are now divided into several types, depending on what 
 Tizra supports the following kinds of links:
 
 + **Page references** are any internal links in a PDF, and they are treated as they always were: they navigate within the reader. Until the link upgrade, they were treated as URL links to the URL for the page. Now they may have potentially different behavior.
++ **Logical page links** These link to a page based on its "Logical page number", _e.g._ roman numbered pages at the beginning of a book.
 + **Attachment references** are links that target a Tizra attachment. They are created by Acrobat links that specify a file to open. In the conversion from a PDF file link to an attachment link, the filename found in the PDF is used as the name of the attachment -- minus any leading path components. Path information is eliminated as most applications use absolute file paths encumbered with extra levels of directory information. In particular, Acrobat does not even allow the user to manually edit the path. It is the publisher's job to make sure that any needed attachments are uploaded to the publication, or the resulting reader links will return page not found.
 + **URL references** are links that specify a URL as the destination. In Acrobat they are opened by an external web browser. In Tizra, they are normally rendered as inline links within the reader window.  Previous to the link upgrade, all relative URLs were treated as filenames (and turned into attachment links), because Microsoft word treats file links as URL links. Absolute URLs have always been preserved as-is, navigating to their destinations in the reader's browser window.
-+ **Anchors** are rectangular areas of a page with names. They can be targeted by other links, and highlight on arrival.
++ **Anchors** are rectangular areas of a page with names. They can be targeted by other links, and highlight on arrival. In HTML or XML documents, these are HTML anchor elements.
++ **Anchor links** are links to anchor elements with the document specified by the base URL. The links will automatically redirect to the page containing the anchor. Default browser behavior will scroll the anchor into view, and CSS styles may be used to ensure that the anchor is highlighted in the document.
 + **Script links** (experimental) are links that specify a javascript to be executed in the browser. They are drawn from the Acrobat script links that execute Adobe's dialect of Javascript within Acrobat. Because Acrobat scripts won't work in a browser, these links have traditionally been ignored. Now these links will be preserved and run in the reader as onclick handlers for the link.
 
 ### Link markup in the browser:
@@ -62,6 +64,8 @@ The following customizations are defined at this time:
 + **tizra-class:** adds an HTML class or classes to the link element.
 + **tizra-define-anchor:**  defines a new link destination on the page to be highlighted on arrival when the browser URL contains a matching fragmentID.
 + **tizra-page:** sets the type of this link to a page link, and specifies the page number within the current PDF.
++ **tizra-logical-page:** sets the type of this link to a page link, and specifies the logical page number within the target.
++ **tizra-anchor-link:** creates a link to a document page based on the name of an anchor within that document. The anchor will be looked up, and the correct page will be visited. The Fragment ID of link dekuvered to the user will contain the anchor id already, to signal that the anchor should be highlighted, if the stylesheet so specifies.
 + **link-rel:** configures the html `rel` attribute for this link to a particular value. The value `lightbox`, for instance, will configure an image to appear in a popup lightbox window.
 + **link-title:** configures the html `title` attribute for this link to a particular value. This is used for accessibility access, and browser popup prompts when a link is rolled over. For `lightbox` links, the title is used to configure the caption for the popup window. As an attribute, titles are limited in length.
 
