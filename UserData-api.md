@@ -48,8 +48,9 @@ Fields that are present on all user accounts are the following:  `AdminTags`, `U
 
 The ones generally of interest are `AdminTags`, `UserName`, `FirstName`, `LastName`:
 
- +  `AdminTags` This is a list of Tizra keywords, that can be used to define user sets, which can provide licenses to content to an account based on it's properties.
- + `UserName` The user name for account login. May be an email address, on sites with online account signup, but when SSO is in use, is usually the unique identifier for the account on the remote system. A new Email address filed can be added in cases where SSO needs to track email.
+ +  `AdminTags`: This is a list of Tizra keywords, that can be used to define user sets, which can provide licenses to content to an account based on it's properties.
+ + `UserName`: The user name for account login. May be an email address, on sites with online account signup, but when SSO is in use, is usually the unique identifier for the account on the remote system. A new Email address filed can be added in cases where SSO needs to track email.
+ + `Firstname`, `LastName`: Pretty obvious...
 
 The other standard properties are for special use -- contact Tizra for details.
 
