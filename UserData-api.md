@@ -44,6 +44,14 @@ Here's a typical example:
    "user-status-description": "Active"
 }
 ```
+Fields that are present on all user accounts are the following:  `AdminTags`, `UserName`, `FirstName`, `LastName`,`UserVisibility`, `identifierType`, `userIdentifierStatus`.
+
+The ones generally of interest are `AdminTags`, `UserName`, `FirstName`, `LastName`:
+
+ +  `AdminTags` This is a list of Tizra keywords, that can be used to define user sets, which can provide licenses to content to an account based on it's properties.
+ + `UserName` The user name for account login. May be an email address, on sites with online account signup, but when SSO is in use, is usually the unique identifier for the account on the remote system. A new Email address filed can be added in cases where SSO needs to track email.
+
+The other standard properties are for special use -- contact Tizra for details.
 
 In this example, I've added an IsTeacher property with a boolean value to indicate whether the individual is a teacher. User groups in Tizra are based on the "AdminTags" property. The presence of a value in that keyword list indicates a property of the user in question. Instead of a boolean value keyword property, we could instead add a "teacher" tag to this list, which would allow it to control group membership (and access control) directly.
 
