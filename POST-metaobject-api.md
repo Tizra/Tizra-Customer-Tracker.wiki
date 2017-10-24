@@ -122,7 +122,7 @@ The `web-dav` URL is the URL for the accessing the file content of the resource 
 
 ## Updating content within a publication
 
-In addition to metadata records, each publication contains multiple `Sources`. These are areas within which files are stored, which are either deliverable verbatim (as "Attachments"), or are used in the publication process to create the pages of the document. The update of Sources and their file is described in [[POST-source-api]
+In addition to metadata records, each publication contains multiple `Sources`. These are areas within which files are stored, which are either deliverable verbatim (as "Attachments"), or are used in the publication process to create the pages of the document. The update of Sources and their file is described in [[POST-source-api]]
 
 # Resource Operations (`POST` to a specific resource URL returned on resource creation)
 
