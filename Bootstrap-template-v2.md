@@ -18,9 +18,9 @@
 
 ### screenshots of site settings
 
-<img src="bootstrap-v2-required-settings-1.png" width=100>
+<img src="bootstrap-v2-required-settings-1.png" width=200>
 
-<img src="bootstrap-v2-required-settings-2.png">
+<img src="bootstrap-v2-required-settings-2.png" width=200>
 
 ## Required site properties
 
@@ -29,7 +29,7 @@
 
 ### screenshot of site properties
 
-<img src="bootstrap-v2-required-props.png">
+<img src="bootstrap-v2-required-props.png" width=200>
 
 # Simple setup
 
@@ -37,7 +37,7 @@ The Tizra bootstrap template is designed to support “simple setup” scenarios
 
 ## navbar
 
-<img src="bootstrap-v2-nav.png">
+<img src="bootstrap-v2-nav.png" width=1000>
 
 
 The navbar consists of logo, quick search, nav buttons (right side) and nav links (gray strip).
@@ -80,7 +80,7 @@ Note that the full height of the image will always show, but the scaling algorit
 
 ### mobile
 
-<img src="bootstrap-v2-jumbotron-mobile.png">
+<img src="bootstrap-v2-jumbotron-mobile.png" width=300>
 
 
 ### jumbotron text
