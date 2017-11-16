@@ -37,7 +37,7 @@ The Tizra bootstrap template is designed to support “simple setup” scenarios
 
 ## navbar
 
-<img src="bootstrap-v2-nav.png" width=1000>
+<img src="bootstrap-v2-nav.png">
 
 
 The navbar consists of logo, quick search, nav buttons (right side) and nav links (gray strip).
@@ -100,7 +100,7 @@ The Tizra bootstrap template provides three configurable colors in site properti
 
 In the typical configuration, colorPrimary and colorNavLink will be set to the same color, though this isn’t required. For example, here are the Tizra default colors:
 
-<img src="bootstrap-v2-color-props.png">
+<img src="bootstrap-v2-color-props.png" width=300>
 
 
 The template calculates hovers and text colors automatically based on the site properties you provide. For example, button text will be white on a dark button and black on a light button. The calculation uses the YIQ colorspace to account for human perception of color contrast.
@@ -112,9 +112,9 @@ The template calculates hovers and text colors automatically based on the site p
 
 The per-user bookshelf provides a gallery list of the books and excerpts for which the user has a license. By default these are titled “My books” and “My chapters” on the bookshelf, and the content of their sections is controlled by an attribute on the div. If your site has different nomenclature, you can change the titles and adjust the metatype in the Free HTML blocks on the User Licenses page:
 
-<img src="bootstrap-v2-bookshelf-1.png">
+<img src="bootstrap-v2-bookshelf-1.png" width=300>
 
-<img src="bootstrap-v2-bookshelf-2.png">
+<img src="bootstrap-v2-bookshelf-2.png" width=300>
 
 
 **Tip:** data-metatype can be a comma-separated list in case you want to put books and excerpts together under one heading.
