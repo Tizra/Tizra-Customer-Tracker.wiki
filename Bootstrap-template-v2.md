@@ -20,7 +20,7 @@
 ![](https://d2mxuefqeaa7sj.cloudfront.net/s_BF4B127B500FD713931ED641A1FED81AFACEA3ECAC521174B75EB5BF89E40620_1510853750441_Screenshot-2017-11-16+Tizra+Publisher+for+Scampersandbox1.png)
 
 ## Required site properties
-- doctype Declaration: <!DOCTYPE html>
+- doctype Declaration: `<!DOCTYPE html>`
 - Enable macro template markup: No
 
 **screenshot of site properties**
