@@ -6,8 +6,6 @@
 - tested on Chrome, Firefox, Safari, MS Edge, Internet Explorer 11
 
 
-# Requirements
-
 ## Required site settings
 
 - maximum zoom level that will be visible for free: .31 (or higher)
