@@ -29,7 +29,7 @@
 
 ### screenshot of site properties
 
-<img src="bootstrap-v2-required-props.png" width=400>
+<img src="bootstrap-v2-required-props.png" width=500>
 
 # Simple setup
 
