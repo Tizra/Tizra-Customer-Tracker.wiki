@@ -18,7 +18,7 @@
 
 ### screenshots of site settings
 
-<img src="bootstrap-v2-required-settings-1.png">
+<img src="bootstrap-v2-required-settings-1.png" width=100>
 
 <img src="bootstrap-v2-required-settings-2.png">
 
