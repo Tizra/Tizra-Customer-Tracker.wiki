@@ -113,8 +113,7 @@ The template calculates hovers and text colors automatically based on the site p
 The per-user bookshelf provides a gallery list of the books and excerpts for which the user has a license. By default these are titled “My books” and “My chapters” on the bookshelf, and the content of their sections is controlled by an attribute on the div. If your site has different nomenclature, you can change the titles and adjust the metatype in the Free HTML blocks on the User Licenses page:
 
 <img src="bootstrap-v2-bookshelf-1.png" width=300>
-
-<img src="bootstrap-v2-bookshelf-2.png" width=400>
+<img src="bootstrap-v2-bookshelf-2.png" width=350>
 
 
 **Tip:** data-metatype can be a comma-separated list in case you want to put books and excerpts together under one heading.
