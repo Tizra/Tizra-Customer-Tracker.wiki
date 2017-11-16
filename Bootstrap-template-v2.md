@@ -18,9 +18,9 @@
 
 ### screenshots of site settings
 
-<img src="bootstrap-v2-required-settings-1.png" width=200>
+<img src="bootstrap-v2-required-settings-1.png" width=400>
 
-<img src="bootstrap-v2-required-settings-2.png" width=200>
+<img src="bootstrap-v2-required-settings-2.png" width=400>
 
 ## Required site properties
 
@@ -29,7 +29,7 @@
 
 ### screenshot of site properties
 
-<img src="bootstrap-v2-required-props.png" width=200>
+<img src="bootstrap-v2-required-props.png" width=400>
 
 # Simple setup
 
@@ -100,7 +100,7 @@ The Tizra bootstrap template provides three configurable colors in site properti
 
 In the typical configuration, colorPrimary and colorNavLink will be set to the same color, though this isn’t required. For example, here are the Tizra default colors:
 
-<img src="bootstrap-v2-color-props.png" width=300>
+<img src="bootstrap-v2-color-props.png" width=400>
 
 
 The template calculates hovers and text colors automatically based on the site properties you provide. For example, button text will be white on a dark button and black on a light button. The calculation uses the YIQ colorspace to account for human perception of color contrast.
@@ -114,7 +114,7 @@ The per-user bookshelf provides a gallery list of the books and excerpts for whi
 
 <img src="bootstrap-v2-bookshelf-1.png" width=300>
 
-<img src="bootstrap-v2-bookshelf-2.png" width=300>
+<img src="bootstrap-v2-bookshelf-2.png" width=400>
 
 
 **Tip:** data-metatype can be a comma-separated list in case you want to put books and excerpts together under one heading.
