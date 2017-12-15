@@ -128,7 +128,7 @@ In addition to metadata records, each publication contains multiple `Sources`. T
 
 Publishing or unpublishing a document is done by posting to the specific control URL for that document. All `POST`s to an object have an "operation" field, which specifies the operation to be performed, as follows:
 
-+ **`operation`** = "live". The resource in question will be published to the live site and the staging site.
++ **`operation`** = "live". The resource in question will be published to the live site and the staging site. **Note:** It's not possible to publish to live without also updating staging to match
 + **`operation`** = "staging". The resource in question will be published to the staging site only.
 + **`operation`** = "unpublish" The document will be unpublished from the live and staging versions of the site.
 + **`operation`** = "delete" The document will be completely deleted. This cannot be undone.
