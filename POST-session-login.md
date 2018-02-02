@@ -38,7 +38,7 @@ A `POST` operation to `/admin-api/<site-code>/session-login` will create the ses
 This record can contain the following fields:
 
 * `user-name` an account name to be used for the virtual acccount associated with the session to be created.
-* `props` properties of the virtual account to be created for the session.
+* `props` properties of the virtual account to be created for the session. This is similar to the `props` fields that appear throughout the Tizra APIs. You put any property names you want in this part of the record. IF there are properties defined for Tizra User Accounts with matching names, they will be updated when the user redeems their token and logs in.
 * `site-path` if present, is a URL path to a page on the site to which the user should be redirected once they are logged in.
 * `licenses` an array of license creation specifications for temporary licenses to be created for the duration of the user's login session. License specifications are described in the [license management documentation](POST-licenses). **Note that the `user-name` and `user-set-name` values in license specifications as described there would be redundant and should not be used in a login request. Also, matching options must be provided to select the content to be matched.**
 * `permanent-licenses` an array of license specifications for licenses that will be permanently added to the user account to be logged in. Note that this option will create duplicate licenses if specified on more than one login request.
