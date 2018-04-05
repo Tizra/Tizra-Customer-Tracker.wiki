@@ -24,7 +24,7 @@ Describes a widget approach to making embedding Tizra sample content in other we
 ### [[Customizing Tizra forms]]
 Describes pitfalls and issues if you want to replace a form that the Tizra server generates with one of your own.
 
-### [Search APIs]
+### [[Search APIs]]
 Describes pitfalls and issues if you want to replace a form that the Tizra server generates with one of your own.
 
 ## Advanced (or new) administration features:
