@@ -24,9 +24,6 @@ Describes a widget approach to making embedding Tizra sample content in other we
 ### [[Customizing Tizra forms]]
 Describes pitfalls and issues if you want to replace a form that the Tizra server generates with one of your own.
 
-### [[Search APIs]]
-Describes pitfalls and issues if you want to replace a form that the Tizra server generates with one of your own.
-
 ## Advanced (or new) administration features:
 
 ### [[Redemption Codes]]
@@ -55,6 +52,10 @@ How to use Freemarker macros to customize Tizra-generated emails to you and to c
 ### [[JSon Query Interface]]
 
 Describes the Tizra JSon data retrieval interfaces, which can be used by javascripts on a web site to implement complex features, and improve performance by incremental content delivery. These API calls do not require administrative access, and results are filtered to reflect that.
+
+### [[Search APIs]]
+
+The Query interface is oriented to simple queries, but if you really need to make more complex searches, or enumerate field values (*e.g.* for faceting), you need these more advanced APIs. Current documentation is under revision and incomplete.
 
 ### [URL-based SSO](wiki/URLValidation)
 
