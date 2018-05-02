@@ -67,7 +67,7 @@ All operations are relative to the site host name. This means that relative URLs
 * `/api/prop-values` Find values for a given field, as limited by metatype and/or search constraints. Some value search constraints require the use of JSon arguments via the POST method of this interface. The basic specification includes these query parameters: `meta-type`: limits the type of objects whose values are examined; `full-info=true` returns an array of records containing the  value, as well as the count of each field value; `prop-names` : repeatable parameter naming the field values desired; `prefix`: a string that limits the resulting values.
 * `/api/type-info` returns a record associating the name of each meta-type defined for the site with a map of the properties defined on that type, and their data types and indexing characteristics. This a decent chunk of pretty static information and is probably better cached than repeatedly queried.
 
-## [Search POST interface and advanced search specifications](POST-search)
+## [Search POST interface and advanced search specifications](../Search-APIs/)
 
 ## API description and version
 
