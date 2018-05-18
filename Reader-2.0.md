@@ -10,7 +10,7 @@ Aside from a more modern version of the javascript framework, and a certain numb
 
 create a new `true/false` design property called `useBetaReader`, and set it to true.
 
-##Downloads Panel
+## Downloads Panel
 
 The list of downloads now includes all attachments, including Free Attachments if there are any. The order of items is in terms of specificity and relevance, with content downloads, if present, taking first place. The contents of the downloads panel contain:
 
@@ -20,7 +20,7 @@ The list of downloads now includes all attachments, including Free Attachments i
 + **Document Attachments** These are the things attached directly to the document itself. Styles attached to these lists are the same as for **Local Attachments**
 + **Custom external URL prefix for a Source** You can add a prefix for all links stored in a particular Source, by setting a design property. setting a parameter like: `${sourceName?lower_case}-url-prefix`, will cause URLs referenced in that source to be prefixed by a string. For instance, defining a parameter like `attachments-url-prefix` would put a string in front of all the URLs the attachments area. This could be used if you need to link to externally-hosted items, but make it possible to change the base URL at a later date.
 
-###Header Overrides
+### Header Overrides
 The addition of more attachment sources means that the design parameters used to override the default headers have changed. The list of parameters is now:
 
 + `downloadHeader` is still the main header for the download block (H2)
