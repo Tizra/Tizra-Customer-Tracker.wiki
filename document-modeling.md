@@ -37,7 +37,7 @@ When source files are uploaded to a MetaSource that can be processed
 
 There is a type system associated with MetaObjects, and each MetaType is associated with a simple schema definition, enumerating the names and types of the objects properties, and the name of its MetaSources (and whether they contain content to be processed on publication, or are to be delivered as-is). The built-in metatypes are associated with their system behavior, but subtypes can be created. Subtypes inherit property and MetaSource definitions from their parents.
 
-###Metadata properties
+### Metadata properties
 There is no notion of a traditional hierarchical metadata record in Tizra. The primary metadata in the Tizra system is a simple property system. (Tizra could store records in MARC, XML, or other formats, but only as a single field) Any object that can have metadata has a list of named properties with values of various types (as described in this incomplete list):
 
 + `keyword` a string that is indexed as an unparsed primitive value; can be used to implement controlled vocabularies as  described in [Advanced Properties settings](wiki/Value-Restrictions-on-Properties)
