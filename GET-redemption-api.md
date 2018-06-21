@@ -35,7 +35,7 @@ The `access-control-id` is may be returned as an integer or as a *tizra-id*. If 
 
 It's possible to request formatted URLs when fetching a batch of redemption codes. This can be done by adding a `target-url` query parameter to the request.
 
-###Examples
+### Examples
 Here's an example:
 
 ```
