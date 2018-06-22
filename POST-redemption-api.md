@@ -2,7 +2,7 @@
 
 Redemption codes have URLs that are based at `/admin-api/<site>/redemptions`
 
-To create a one or more redemption codes, you submit a POST operation, and the result will return the a JSON array of strings, each of which is a single code to be used to redeem content.
+To create one or more redemption codes, you submit a POST operation, and the result will return the a JSON array of strings, each of which is a single code to be used to redeem content.
 
 Redemption codes are explained in the Tizra manual, but with the introduction of this API, there are a number of new features, so playing with the administrative interface is recommended, until the manual is updated.
 
