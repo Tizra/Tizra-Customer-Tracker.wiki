@@ -35,9 +35,7 @@ Don't forget to set the CSS content-type. As with graphics that cache timeout fo
 
 ### Reader Javascript support
 
-The new `readerCustomScripts` parameter can be defined, and the relevant javascript will be loaded into the reader, following jQueryMobile initialization and the Tizra reader initialization.  Remember that the reader is a controlled environment where Tizra is managing the overall interface structure and scripting environment, for user interaction and performance reasons. Be careful in your scripting. The reader scripting and markup may change significantly in subsequent releases (as it already has), and bug-fixes or performance adjustments may lead to small changes at any time. Read the jQery Mobile docs carefully if you are changing the reader, and try to avoid tricky overrides of the current behavior.
-
-<span id="rel-attributes"/>
+The new `readerCustomScripts` parameter can be defined, and the relevant javascript will be loaded into the reader, following jQueryMobile initialization and the Tizra reader initialization.  Remember that the reader is a controlled environment where Tizra is managing the overall interface structure and scripting environment, for user interaction and performance reasons. Be careful in your scripting. The reader scripting and markup may change significantly in subsequent releases (as it already has), and bug-fixes or performance adjustments may lead to small changes at any time. Read the jQuery Mobile docs carefully if you are changing the reader, and try to avoid tricky overrides of the current behavior.
 
 ### Link Roles: `rel` attributes
 Link attachments and links within a PDF (see [[Customized-Links-In-PDFs]]) can now have values of the `rel` link attribute specified for them. Certain rel values have predefined meanings to Tizra. Other values can be used to activate special handling of link targets by means of javascript. Values that are currently significant to Tizra are:
