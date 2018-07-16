@@ -1,8 +1,8 @@
-# Introduction to JSon administrative APIs
+# Introduction to JSON administrative APIs
 
 These APIs allow for advanced remote administration of Tizra sites, including updates, publication, etc.  Contact Tizra before using these interfaces to ensure that you receive appropriate support, and that you can be notified of any changes or adjustments to the APIs.
 
-Tizra has adopted the use of JSon data formats for the transmission of information in our APIs. We lose a little bit in terms of XML tooling (most significantly the several XML schema languages that could be used). The tradeoff makes good sense given the overall gain in the simplicity of the programming at both ends, the widespread adoption of JSon in many places, as well as its inherent integration with browser technology.
+Tizra has adopted the use of JSON data formats for the transmission of information in our APIs. We lose a little bit in terms of XML tooling (most significantly the several XML schema languages that could be used). The tradeoff makes good sense given the overall gain in the simplicity of the programming at both ends, the widespread adoption of JSON in many places, as well as its inherent integration with browser technology.
 
 This page attempts to give the context needed to understand and get started with the API. as well as the practical details (authentication) needed to use it. The actual calls are summarized here:
 
@@ -22,11 +22,11 @@ In managing publications in the Tizra system, there are many options for how to 
 
 [Introduction to issues in document modeling with Tizra](document-modeling)
 
-[Tizra objects are represented by hierarchical data records using JSon notation.](Tizra-data-records)
+[Tizra objects are represented by hierarchical data records using JSON notation.](Tizra-data-records)
 
 # General considerations on REST and Tizra APIs
 
-Tizra's Json protocols are intended to be RESTful in a relatively serious way. They use HTTP mechanisms and verbs (including `GET`, `POST`, `DELETE`, etc.). Tizra's REST URLs frequently include query parameters. HTTP status codes are used to indicate the success of operations and whether they can be retried or not. Administrative operations (most often `POST` or `PATCH`) either return an immediate status, or create a resource to represent the request. Such request resources can be polled to determine status, although callbacks are strongly preferred to polling when a notification of a completion status is required.
+Tizra's JSON protocols are intended to be RESTful in a relatively serious way. They use HTTP mechanisms and verbs (including `GET`, `POST`, `DELETE`, etc.). Tizra's REST URLs frequently include query parameters. HTTP status codes are used to indicate the success of operations and whether they can be retried or not. Administrative operations (most often `POST` or `PATCH`) either return an immediate status, or create a resource to represent the request. Such request resources can be polled to determine status, although callbacks are strongly preferred to polling when a notification of a completion status is required.
 
 ## HTTP methods supported
 
@@ -80,6 +80,5 @@ Each of these names is currently constructed by the system in a regular way, and
 + **Testing site:** `s<some number>-test.tizrapublisher.com` _e.g._ (http://s26475054-test.tizrapublisher.com/). Accesses to the test site must be made by a user logged into an administrative account, but that account is not granted any special access privileges.
 + **Staging site:** `s<some number>-preview.tizrapublisher.com` _e.g._ (http://s26475054-preview.tizrapublisher.com/). Access to this requires an administrative login, and all access is granted, although offers are displayed, as on the live site.
 + **CMS site:** `s<some number>-cms.tizrapublisher.com` _e.g._ (http://s26475054-cms.tizrapublisher.com/). This is not guaranteed to be a complete and consistent site when accessed in a browser (since derived objects like Pages are created only on publication of a document), but resources and metadata fetched under this hostname reflect the unpublished content in the administration interface.
-
 For instance 
 `http://s26475054-cms.tizrapublisher.com/api/query?tizra-id=2s22` would return information on the content-management state of an object, while 'http://s26475054.tizrapublisher.com/api/query?tizra-id=2s22' would return information on the live state of that object, _if and only if_ it is published to live.
