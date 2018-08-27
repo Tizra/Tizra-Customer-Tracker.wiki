@@ -100,7 +100,7 @@ algorithm will crop evenly from the sides for mobile devices. See how the
 default jumbotron image is wide on desktop and narrow on mobile, but always
 full-height:
 
-[cols=".^1,.^1",options="header"]
+[cols=".<1,.<1",options="header"]
 |===
 | Desktop | Mobile
 | image:quickstart-jumbotron-desktop.png[desktop,300]
@@ -193,7 +193,7 @@ controlled by an attribute on the div. If your site has different
 nomenclature, you can change the titles and adjust the metatype in the Free
 HTML blocks on the User Licenses page:
 
-[cols=".^300,.^350"]
+[cols=".<300,.<350"]
 |===
 | image:quickstart-bookshelf-1.png[screenshot]
 | image:quickstart-bookshelf-2.png[screenshot]
@@ -277,14 +277,14 @@ The Quickstart template has built-in support for redemption codes, however
 it is disabled by default. To enable it, first make sure that redemption
 codes are enabled in site settings, then adjust these site properties:
 
-`RedemptionLinkEnabled`:: shows a link on the user's bookshelf to initiate
+[cols=".<1,.<1"]
+|===
+| `RedemptionLinkEnabled` shows a link on the user's bookshelf to initiate
 the process of activating a redemption code.
-
-image::quickstart-redemption-link.jpg[screenshot,300]
-
-`RedemptionOnToC`:: shows a button on the detail pages which behaves in the
+| `RedemptionOnToC` shows a button on the detail pages which behaves in the
 same way as the link on the bookshelf page. (The button will only show if
 the signed-in user doesn't have access to the content already.)
-
-image::quickstart-redemption-on-toc.jpg[screenshot,300]
+| image:quickstart-redemption-link.jpg[screenshot,300]
+| image:quickstart-redemption-on-toc.jpg[screenshot,300]
+|===
 
