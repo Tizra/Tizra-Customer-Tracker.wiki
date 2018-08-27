@@ -39,7 +39,7 @@ scenarios out of the box:
 
 == Requirements
 
-=== Required site settings
+=== required site settings
 
 - maximum zoom level that will be visible for free: .31 (or higher)
 - EnableIE7Compatibility: No
@@ -47,22 +47,19 @@ scenarios out of the box:
 - Generate old-style Tizra markup: No
 - Support old `<div class="wrapper">`: No
 
-.First screenshot of required settings
 image::quickstart-required-settings-1.png[screenshot,400]
 
-.Second screenshot of required settings
 image::quickstart-required-settings-2.png[screenshot,400]
 
-=== Required design properties
+=== required site properties
 
 - doctype Declaration: `<!DOCTYPE html>`
 - Enable macro template markup: No
 
-.Screenshot of required design properties
 image::quickstart-required-props.png[screenshot,500]
 
 
-== Customizable design properties
+== Customizable site properties
 
 === colors
 
@@ -77,7 +74,6 @@ In the typical configuration, `colorPrimary` and `colorNavLink` will be set
 to the same color, though this isn’t required. For example, here are the
 Tizra default colors:
 
-.Screenshot of color properties
 image::quickstart-color-props.png[screenshot,400]
 
 The template calculates hovers and text colors automatically based on the
@@ -104,11 +100,11 @@ algorithm will crop evenly from the sides for mobile devices. See how the
 default jumbotron image is wide on desktop and narrow on mobile, but always
 full-height:
 
-.Jumbotron image on desktop
-image::quickstart-jumbotron-desktop.png[screenshot,300]
-
-.Jumbotron image on mobile
-image::quickstart-jumbotron-mobile.png[screenshot,300]
+[cols="1,1",options="header"]
+|===
+| Desktop | Mobile
+| image:quickstart-jumbotron-desktop.png[desktop,300]
+| image:quickstart-jumbotron-mobile.png[mobile,300]
 
 ==== jumbotron text
 
@@ -121,7 +117,6 @@ available that omits the jumbotron image.
 
 === navbar
 
-.Screenshot of the navbar
 image::quickstart-nav.png[screenshot]
 
 The navbar consists of logo, quick search, nav buttons (right side) and nav
@@ -135,11 +130,21 @@ mobile since the markup is reused there with a mobile presentation.
 
 === shopping cart
 
+image::quickstart-nav-shopping-cart.png[screenshot]
+
 The cart icon is included by default but can be disabled for sites
 without e-commerce. To disable the cart, comment it out in the
 `navButtons` site property.
 
+=== home
+
+image::quickstart-nav-home.png[screenshot]
+
+The home link is configured in the `navLinks` site property.
+
 === browse titles
+
+image::quickstart-nav-browse.png[screenshot]
 
 By default "Browse Titles" is shown and links to the alphabetical book
 index. There are two other links available but commented by default:
@@ -162,6 +167,8 @@ by the same admin tag.
 
 === my bookshelf and my account
 
+image::quickstart-nav-bookshelf-account.png[screenshot]
+
 The "My Bookshelf" and "My Account" nav items link to `~userLicenses` and
 `~userInfo` respectively. Note that because the `~userLicenses` URL needs
 a Tizra id for context, the HTML has href="#" and is updated by Tizra
@@ -169,12 +176,14 @@ JavaScript automatically.
 
 === quick search
 
+image::quickstart-nav-search.png[screenshot]
+
 The screenshot above shows a scope selector with "All Documents" selected.
 The scope selector is hidden by default—it displays automatically when
 there multiple contexts available to search. Note that on mobile the scope
 selector is always hidden for simplicity and ease of use.
 
-== bookshelf
+== Bookshelf
 
 The per-user bookshelf provides a gallery list of the books and excerpts
 for which the user has a license. By default these are titled "My books"
@@ -183,9 +192,10 @@ controlled by an attribute on the div. If your site has different
 nomenclature, you can change the titles and adjust the metatype in the Free
 HTML blocks on the User Licenses page:
 
-// note single-colon for inline images side-by-side
-image:quickstart-bookshelf-1.png[screenshot,300]
-image:quickstart-bookshelf-2.png[screenshot,350]
+[cols="300,350"]
+|===
+| image:quickstart-bookshelf-1.png[screenshot]
+| image:quickstart-bookshelf-2.png[screenshot]
 
 TIP: data-metatype can be a comma-separated list in case you want to put
 books and excerpts together under one heading.
@@ -195,7 +205,7 @@ books and excerpts together under one heading.
 By default, collections are shown in their own "My collections" section of
 the bookshelf. If the user doesn't have any collection licenses, the
 section is omitted. The inclusion of the "My collections" section is
-controlled by the design property `Bookshelf Has Collections Section`
+controlled by the site property `Bookshelf Has Collections Section`
 
 In the "My collections" section, the Quickstart template looks for a cover
 image as a http://support.tizra.com/tizra_help_manual_v2-9/120[property on
@@ -210,7 +220,7 @@ behavior, it can be controlled by disabling "Enumerate the contents of
 collections" in the "User Account Licenses" block on the "User Licenses"
 layout.
 
-== detail (toc) pages
+== Detail (ToC) pages
 
 This section applies to the following pages:
 
@@ -233,7 +243,7 @@ IMPORTANT: Make sure the "maximum zoom level that will be visible for free"
 is set to 0.31 or higher in site settings, otherwise the automatic cover
 images might not work.
 
-=== abstract and details
+=== metadata
 
 On the book and excerpt detail pages, the abstract is displayed long-form
 and the rest of the metadata is displayed in columns:
@@ -257,3 +267,18 @@ class `js-prop-value` and inner div has `class="js-content"
 data-prop="AboutAuthor"`
 
 image::quickstart-about-the-author.png[screenshot]
+
+== Redemption codes
+
+The Quickstart template has built-in support for redemption codes, however
+it is disabled by default. To enable it, first make sure that redemption
+codes are enabled in site settings, then adjust these site properties:
+
+`RedemptionLinkEnabled`:: shows a link on the user's bookshelf to initiate
+the process of activating a redemption code.
+
+`RedemptionOnToC`:: shows a button on the detail pages which behaves in the
+same way as the link on the bookshelf page. (The button will only show if
+the signed-in user doesn't have access to the content already.)
+
+
