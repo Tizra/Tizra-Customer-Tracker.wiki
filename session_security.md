@@ -1,5 +1,5 @@
 # Simple authorization
-It's possible to use a simple authentication token to authorize a JSon API call. This is done by adding a `Tizra-Authentication-Token` header to a request. This method can only be used over a secure connection, and provides some level of meaningful security (up to MITM attacks).
+It's possible to use a simple authentication token to authorize a JSOn API call. This is done by adding a `Tizra-Authentication-Token` header to a request. This method can only be used over a secure connection, and provides some level of meaningful security (up to MITM attacks).
 
 The API token can be set in the Advanced Site properties tab of a site.
 

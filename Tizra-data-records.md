@@ -5,7 +5,7 @@ A Tizra resource can have many parts to it, and a Tizra resource record can upda
 
 Every instance of a Tizra object has a type (MetaType). This type system is described in the [document modeling documentation](Document-Modeling-in-Tizra).
 
-One currently undocumented feature of the JSon query API is the `type-info` API call. This will return a list of all the MetaTypes defined for a particular site, and may be useful for you in understanding Tizra metaData (and potentially for checking that definitions exist for all the fields you are interested in).
+One currently undocumented feature of the JSON query API is the `type-info` API call. This will return a list of all the MetaTypes defined for a particular site, and may be useful for you in understanding Tizra metaData (and potentially for checking that definitions exist for all the fields you are interested in).
 
 [A typical list of MetaType information](Meta-Types).
 
@@ -28,7 +28,7 @@ Associated with each TOC entry is a page index within the document (a 1-based nu
 **_Note_**: There are some redundant field names included in query results for compatibility reasons. These are often camelcase names, but we are moving to the use of hyphenated names in the APIs. Duplicates like `urlId` and `tizraId` have been deleted from record examples.
 
 
-**_Note_**: The query interface allows significant bandwidth reduction by filtering of fields and properties. When implmenting JSon queries on page javascripts, make sure to limit the information requested to that needed.
+**_Note_**: The query interface allows significant bandwidth reduction by filtering of fields and properties. When implmenting JSON queries on page javascripts, make sure to limit the information requested to that needed.
 
 ## Properties (under `props`) that occur on all or most objects
 

@@ -1,6 +1,6 @@
 ## License `POST` method
 
-Posting to the `/licenses` URL path in the admin-api will create a new license. The JSon value posted represents the new license to be created, and to what objects it should apply.
+Posting to the `/licenses` URL path in the admin-api will create a new license. The JSON value posted represents the new license to be created, and to what objects it should apply.
 
 A typical post might be to a URL like `https://secure.agilepdf.com/admin-api/9p2/licenses`, with a message body like this:
 

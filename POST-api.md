@@ -24,6 +24,6 @@ Described in [[POST-redemption-api]]
 
 ## `POST` (Client): status tracking 
 
-Tizra software acts as a client to `POST` messages to external servers on the occurrence of significant events. One example is the Tizra [account status update interface](Account-Updates), by means of which Tizra submits JSon status updates to a remote server when user accounts are updated (administratively or by the user).
+Tizra software acts as a client to `POST` messages to external servers on the occurrence of significant events. One example is the Tizra [account status update interface](Account-Updates), by means of which Tizra submits JSON status updates to a remote server when user accounts are updated (administratively or by the user).
 
 Tizra will `POST` selected resource status updates (such as the completion of publication), to a remote server (often as requested in a prior interaction).

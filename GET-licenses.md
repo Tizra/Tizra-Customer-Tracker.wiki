@@ -26,7 +26,7 @@ An example return value from a `GET` request to `https://secure.agilepdf.com/adm
 		]
 	}
 
-The values returned from this operation are paginated the same way as values returned from the [[JSon Query Interface]].
+The values returned from this operation are paginated the same way as values returned from the [[JSON Query Interface]].
 
 It is also possible to get a list which contains license records directly rather than the URLs to manage them. This can 
 be done by adding a boolean query parameter `full-list`. So for instance, a query similar to the one above, like this:

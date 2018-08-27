@@ -54,7 +54,7 @@ There is one composite type in the Tizra system, `list`. The most important list
 + `string-list` This is a list of tokenized strings. Used in Tizra for things like author lists, where there is a series of components, but each one may be tokenized for search (e.g. on last name)
 + `boolean-list`, `integer-list`, etc. These exist in the system but are not generally used at this time.
 
-**JSon Note** All list types are represented by semicolon-separated escaped strings internally, but in the next version of the JSOn APIs we will return list format properties as JSon Arrays rather than encoded strings.
+**JSON Note** All list types are represented by semicolon-separated escaped strings internally, but in the next version of the JSOn APIs we will return list format properties as JSON Arrays rather than encoded strings.
 
 We do not anticipate directly supporting more complex metadata as part of suystem operation (rather than as a resource for delivery to users). We believe that all the information needed to control publication could be extracted from such records and stored in Tizra-native form to control access and support search.
 

@@ -1,4 +1,4 @@
-# Tizra JSon query Interface
+# Tizra JSON query Interface
 
 The Tizra Json interface allows a lot of information to be pulled from the Tizra system in Json format, for easy manipulation by browsers. These calls are meant to be used in site implementations when called by javascripts from the a user's browser; they are not intended as administrative interfaces.  While the data formats (and underlying interface code) are shared with the administrative interfaces for consistency, information on=the queried objects is filtered.
 
@@ -10,13 +10,13 @@ Query strings are used to select objects for information retrieval. The API curr
 
 ### field visibility
 
-For security reasons, the Tizra API will not expose fields to JSon that are completely hidden from users, except for a few explicit exceptions (like the BypassToC field, which is non-sensitive, and useful for controlling displays and links). This prevents the inadvertent leakage of internal system information, and allows sites to include metadata that is not appropriate for end users to see. If such fields were available via JSon anyone could see them simply by reading the javascript for a page, and then issuing their own JSon calls.
+For security reasons, the Tizra API will not expose fields to JSON that are completely hidden from users, except for a few explicit exceptions (like the BypassToC field, which is non-sensitive, and useful for controlling displays and links). This prevents the inadvertent leakage of internal system information, and allows sites to include metadata that is not appropriate for end users to see. If such fields were available via JSON anyone could see them simply by reading the javascript for a page, and then issuing their own JSON calls.
 
 However, it is often useful to hide a rarely used or very large field from list views and show it on demand when the user clicks on a link. The list view delivers all visible fields, leaving it to javascript and CSS to determine which fields are visible.
 
-We've seen significant performance improvements by using JSon to fetch these large or rarely-needed properties on demand when the user clicks. Once the Ajax delivery completes, the browser modifies the markup on the fly, and the user sees the information. With observed JSon response times under 50ms for a typical abstract, this performs really well!
+We've seen significant performance improvements by using JSON to fetch these large or rarely-needed properties on demand when the user clicks. Once the Ajax delivery completes, the browser modifies the markup on the fly, and the user sees the information. With observed JSON response times under 50ms for a typical abstract, this performs really well!
 
-To hide a property from visibility in list blocks you need to uncheck the "show to user" flag on the property. That will also hide the field from JSon (defeating the purpose). The way around this is to also make that field "Show in Search" which will add that field to the advanced search dialog (fine for an abstract, for instance).
+To hide a property from visibility in list blocks you need to uncheck the "show to user" flag on the property. That will also hide the field from JSON (defeating the purpose). The way around this is to also make that field "Show in Search" which will add that field to the advanced search dialog (fine for an abstract, for instance).
 
 This was first implemented in the as a response to [User issue 79.](https://github.com/Tizra/Tizra-Customer-Tracker/issues/79).
 
@@ -52,7 +52,7 @@ List results all take the form of a hash with a `result` field containing an arr
 
 All operations are relative to the site host name. This means that relative URLs can be used to access the staging or live version of a site as appropriate. Like links to graphics assets, this approach will not work on the small number of pages accessed via secure URLS.
 
-* `/api/` This is the root operation, and returns a JSon description of the operations available on the site, and the parameters that can be passed to them.
+* `/api/` This is the root operation, and returns a JSON description of the operations available on the site, and the parameters that can be passed to them.
 * `/api/query/` Looks up a particular object based on its `tizra-id`, `url-id` or `db-id`. If none of those are specified, but `meta-type` is specified, returns a list of all objects with the specified meta-type.
 * `/api/query/attachments` Looks up a particular object based on its `tizra-id`, `url-id` or `db-id`. returns a list of the attachments to this object.
 * `/api/query/excerpts` Looks up a particular object based on its `tizra-id`, `url-id` or `db-id`. returns a list of excerpts from this object. If no object is specified, returns a list of all excerpts on the entire site.
@@ -63,8 +63,8 @@ All operations are relative to the site host name. This means that relative URLs
 * `/api/query/licenses` returns a list of all active licenses for user accounts logged into the site for this session. This includes account and group information associated with each identity.
 * `/api/query/match` returns a list of all objects with a certain meta-type, that match a particular value. Calls to match must specify the parameters `match-prop`, `match-value` and `meta-type`. The value of meta-type must be an exact match for the meta-type of the given object; being a supertype is not enough.
 * `/api/query/table-of-contents` returns a list of table of contents entries for a given object. If the extra parameter `link-excerpt-field` the value is regarded as the name of a property on the bookmark which should be used to fetch the `url-id` and `is-free` flag for that excerpt and add that information to the table of contents entry record.
-* `/api/search` Executes a full Tizra search against the site. Results are paginated, and additional repeatable arguments (`field`and `value`) specify the names and values of the properties to be searched. More complex search parameters are possible with the use of JSon arguments via the POST method of this interface.
-* `/api/prop-values` Find values for a given field, as limited by metatype and/or search constraints. Some value search constraints require the use of JSon arguments via the POST method of this interface. The basic specification includes these query parameters: `meta-type`: limits the type of objects whose values are examined; `full-info=true` returns an array of records containing the  value, as well as the count of each field value; `prop-names` : repeatable parameter naming the field values desired; `prefix`: a string that limits the resulting values.
+* `/api/search` Executes a full Tizra search against the site. Results are paginated, and additional repeatable arguments (`field`and `value`) specify the names and values of the properties to be searched. More complex search parameters are possible with the use of JSON arguments via the POST method of this interface.
+* `/api/prop-values` Find values for a given field, as limited by metatype and/or search constraints. Some value search constraints require the use of JSON arguments via the POST method of this interface. The basic specification includes these query parameters: `meta-type`: limits the type of objects whose values are examined; `full-info=true` returns an array of records containing the  value, as well as the count of each field value; `prop-names` : repeatable parameter naming the field values desired; `prefix`: a string that limits the resulting values.
 * `/api/type-info` returns a record associating the name of each meta-type defined for the site with a map of the properties defined on that type, and their data types and indexing characteristics. This a decent chunk of pretty static information and is probably better cached than repeatedly queried.
 
 ## [Search POST interface and advanced search specifications](../Search-APIs/)
@@ -83,7 +83,7 @@ The API is self-describing, so that the version can be checked and code can beha
 ```
 http://www.example.com/api/
 ```
-will return a description of the methods allowed. This is in the form of a JSon record describing the URLS and parameters that make up the API, and the version of the API implemented by the server.
+will return a description of the methods allowed. This is in the form of a JSON record describing the URLS and parameters that make up the API, and the version of the API implemented by the server.
 
 ```
 {

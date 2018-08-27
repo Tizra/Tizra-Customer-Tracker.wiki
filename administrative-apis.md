@@ -47,7 +47,7 @@ HTTP `POST` is used for non-idempotent operations. These are operations that may
 [Full description of error and result returns can be found in the http response documentation](HTTP-status-conventions)
  
 ## API Versions and undocumented features
-A documented version of a Tizra JSon interface establishes a contract about information that is guaranteed to be provided or accepted (depending on the verb).A Tizra interface may provide additional fields or information, or accept additional options or information. Clients should not treat the delivery of extra information as an error, and may make use of it in any way. If your application *depends* on undocumented fields or operational options, you should make sure that the features in question will persist, and Tizra will commit to support of that feature by documenting the additional protocol elements.
+A documented version of a Tizra JSON interface establishes a contract about information that is guaranteed to be provided or accepted (depending on the verb).A Tizra interface may provide additional fields or information, or accept additional options or information. Clients should not treat the delivery of extra information as an error, and may make use of it in any way. If your application *depends* on undocumented fields or operational options, you should make sure that the features in question will persist, and Tizra will commit to support of that feature by documenting the additional protocol elements.
 
 Sometimes additional information or command options result from the use of a  standard representation of a Tizra object in multiple parts of the protocol -- at other times such fields may support Tizra-internal functions. Further development may at any time remove such additional information.
 
@@ -58,7 +58,7 @@ with some other production or upload tools. While the standard Tizra authenticat
 will work for the administrative API, this is supported to allow browser-side tools to be created,
 and to accomodate use of the administrative version of the query API in a browser.
 
-Most remote agents will access the administrative APIs over a secure connection using a simple API token to authorize a JSon API call.
+Most remote agents will access the administrative APIs over a secure connection using a simple API token to authorize a JSON API call.
 The token is included in a custom `Tizra-Authentication-Token` header on each API. This method can only be used over a secure connection, and
 provides security against traffic sniffing, though it does not protect against man in the middle attacks or DNS poisoning.
 
@@ -74,7 +74,7 @@ Just as the query API is located in the  `/api/` URL tree, the administrative AP
 
 Every Tizra site has a published state with a custom hostname, like (http://abedemo.tizrapublisher.com/). Each site also has some system generated hostnames that are permanently available (indeed the public hostname is implemented by a `CNAME` DNS entry to one of these).
 
-Each of these names is currently constructed by the system in a regular way, and using them with the JSon Query interface will allow access to the metadata published to that variant of the site:
+Each of these names is currently constructed by the system in a regular way, and using them with the JSON Query interface will allow access to the metadata published to that variant of the site:
 
 + **Live site:** `s<some number>.tizrapublisher.com` _e.g._ (http://s26475054.tizrapublisher.com/) 
 + **Testing site:** `s<some number>-test.tizrapublisher.com` _e.g._ (http://s26475054-test.tizrapublisher.com/). Accesses to the test site must be made by a user logged into an administrative account, but that account is not granted any special access privileges.

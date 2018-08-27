@@ -67,7 +67,7 @@ _stuff to nest_ `[/#macro]
 + `lib.currentPropDefaultedValue("name", "default")` look up a property, and default if nonexistent.
 + `lib.inUserSet("name")` true if logged-in user is in the named set
 + `lib.loggedIn()` True if user is logged in
-+ `lib.designConfiguration("name")` Return a JSon design parameter.
++ `lib.designConfiguration("name")` Return a JSON design parameter.
 + `lib.lookupProperty("tizraId", "name", "default")` use this to store values on another object.
 + `lib.viewIsAccessible("viewName")` Useful with licenses to check access rights
 

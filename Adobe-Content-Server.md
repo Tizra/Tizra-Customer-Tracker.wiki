@@ -12,7 +12,7 @@ Setting up ACS for a site involves a number of tasks at Tizra's end; it's defini
 
 Contact us if you need ACS, even if the single-device model is not exactly right. It's possible that one of Adobe's other access control models may make sense, in combination with Tizra. It is probably possible, but Tizra will need to do some of the setup, and we need to understand the user interaction to make sure that the result meets your needs.
 
-GLobal information about the ACS configuration for a site is stored in an advanced site property. This property is a JSon Hash containing all the relevant configuration properties, including the security keys used to authorize downloads.
+GLobal information about the ACS configuration for a site is stored in an advanced site property. This property is a JSON Hash containing all the relevant configuration properties, including the security keys used to authorize downloads.
 
 ## Tizra/ACS technical notes and configuration details
 
@@ -54,11 +54,11 @@ Note that each new device license fulfilled is a billable event from Adobe.
 
 Certain information about ACS transactions is stored in the user account. This will be done even if the property is not defined on the user account (in which case, even administrative users will not be able to see it).
 
-+ `Tizra-ACS-Devices` _(JSon Array)_ holds Device Cookies that have been used by a given account. Currently,  there is a system-enforced limit of 5 distinct devices, but if you need this customized, we can make that limit configurable on a site basis.
++ `Tizra-ACS-Devices` _(JSON Array)_ holds Device Cookies that have been used by a given account. Currently,  there is a system-enforced limit of 5 distinct devices, but if you need this customized, we can make that limit configurable on a site basis.
 
 # ACS configuration values
 
-ACS setup is stored in a JSon record as an advanced site property `adobeAcsConfig`, e.g.:
+ACS setup is stored in a JSON record as an advanced site property `adobeAcsConfig`, e.g.:
 
 ````
 {

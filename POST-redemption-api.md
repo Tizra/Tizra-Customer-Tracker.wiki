@@ -8,7 +8,7 @@ Redemption codes are explained in the Tizra manual, but with the introduction of
 
 ### Properties of redemption codes:
 
-A redemption code is represented as a JSon Object which contains a subset of the following fields (depending on the type of access control operation the code respresents).
+A redemption code is represented as a JSON Object which contains a subset of the following fields (depending on the type of access control operation the code respresents).
 
 * `access-code` This is a string, which will affect access control, usually by emending an account, but also capable of updating privileges only for a single session.
 * `batch` This is an identifying string which is used to group codes in the administration interface, and can be used in any way that is convenient.
@@ -24,7 +24,7 @@ A redemption code is represented as a JSon Object which contains a subset of the
     * `apply-offer-match` This function works like `apply-offer`, but rather than applying the offer to the owning object, it will be applied to the objects that match a query specified in the `match-specification` field of the redemption code. Again, this is just like making a purchase with the offer, but with the purchased object overridden by the match specifications.
     * `session-license-match` This function is just like `session-license`, applied to each object that meets the criteria of the `match-specification`
 
-* `match-specification` This is a JSon record containing a specification of the objects with access rights that will be affected by application of this redemption code. This record contains 3 fields: `all`, `any`, and `excluded`, which define a search result. All items in this result will have their access rights updated. The meaning of Tizra search parameters in described in [[POST-search]]. Note that full searches may contain other parameters, not used by redemption codes.
+* `match-specification` This is a JSON record containing a specification of the objects with access rights that will be affected by application of this redemption code. This record contains 3 fields: `all`, `any`, and `excluded`, which define a search result. All items in this result will have their access rights updated. The meaning of Tizra search parameters in described in [[POST-search]]. Note that full searches may contain other parameters, not used by redemption codes.
 
 * `access-control-id` Specification of the Offer defining the access control rights granted by a code. A string value is used for a Tizra-id, while a numerical value is used for an offer or license number.
 * `user-tags` array of strings, each representing a tag to be added to the user.

@@ -57,9 +57,9 @@ Most primitive value types can also appear as `list` types. The most important l
 
 + `integer-list`, etc. Boolean list is used in conjuction with 
 
-**JSon Note** All list types are represented by semicolon-separated escaped strings internally, but JSOn APIs return list format properties as JSon Arrays rather than encoded strings.
+**JSON Note** All list types are represented by semicolon-separated escaped strings internally, but JSOn APIs return list format properties as JSON Arrays rather than encoded strings.
 
-JSon-valued fields are available, and for use in freemarker templates, and in calculated values. They are not currently indexed by the search engine directly, so additional calculated properties may need to be created if you want to implement searching of complex field content.
+JSON-valued fields are available, and for use in freemarker templates, and in calculated values. They are not currently indexed by the search engine directly, so additional calculated properties may need to be created if you want to implement searching of complex field content.
 
 This is the complete list of property types in Tizra: `integer`, `integer-list`, `string`, `string-list`, `date`, `date-list`, `boolean`, `boolean-list`, `float`, `float-list`, `reference` (**not currently used** Intended for cross-references at some point), `reference-list` **not used**, `keyword`, `keyword-list`, `encrypted-url` ** for amazon streaming content **, `html`, `text`, `css-color`, `auto-uuid`, `isbn`, `isbn13`, `json-array`, `json-hash`, `json-value`.
 ### MetaSources

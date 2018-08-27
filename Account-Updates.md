@@ -4,20 +4,20 @@ The Acccount update interface allows a Tizra server to notify a customer system 
 
 This is based on encrypted connections from the Tizra server to a remote web server that accepts updates on Tizra server events. The Tizra server will post updates to the remote web server as needed. Events will be queued and reposted in case of errors until a retry limit is reached. The remote server will accept updates at a URL which will be configured into the Tizra web site.
 
-Messages are sent via PUT to single service URL, and are in JSon format. The JSon formats described here are very similar to the [general Tizra JSon Interface](JSon Query Interface).
+Messages are sent via PUT to single service URL, and are in JSON format. The JSON formats described here are very similar to the [general Tizra JSON Interface](JSON Query Interface).
 
 ## Authentication
 Authentication is via Tizra administrative API tokens.
 
 ## Data model
 
-The following are a few notes on the data models that are behind Tizra commerce and that are realized in the JSon records.
+The following are a few notes on the data models that are behind Tizra commerce and that are realized in the JSON records.
 
 The tizra-id is the database UID for any item in the Tizra system. So each record or subrecord that has a tizra-id is an object on our database.
 
 A User gets access to an Object, because they have a License which links a (User,Object) pair to a Termsheet (a description of the access control rules that limit that User's access to that Object). A user gets a License in a few ways, but the in this case by making a purchase described by an Offer. An Offer specifies the Termsheet for the license the user will get once the offer is purchased (or accepted for free). That offer may be restricted to different user groups, etc. (It's also possible for people to get Licenses by being assigned one by an administrator, or based on their membership in a Group, as determined by a boolean test on the AdminTags associated with an account). 
 
-Tizra JSon records are built on a general data facility, and may expose additional fields not documented here. These extra fields may be ignored, and other extra fields may appear at a later time. The "props" section of Offers and Users holds properties defined in Tizra content management, and can be reconfigured at any time. Non-props fields are more wired into the system back end, and are less likely to change. It's worth noting that tizra-ids are strings, and not numbers.
+Tizra JSON records are built on a general data facility, and may expose additional fields not documented here. These extra fields may be ignored, and other extra fields may appear at a later time. The "props" section of Offers and Users holds properties defined in Tizra content management, and can be reconfigured at any time. Non-props fields are more wired into the system back end, and are less likely to change. It's worth noting that tizra-ids are strings, and not numbers.
 
 # Operations
 ## account property update

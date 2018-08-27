@@ -1,6 +1,6 @@
 ## Search term specifications and functions
 
-As with all api operations that support both `POST` and `GET` top-level members of the JSon record and query-string parameters are equivalent. It is undefined what will happen if the same parameter appears in both places.
+As with all api operations that support both `POST` and `GET` top-level members of the JSON record and query-string parameters are equivalent. It is undefined what will happen if the same parameter appears in both places.
 
 ### Search term specifications
 
@@ -24,7 +24,7 @@ It is not currently possible to set the language of a search term, though this w
 
 These two operations return a paginated search result list, or a simple count of the number of results from the search.
 
-A simple search on a list of required terms can be made by posting a JSon Array of search terms:
+A simple search on a list of required terms can be made by posting a JSON Array of search terms:
 
 ```
 [
@@ -33,7 +33,7 @@ A simple search on a list of required terms can be made by posting a JSon Array 
 ]
 ```
 
-A full query is made by means of a JSon record:
+A full query is made by means of a JSON record:
 
 ```
 {
@@ -52,7 +52,7 @@ A full query is made by means of a JSon record:
 
 ### The `/api/prop-values` operation
 
-Returns a JSon array of values for a given field, restricted by a search query or metatype. These can be simple strings, or JSon records including values, as well as the number of occurences of those values.
+Returns a JSON array of values for a given field, restricted by a search query or metatype. These can be simple strings, or JSON records including values, as well as the number of occurences of those values.
 
 Parameters to the `GET` and `POST` operations are compatible:
 
@@ -149,7 +149,7 @@ A `POST` to the url `/api/prop-values` might look like this:
    "prop-names": ["Title", "Authors"]
 }
 
-When multiple prop-names are supplied the result, rather than a JSon array of results, will be a JSon record, holding several such result arrays:
+When multiple prop-names are supplied the result, rather than a JSON array of results, will be a JSON record, holding several such result arrays:
 
 ```
 {

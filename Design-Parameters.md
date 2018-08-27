@@ -47,7 +47,7 @@ Some of these are described in more detail elsewhere, but this list is intended 
 
 + `autoPaginate` _(true/false)_ Enables automatic pagination of all list blocks in Tizra pages, and must be set true for the ALL option to be selectable in Index pages.
 
-+ `Tizra-Tizra-DefaultExclusions` _(JSon Array of strings)_ This JSon Array contains the names of views that should normally be marked as excluded from access when a new offer is created.
++ `Tizra-Tizra-DefaultExclusions` _(JSON Array of strings)_ This JSON Array contains the names of views that should normally be marked as excluded from access when a new offer is created.
 
 ### Reader-related
 

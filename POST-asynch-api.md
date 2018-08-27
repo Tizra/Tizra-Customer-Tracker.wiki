@@ -2,7 +2,7 @@
 
 This section describes asynchronous requests and notifications, and depends on understanding the basics of Tizra `POST` operations.
 
-When a series of requests are posted as a JSon Array, these are generally made into a single asynchronous request, and scheduled for execution by the server. When all the individual operations in the array have completed, the remote notification target will receive a JSon result, `POST`-ed to the site's notification URL.
+When a series of requests are posted as a JSON Array, these are generally made into a single asynchronous request, and scheduled for execution by the server. When all the individual operations in the array have completed, the remote notification target will receive a JSON result, `POST`-ed to the site's notification URL.
 
 ## Making a single asynchronous request
 
@@ -20,7 +20,7 @@ Request:
 }
 ```
 
-It is possible to create a multiple-operation request as well, by posting a JSon array to the object management URL.
+It is possible to create a multiple-operation request as well, by posting a JSON array to the object management URL.
 
 Request URL:
 `https://secure.agilepdf.com/admin-api/3fqjvu/objects/51ni5l`

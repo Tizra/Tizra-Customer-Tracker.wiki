@@ -1,6 +1,6 @@
 ### (Server) `GET` User account information
 
-When a GET is performed on a management URL for a user account a description of that account is returned as a JSon record. This includes account status, any defined metadata for the account and so on. Accounts are treated as objects of meta-type `UserData`, but have some custom fields, just as offers and excerpts do. An example user record might be:
+When a GET is performed on a management URL for a user account a description of that account is returned as a JSON record. This includes account status, any defined metadata for the account and so on. Accounts are treated as objects of meta-type `UserData`, but have some custom fields, just as offers and excerpts do. An example user record might be:
 
 ```
 {

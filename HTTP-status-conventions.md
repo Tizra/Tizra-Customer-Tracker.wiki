@@ -25,7 +25,7 @@ The result of an HTTP request consists of an `HTTP status` (and perhaps headers)
 + 200 OK (update performed)
 + 201 Created (a new resource was created)
 
-The Content-Body of API results from a server are JSon records indicating information about the result of the request. This information is included for any successful update, as the URLs for the actually updated document may be as unknown in advance as the URL for a newly created object is. Here's a simple example:
+The Content-Body of API results from a server are JSON records indicating information about the result of the request. This information is included for any successful update, as the URLs for the actually updated document may be as unknown in advance as the URL for a newly created object is. Here's a simple example:
 
 ```
 {

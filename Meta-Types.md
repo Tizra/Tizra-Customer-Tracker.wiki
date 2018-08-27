@@ -55,11 +55,11 @@ Tizra properties are stored as strings, but are specified for certain data and i
 + json-hash
 + json-value
 
-All list types are represented by semicolon-separated strings internally, the JSOn APIs return list format properties as JSon Arrays rather than encoded strings.
+All list types are represented by semicolon-separated strings internally, the JSOn APIs return list format properties as JSON Arrays rather than encoded strings.
 
 ## Abbreviated example of meta type information
 
-Some obsolete metaTypes have been removed from this example of a JSon type-info return. Also a variety of non-standard optional properties have been removed, but not all.
+Some obsolete metaTypes have been removed from this example of a JSON type-info return. Also a variety of non-standard optional properties have been removed, but not all.
 
 ```
 {

@@ -1,6 +1,6 @@
 ## Annotations
 
-In sites with annotations enabled there is a new meta-type Annotation. This will include specific metadata values, and an extra JSon Hash value `extra-props` which will hold any additional values sent in via the annotation API and not defined in Tizra.
+In sites with annotations enabled there is a new meta-type Annotation. This will include specific metadata values, and an extra JSON Hash value `extra-props` which will hold any additional values sent in via the annotation API and not defined in Tizra.
 
 The Annotator.js Annotation API is implemented as described at
 [Annotator-API](http://docs.annotatorjs.org/en/v1.2.x/getting-started.html#saving-annotations).

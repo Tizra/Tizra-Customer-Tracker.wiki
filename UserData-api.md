@@ -10,9 +10,9 @@ It is possible to directly fetch the information for a user by use of a `GET` op
 
 ## UserData Type
 
-Both user accounts and licenses can have associated properties which can be tailored as needed. These show up as the "props" field in the JSon record descriptions below. The most useful data types for use in access control are `keyword`, `boolean`, `integer`, `date`, or the associated list types: `keyword-list`, `boolean-list`, `integer-list`.  [more on Types](Meta-Types)
+Both user accounts and licenses can have associated properties which can be tailored as needed. These show up as the "props" field in the JSON record descriptions below. The most useful data types for use in access control are `keyword`, `boolean`, `integer`, `date`, or the associated list types: `keyword-list`, `boolean-list`, `integer-list`.  [more on Types](Meta-Types)
 
-A UserData record represents the identity of a user in the Tizra system. As always, Tizra JSon records may contain additional fields that are not described here -- additional fields can be safely ignored. In actual records, you will see some duplicate fields with slightly different names (included to support older uses of the JSon records).
+A UserData record represents the identity of a user in the Tizra system. As always, Tizra JSON records may contain additional fields that are not described here -- additional fields can be safely ignored. In actual records, you will see some duplicate fields with slightly different names (included to support older uses of the JSON records).
 
 Here's a typical example:
 
@@ -68,7 +68,7 @@ When updating a User account the `meta-type` property must be specified and equa
 
 ## Finding Users
 
-The UserData meta-type can be used in the [[JSon Query Interface]], however [the secure variant of the query interface must be used](GET-api), based at `/admin-api/site-id/query`, since user account data is privileged information. 
+The UserData meta-type can be used in the [[JSON Query Interface]], however [the secure variant of the query interface must be used](GET-api), based at `/admin-api/site-id/query`, since user account data is privileged information. 
 
 ## Licenses
 

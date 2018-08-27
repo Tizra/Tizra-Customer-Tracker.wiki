@@ -2,7 +2,7 @@
 
 The tizra `session-login` function allows an administratively privileged API function to create a login session with privileges and identity information dynamically determined at a remote server.
 
-A `POST` operation to `/admin-api/<site-code>/session-login` will create the session and session privileges as determined by a JSon record, like this:
+A `POST` operation to `/admin-api/<site-code>/session-login` will create the session and session privileges as determined by a JSON record, like this:
 
 	{
 	     "user-name": "username",
@@ -44,7 +44,7 @@ This record can contain the following fields:
 * `permanent-licenses` an array of license specifications for licenses that will be permanently added to the user account to be logged in. Note that this option will create duplicate licenses if specified on more than one login request.
 
 
-The return result includes a URL that can be used from a browser to login a user and update that user's session privileges appropriately. The URL contains a unique, one-time-use token that links the result of the API request made by a remote server to a site access request made from the user's browser). This URL is returned in the Location header of the result. The JSon record returned will also contain the URL as the value of the `location` field.
+The return result includes a URL that can be used from a browser to login a user and update that user's session privileges appropriately. The URL contains a unique, one-time-use token that links the result of the API request made by a remote server to a site access request made from the user's browser). This URL is returned in the Location header of the result. The JSON record returned will also contain the URL as the value of the `location` field.
 
 ### A note on Licenses
 Note that all licenses in a user's session are displayed by the Tizra License List block, as are all the User Sets that a user belongs to as a result of their Tags. This includes Session licenses. The License list block displays the metadata for the controlled object for each license, and takes all the options of the regular Tizra List block, so the list can be extended to include subsidiary resources such as attachments, and/or collection contents.

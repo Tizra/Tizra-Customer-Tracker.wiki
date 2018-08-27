@@ -49,9 +49,9 @@ How to use Freemarker macros to customize Tizra-generated emails to you and to c
 
 # For programmers and large sites
 ## Site building and scripting tools
-### [[JSon Query Interface]]
+### [[JSON Query Interface]]
 
-Describes the Tizra JSon data retrieval interfaces, which can be used by javascripts on a web site to implement complex features, and improve performance by incremental content delivery. These API calls do not require administrative access, and results are filtered to reflect that.
+Describes the Tizra JSON data retrieval interfaces, which can be used by javascripts on a web site to implement complex features, and improve performance by incremental content delivery. These API calls do not require administrative access, and results are filtered to reflect that.
 
 ### [[Search APIs]]
 
@@ -69,7 +69,7 @@ Interface to have a remote secure server post login information to Tizra for a u
 How to upload lists of users and create accounts from them.
 
 ### [[Account Updates]]
-This is the first instance of a Tizra notification interface, which can securely post information in JSon format to a remote server when Tizra accounts are updated.
+This is the first instance of a Tizra notification interface, which can securely post information in JSON format to a remote server when Tizra accounts are updated.
 
 <!-- ### [Tizra WebDAV for programmers](WebDAV)
 A description of the details of using WebDAV to update a site. -->
