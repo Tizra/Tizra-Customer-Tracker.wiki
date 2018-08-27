@@ -100,7 +100,7 @@ algorithm will crop evenly from the sides for mobile devices. See how the
 default jumbotron image is wide on desktop and narrow on mobile, but always
 full-height:
 
-[cols="^.^1,^.^1",options="header"]
+[cols="a^.^1,a^.^1",options="header"]
 |===
 | Desktop | Mobile
 | image::quickstart-jumbotron-desktop.png[desktop,300]
@@ -193,7 +193,7 @@ controlled by an attribute on the div. If your site has different
 nomenclature, you can change the titles and adjust the metatype in the Free
 HTML blocks on the User Licenses page:
 
-[cols="^.^300,^.^350"]
+[cols="a^.^300,a^.^350"]
 |===
 | image::quickstart-bookshelf-1.png[screenshot]
 | image::quickstart-bookshelf-2.png[screenshot]
