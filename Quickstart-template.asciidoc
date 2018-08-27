@@ -14,6 +14,8 @@ endif::[]
 
 = Quickstart Template
 
+toc::[]
+
 == Features
 
 - pervasively responsive and usable on mobile devices
@@ -119,19 +121,22 @@ full-height:
 
 ==== desktop
 
-<img src="bootstrap-v2-jumbotron-desktop.png">
-
+image::bootstrap-v2-jumbotron-desktop.png[screenshot,300]
 
 ==== mobile
 
-<img src="bootstrap-v2-jumbotron-mobile.png" width=300>
-
+image::bootstrap-v2-jumbotron-mobile.png[screenshot,300]
 
 ==== jumbotron text
-The text overlay on the jumbotron is configured using the "Home Page Intro" site property. If you need to override the text color, the easiest way is by using the HTML editor widget to directly set the color you want.
+
+The text overlay on the jumbotron is configured using the "Home Page Intro"
+site property. If you need to override the text color, the easiest way is
+by using the HTML editor widget to directly set the color you want.
 
 ==== basic home page
-For sites without a jumbotron, there’s a substitute master block available that omits the jumbotron image.
+
+For sites without a jumbotron, there’s a substitute master block available
+that omits the jumbotron image.
 
 
 === colors
@@ -142,26 +147,37 @@ The Tizra bootstrap template provides three configurable colors in site properti
 - colorAccent is used for the short accent line under headings
 - colorNavLink is used for buttons and links in the nav
 
-In the typical configuration, colorPrimary and colorNavLink will be set to the same color, though this isn’t required. For example, here are the Tizra default colors:
+In the typical configuration, colorPrimary and colorNavLink will be set to
+the same color, though this isn’t required. For example, here are the Tizra
+default colors:
 
-<img src="bootstrap-v2-color-props.png" width=400>
+image::bootstrap-v2-color-props.png[screenshot,400]
 
+The template calculates hovers and text colors automatically based on the
+site properties you provide. For example, button text will be white on
+a dark button and black on a light button. The calculation uses the YIQ
+colorspace to account for human perception of color contrast.
 
-The template calculates hovers and text colors automatically based on the site properties you provide. For example, button text will be white on a dark button and black on a light button. The calculation uses the YIQ colorspace to account for human perception of color contrast.
-
-**Tip:** If you’re getting a button text color that you didn’t expect, it might be that colorPrimary or colorNavLink is on the edge of contrast and accessibility. Try using this tool to make small adjustments to your colors until they work as you’d like: http://contrast-finder.tanaguru.com/
-
+TIP: If you’re getting a button text color that you didn’t expect, it might
+be that colorPrimary or colorNavLink is on the edge of contrast and
+accessibility. Try using this tool to make small adjustments to your colors
+until they work as you’d like: http://contrast-finder.tanaguru.com/
 
 === bookshelf
 
-The per-user bookshelf provides a gallery list of the books and excerpts for which the user has a license. By default these are titled "My books" and "My chapters" on the bookshelf, and the content of their sections is controlled by an attribute on the div. If your site has different nomenclature, you can change the titles and adjust the metatype in the Free HTML blocks on the User Licenses page:
+The per-user bookshelf provides a gallery list of the books and excerpts
+for which the user has a license. By default these are titled "My books"
+and "My chapters" on the bookshelf, and the content of their sections is
+controlled by an attribute on the div. If your site has different
+nomenclature, you can change the titles and adjust the metatype in the Free
+HTML blocks on the User Licenses page:
 
-<img src="bootstrap-v2-bookshelf-1.png" width=300>
-<img src="bootstrap-v2-bookshelf-2.png" width=350>
+image::bootstrap-v2-bookshelf-1.png[screenshot,300]
 
+image::bootstrap-v2-bookshelf-2.png[screenshot,350]
 
-**Tip:** data-metatype can be a comma-separated list in case you want to put books and excerpts together under one heading.
-
+TIP: data-metatype can be a comma-separated list in case you want to put
+books and excerpts together under one heading.
 
 === detail (toc) pages
 
@@ -172,19 +188,31 @@ This section applies to the following pages:
 - Access Denied (details relevant to a specific page)
 
 ==== cover images
-Each of these pages—as well as the bookshelf—includes a cover image for a book or excerpt. The cover image can optionally be supplied explicitly in the book or excerpt metadata, see http://support.tizra.com/tizra_help_manual_v2-9/120
 
-If there’s no cover image supplied then the first page of the PDF will be used automatically. In the case of an excerpt, the first page of the excerpt range will be used.
+Each of these pages—as well as the bookshelf—includes a cover image for
+a book or excerpt. The cover image can optionally be supplied explicitly in
+the book or excerpt metadata, see
+http://support.tizra.com/tizra_help_manual_v2-9/120
 
-**Tip:** Make sure the "maximum zoom level that will be visible for free" is set to 0.31 or higher in site settings, otherwise the automatic cover images might not work.
+If there’s no cover image supplied then the first page of the PDF will be
+used automatically. In the case of an excerpt, the first page of the
+excerpt range will be used.
+
+TIP: Make sure the "maximum zoom level that will be visible for free" is
+set to 0.31 or higher in site settings, otherwise the automatic cover
+images might not work.
 
 ==== abstract and details
-On the book and excerpt detail pages, the abstract is displayed long-form and the rest of the metadata is displayed in columns:
 
-<img src="bootstrap-v2-abstract-details.png">
+On the book and excerpt detail pages, the abstract is displayed long-form
+and the rest of the metadata is displayed in columns:
 
+image::bootstrap-v2-abstract-details.png[screenshot]
 
-The details will be shown using the sort order defined on the metadata for the publication, see http://support.tizra.com/tizra_help_manual_v2-9/379
+The details will be shown using the sort order defined on the metadata for
+the publication, see http://support.tizra.com/tizra_help_manual_v2-9/379
 
-**Tip:** Put the abstract before the details by giving it a high-priority sort value, or put the details first by giving the abstract a low-priority sort value.
+TIP: Put the abstract before the details by giving it a high-priority sort
+value, or put the details first by giving the abstract a low-priority sort
+value.
 
