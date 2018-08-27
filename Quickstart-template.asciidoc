@@ -175,7 +175,7 @@ The "My Bookshelf" and "My Account" nav items link to `~userLicenses` and
 a Tizra id for context, the HTML has href="#" and is updated by Tizra
 JavaScript automatically.
 
-=== quick search
+=== Quick search
 
 image::quickstart-nav-search.png[screenshot]
 
@@ -202,7 +202,7 @@ HTML blocks on the User Licenses page:
 TIP: data-metatype can be a comma-separated list in case you want to put
 books and excerpts together under one heading.
 
-=== collections on the bookshelf
+=== Collections on the bookshelf
 
 By default, collections are shown in their own "My collections" section of
 the bookshelf. If the user doesn't have any collection licenses, the
@@ -230,7 +230,7 @@ This section applies to the following pages:
 - Excerpt ToC (excerpt details)
 - Access Denied (details relevant to a specific page)
 
-=== cover images
+=== Cover images
 
 Each of these pages—as well as the bookshelf—includes a cover image for
 a book or excerpt. The cover image can optionally be supplied explicitly in
