@@ -39,7 +39,7 @@ scenarios out of the box:
 
 == Requirements
 
-=== required site settings
+=== Required site settings
 
 - maximum zoom level that will be visible for free: .31 (or higher)
 - EnableIE7Compatibility: No
@@ -51,7 +51,7 @@ image::quickstart-required-settings-1.png[screenshot,400]
 
 image::quickstart-required-settings-2.png[screenshot,400]
 
-=== required site properties
+=== Required site properties
 
 - doctype Declaration: `<!DOCTYPE html>`
 - Enable macro template markup: No
@@ -61,7 +61,7 @@ image::quickstart-required-props.png[screenshot,500]
 
 == Customizable site properties
 
-=== colors
+=== Colors
 
 The Tizra Quickstart template provides three configurable colors in site
 properties:
@@ -86,7 +86,7 @@ be that `colorPrimary` or `colorNavLink` is on the edge of contrast and
 accessibility. Try using this tool to make small adjustments to your colors
 until they work as you’d like: http://contrast-finder.tanaguru.com/
 
-=== jumbotron
+=== Jumbotron
 
 The jumbotron image is configurable using the `Jumbotron` site property.
 For best results:
@@ -107,7 +107,7 @@ full-height:
 | image:quickstart-jumbotron-mobile.png[mobile,300]
 |===
 
-==== jumbotron text
+==== Jumbotron text
 
 The text overlay on the jumbotron is configured using the `Home Page Intro`
 site property. If you need to override the text color, the easiest way is
@@ -116,7 +116,7 @@ by using the HTML editor widget to directly set the color you want.
 TIP: For sites without a jumbotron, there’s a substitute master block
 available that omits the jumbotron image.
 
-=== navbar
+=== Navbar
 
 image::quickstart-nav.png[screenshot]
 
@@ -129,7 +129,7 @@ in markup and class names, so be careful—it’s a good idea to save aside the
 original content for comparison. When making changes, be sure to test on
 mobile since the markup is reused there with a mobile presentation.
 
-=== shopping cart
+=== Shopping cart
 
 image::quickstart-nav-shopping-cart.png[screenshot]
 
@@ -137,13 +137,13 @@ The cart icon is included by default but can be disabled for sites
 without e-commerce. To disable the cart, comment it out in the
 `navButtons` site property.
 
-=== home
+=== Home link
 
 image::quickstart-nav-home.png[screenshot]
 
 The home link is configured in the `navLinks` site property.
 
-=== browse titles
+=== Browse titles (authors, topics)
 
 image::quickstart-nav-browse.png[screenshot]
 
@@ -153,10 +153,10 @@ index. There are two other links available but commented by default:
 
 To enable "Browse Authors," first create a virtual collection based on
 Authors, with the custom URL "authors." Then uncomment the link in the
-"navLinks" site property.
+`navLinks` site property.
 
 To enable "Browse Topics," you will need at least one collection, then you
-can uncomment the link in the "navLinks" site property. By default Tizra
+can uncomment the link in the `navLinks` site property. By default Tizra
 JavaScript will automatically set the link to the first collection
 alphabetically. To use a different target, change the link from "#" to the
 proper target.
@@ -166,7 +166,7 @@ Topics" list, you can give those collections a metadata tag (e.g. "topic")
 and then modify the "Sidebar - Collections" master block to filter the list
 by the same admin tag.
 
-=== my bookshelf and my account
+=== My bookshelf and My account
 
 image::quickstart-nav-bookshelf-account.png[screenshot]
 
