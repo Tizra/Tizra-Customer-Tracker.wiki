@@ -245,22 +245,23 @@ IMPORTANT: Make sure the "maximum zoom level that will be visible for free"
 is set to 0.31 or higher in site settings, otherwise the automatic cover
 images might not work.
 
-=== metadata
+=== Metadata
 
 On the book and excerpt detail pages, the abstract is displayed long-form
-and the rest of the metadata is displayed in columns:
-
-image::quickstart-abstract-details.png[screenshot]
-
+and the rest of the metadata is displayed in a combined "Details" section.
 The details will be shown using the sort order defined on the metadata for
 the publication, see http://support.tizra.com/tizra_help_manual_v2-9/379
 
-You can change which properties are displayed long-form and which are
-displayed in the details block by adjusting the Free HTML blocks. These
-blocks contain markers (classes starting with `js-`) that help the
-JavaScript to know what to put where.
+|===
+| image:quickstart-abstract-details.png[screenshot]
+|===
 
-image::quickstart-toc-blocks.png[screenshot]
+You can control which metadata is shown long-form versus which is contained
+in the "Details" section, by adjusting the layouts. There are Free HTML
+blocks with markers (classes starting with `js-`) that help the JavaScript
+to know what to put where:
+
+image::quickstart-toc-blocks.png[screenshot,350]
 
 For example, if you have a property `AboutAuthor` that should be displayed
 long-form, you could create an additional Free HTML block as shown below.
@@ -279,8 +280,11 @@ codes are enabled in site settings, then adjust these site properties:
 `RedemptionLinkEnabled`:: shows a link on the user's bookshelf to initiate
 the process of activating a redemption code.
 
+image::quickstart-redemption-link.jpg[screenshot,300]
+
 `RedemptionOnToC`:: shows a button on the detail pages which behaves in the
 same way as the link on the bookshelf page. (The button will only show if
 the signed-in user doesn't have access to the content already.)
 
+image::quickstart-redemption-on-toc.jpg[screenshot,300]
 
