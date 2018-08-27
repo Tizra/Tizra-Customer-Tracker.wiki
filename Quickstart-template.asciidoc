@@ -103,8 +103,8 @@ full-height:
 [cols="^.^1,^.^1",options="header"]
 |===
 | Desktop | Mobile
-| image:quickstart-jumbotron-desktop.png[desktop,300]
-| image:quickstart-jumbotron-mobile.png[mobile,300]
+| image::quickstart-jumbotron-desktop.png[desktop,300]
+| image::quickstart-jumbotron-mobile.png[mobile,300]
 |===
 
 ==== jumbotron text
@@ -195,8 +195,8 @@ HTML blocks on the User Licenses page:
 
 [cols="^.^300,^.^350"]
 |===
-| image:quickstart-bookshelf-1.png[screenshot]
-| image:quickstart-bookshelf-2.png[screenshot]
+| image::quickstart-bookshelf-1.png[screenshot]
+| image::quickstart-bookshelf-2.png[screenshot]
 |===
 
 TIP: data-metatype can be a comma-separated list in case you want to put
