@@ -1,0 +1,103 @@
+// asciidoc config
+// ---------------
+
+// https://github.com/github/markup/issues/535
+:toc: macro
+// don't put a title on the toc
+:toc-title:
+// use numbered sections
+:numbered: 1
+
+// https://asciidoctor.org/docs/user-manual/#unicode-admonition-icons
+// https://gist.github.com/rxaviers/7360908
+ifdef::env-github[]
+:caution-caption: :boom:
+:important-caption: :exclamation:
+:note-caption: :information_source:
+:tip-caption: :bulb:
+:warning-caption: :warning:
+endif::[]
+
+// insert the table of contents
+toc::[]
+
+
+== Introduction
+
+The search app is controlled by a JavaScript object called the config. The
+config is built by combining an internal default config with TOML supplied
+in the `SearchConfig` design parameter.
+
+Advanced configs can use `SearchConfigJs` instead of `SearchConfig` which
+allows including functions and promises in the config, but this isn't
+necessary for most sites.
+
+The cookbook examples below all use TOML syntax.
+
+== Cookbook
+
+=== Configure meta-types for metadata and full-text search
+
+Default configuration:
+
+[source,toml]
+----
+[metaTypes]
+metadata = ['Book', 'PageRange']
+fulltext = 'PdfPage'
+----
+
+Change full-text searching to use excerpt indexing:
+
+[source,toml]
+----
+[metaTypes]
+fulltext = 'PageRange'
+----
+
+Search articles metadata and full-text in addition to the defaults:
+
+[source,toml]
+----
+[metaTypes]
+metadata = ['Article', 'Book', 'PageRange']
+fulltext = ['Article', 'PdfPage']
+----
+
+=== Enable full-text toggle by default
+
+[source,toml]
+----
+[fields]
+depth.defaultValue = 'fulltext'
+----
+
+=== Disable cover images in results
+
+[source,toml]
+----
+[results]
+showCoverImage = false
+----
+
+=== Add or remove fields from advanced search
+
+Modify "Include in Advanced Search?" for the given fields in the Tizra
+Admin.
+
+=== Change the default fields for metadata search
+
+Set `quickSearchFields` in site settings in the Tizra Admin. The default
+is `Title;Authors;Abstract`
+
+== Reference
+
+The full config is the combination of:
+
+1. https://github.com/Tizra/search/blob/master/src/modules/core/default-config.js[default-config.js] in the search app sources (link for Tizra developers only)
+2. customer-supplied `SearchConfig` or `SearchConfigJs`
+3. response from the `search-types` API, which includes things like the field types and whether they're marked "Include in Advanced Search" in the admin.
+
+You can see the full derived configuration for a site by appending `?debug`
+to the advanced search. For example on the Tizra support site:
+https://support.tizra.com/~advancedSearch?debug
