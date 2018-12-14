@@ -1,3 +1,11 @@
+# Getting started
+
+### [[Quickstart template]]
+How to configure the Quickstart template.
+
+### [[Search app]]
+How to configure the Search app.
+
 # Advanced customization
 
 ### [[Design Parameters]]
