@@ -9,7 +9,7 @@ The design parameter `enableAnnotator` generates calls to the Annotator.js javas
 
 A basic Annotation sidebar listing all annotations for a page (or book) can be enabled by adding content to the reader Help area.
 
-We provide a basic implementation here, as a starting point; each item below is a value for a custom design parameter:
+The following basic implementation here is intended as a starting point; each item below is a value for a custom design parameter:
 
 + `readerCustomScripts`
 
@@ -24,7 +24,7 @@ We provide a basic implementation here, as a starting point; each item below is 
         if (!data.creacio) data.creacio=$.now();
         data.creacio = $.format.date(data.creacio, "MM/dd/yyyy HH:mm:ss");
     }
-    
+
     $(document).on('pageshow', function(){
         // $.getJSON('/api/annot/search?uri=' + URLpath(), annotationSidebarDoc);
         $.getJSON('/api/annot/search?uri=' + URLpath(), annotationSidebar);
@@ -51,7 +51,7 @@ We provide a basic implementation here, as a starting point; each item below is 
     }
 ```
 
-+ 
++
 `readerHelp`
 
 
