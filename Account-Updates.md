@@ -111,7 +111,7 @@ When Tizra is not controlling the identifiers, product codes should be used. If 
 Because each purchase will have just one product code, care is required if you need to mix product codes on both Offers and on content.
  
 # Operation responses
-**HTTP response codes should be used to signal errors, **according to the [standard](https://tools.ietf.org/html/rfc2616#section-10). If a success code is returned, the notification is deemed to have succeeded, and the notification will no longer be retained at Tizra. Notifications that produce errors are retained, which is useful for debugging and recovery.
+**HTTP response codes should be used to signal errors,** according to the [standard](https://tools.ietf.org/html/rfc2616#section-10). If a success code is returned, the notification is deemed to have succeeded, and the notification will no longer be retained at Tizra. Notifications that produce errors are retained, which is useful for debugging and recovery.
 
 Currently, HTTP result code processing works like this:
 
