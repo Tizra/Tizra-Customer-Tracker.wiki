@@ -4,7 +4,7 @@ The Acccount update interface allows a Tizra server to notify a customer system 
 
 This is based on encrypted connections from the Tizra server to a remote web server that accepts updates on Tizra server events. The Tizra server will post updates to the remote web server as needed. Events will be queued and reposted in case of errors until a retry limit is reached. The remote server will accept updates at a URL which will be configured into the Tizra web site.
 
-Messages are sent via PUT to single service URL, and are in JSON format. The JSON formats described here are very similar to the [general Tizra JSON Interface](JSON Query Interface).
+Messages are sent via `PUT` to a single service URL, and are in JSON format. The JSON formats described here are very similar to the [general Tizra JSON Interface](JSON Query Interface).
 
 ## Authentication
 Authentication is via Tizra administrative API tokens.
@@ -17,11 +17,14 @@ The tizra-id is the database UID for any item in the Tizra system. So each recor
 
 A User gets access to an Object, because they have a License which links a (User,Object) pair to a Termsheet (a description of the access control rules that limit that User's access to that Object). A user gets a License in a few ways, but the in this case by making a purchase described by an Offer. An Offer specifies the Termsheet for the license the user will get once the offer is purchased (or accepted for free). That offer may be restricted to different user groups, etc. (It's also possible for people to get Licenses by being assigned one by an administrator, or based on their membership in a Group, as determined by a boolean test on the AdminTags associated with an account). 
 
+### Extra fields can be expected
 Tizra JSON records are built on a general data facility, and may expose additional fields not documented here. These extra fields may be ignored, and other extra fields may appear at a later time. The "props" section of Offers and Users holds properties defined in Tizra content management, and can be reconfigured at any time. Non-props fields are more wired into the system back end, and are less likely to change. It's worth noting that tizra-ids are strings, and not numbers.
 
 # Operations
 ## account property update
 This is essentially a user record, with the field `event` added to it.
+
+**Note:** Tizra will `PUT` a record with (at least) the following fields. Extra fields may be ignored.
 
 ```
 {
@@ -45,6 +48,8 @@ This is essentially a user record, with the field `event` added to it.
 This is essentially identical to the update operation, but notes that an  account did not 
 previously exist in the Tizra system.
 
+**Note:** Tizra will `PUT` a record with (at least) the following fields. Extra fields may be ignored.
+
 ```
 {
         "event": "account-create",
@@ -64,6 +69,9 @@ previously exist in the Tizra system.
 ```
 
 ## purchase
+
+**Note:** Tizra will `PUT` a record with (at least) the following fields. Extra fields may be ignored.
+
 ```
 {     "event" : "purchase",
       "tizra-id": "some string",
@@ -103,15 +111,15 @@ When Tizra is not controlling the identifiers, product codes should be used. If 
 Because each purchase will have just one product code, care is required if you need to mix product codes on both Offers and on content.
  
 # Operation responses
-HTTP response codes should be used to signal errors, according to the [standard](https://tools.ietf.org/html/rfc2616#section-10).
+**HTTP response codes should be used to signal errors, **according to the [standard](https://tools.ietf.org/html/rfc2616#section-10). If a success code is returned, the notification is deemed to have succeeded, and the notification will no longer be retained at Tizra. Notifications that produce errors are retained, which is useful for debugging and recovery.
 
-Currently, the only codes that we will process are:
+Currently, HTTP result code processing works like this:
 
-* `200` Success. The information will be marked as transmitted at the Tizra end, and the operation will not be retried
+* `200` (actually any `2XX` code) Success. The information will be marked as transmitted at the Tizra end, and the operation will not be retried
 * `3XX` Redirects will not be accommodated for this interface, and will be treated as a fatal error and not retried.
 * `400` bad syntax. The request cannot even be parsed properly, and retrying won't help. This can be used for any non-retryable error. In general, 400 errors should be used when retrying won't help.
 * `406` bad semantics. The request is not valid, and retrying won't help.
-* `401` Additional authentication over the SSL channel may be supported at some point, and this is the only 401 code on which the Tizra server might retry an operation.
+* `401` Additional authentication over the SSL channel may be supported at some future time. If such support were added, this would become the only `4XX` code on which the Tizra server might retry an operation.
 * `503` or `500` or will indicate an operation
 failure, and the content of the message-body will be the error
-message. 500 should be used for errors when retrying may work at a later time.
+message. `500` should be used for errors when retrying may work at a later time. For instance, if a correctly-formed request refers to an unknown user or product, there may be some inconsistency between the Tizra's database and the external one. The same request might well complete properly once the databases are in sync.
