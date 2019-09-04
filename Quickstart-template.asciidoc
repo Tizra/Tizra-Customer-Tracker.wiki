@@ -90,7 +90,7 @@ The jumbotron image is configurable using the `Jumbotron` site property.
 For best results:
 
 - the image should have a 3:1 ratio (approximate)
-- the image should be between 2000 and 4000 pixels wide to accommodate retina screens
+- the image should be at least 1920 pixels wide to accommodate retina screens
 - the image should be a jpeg rather than png
 
 Note that the full height of the image will always show, but the scaling
