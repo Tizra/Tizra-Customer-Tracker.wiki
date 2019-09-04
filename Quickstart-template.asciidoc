@@ -89,7 +89,7 @@ until they work as you’d like: http://contrast-finder.tanaguru.com/
 The jumbotron image is configurable using the `Jumbotron` site property.
 For best results:
 
-- the image should have a 3:1 ratio (approximate)
+- the image should have a landscape format, at least 3:1 ratio
 - the image should be at least 1920 pixels wide to accommodate retina screens
 - the image should be a jpeg rather than png
 
