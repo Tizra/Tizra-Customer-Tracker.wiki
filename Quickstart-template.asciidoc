@@ -295,7 +295,7 @@ on a site, the steps are:
 
 . Enable the site admin API by adding a random JSON API token in site settings.
 +
-image::json-api-token.jpg[screenshot,500]
+image::json-api-token.jpg[screenshot]
 
 . Call the admin API to add the Video meta-type as follows, replacing SITE-NAME
 and SITE-TOKEN appropriately:
@@ -318,7 +318,7 @@ remove it from site settings.
 
 . In site settings, add the Video ToC to `typeCustomViews`:
 +
-image::enable-video-toc.jpg[screenshot,500]
+image::enable-video-toc.jpg[screenshot]
 
 . In the content browser, create an empty Video object so that you can add the
 `oEmbedUrl` property, which should have a display name of `Vimeo URL`.
@@ -327,7 +327,7 @@ IMPORTANT: Make sure that the visibility settings for the `oEmbedUrl` property
 are all disabled, because the URL needs to be kept secret from unauthorized
 users.
 +
-image::video-oembedurl-property.jpg[screenshot,500]
+image::video-oembedurl-property.jpg[screenshot]
 
 . Create a Video with the proper Vimeo URL. It should be vimeo.com followed by
 numbers, like this: `https://vimeo.com/347381378`
