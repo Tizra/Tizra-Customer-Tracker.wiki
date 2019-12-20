@@ -288,10 +288,11 @@ image::quickstart-redemption-on-toc.jpg[screenshot,300]
 
 == Video
 
-NOTE: Quickstart v2.7 and later
+NOTE: Quickstart v2.7 and later supports access-controlled videos from Vimeo.
 
-Quickstart supports access-controlled videos from Vimeo. To enable video support
-on a site, the steps are:
+=== Video site setup
+
+To enable video support on a site, the steps are:
 
 . Enable the site admin API by adding a random JSON API token in site settings.
 +
@@ -331,6 +332,18 @@ image::video-oembedurl-property.jpg[screenshot]
 
 . Create a Video with the proper Vimeo URL. It should be vimeo.com followed by
 numbers, like this: `https://vimeo.com/347381378`
+
+=== Video access-control
+
+Vimeo's built-in access-control uses domain-level white-listing. To protect
+videos on Tizra from unauthorized use, you'll need to set things up properly in
+Vimeo first. Follow the directions for 
+https://vimeo.zendesk.com/hc/en-us/articles/224819527-Changing-the-privacy-settings-of-your-videos[Enabling
+domain-level privacy] to set Vimeo to serve the video to your Tizra site.
+
+When a video in Tizra is licensed, then only authorized users will see the
+player on Tizra. Other users will see a thumbnail image and their options for
+purchasing the video.
 
 == Versions
 
