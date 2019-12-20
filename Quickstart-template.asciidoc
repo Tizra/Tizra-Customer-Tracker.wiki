@@ -293,9 +293,9 @@ NOTE: Quickstart v2.7 and later
 Quickstart supports access-controlled videos from Vimeo. To enable video support
 on a site, the steps are:
 
-. Enable the site admin API by adding a JSON API token in site settings.
+. Enable the site admin API by adding a random JSON API token in site settings.
 +
-image::json-api-token.jpg[screenshot,300]
+image::json-api-token.jpg[screenshot,500]
 
 . Call the admin API to add the Video meta-type as follows, replacing SITE-NAME
 and SITE-TOKEN appropriately:
@@ -313,9 +313,12 @@ curl -X PUT https://$site.tizrapublisher.com/admin-api/_/types/Video \
     -d '{"display-name":"Video"}'
 ```
 
+. At this point, you're done with the JSON API token so by default you should
+remove it from site settings.
+
 . In site settings, add the Video ToC to `typeCustomViews`:
 +
-image::enable-video-toc.jpg[screenshot,300]
+image::enable-video-toc.jpg[screenshot,500]
 
 . In the content browser, create an empty Video object so that you can add the
 `oEmbedUrl` property, which should have a display name of `Vimeo URL`.
@@ -324,7 +327,7 @@ IMPORTANT: Make sure that the visibility settings for the `oEmbedUrl` property
 are all disabled, because the URL needs to be kept secret from unauthorized
 users.
 +
-image::video-oembedurl-property.jpg[screenshot,300]
+image::video-oembedurl-property.jpg[screenshot,500]
 
 . Create a Video with the proper Vimeo URL. It should be vimeo.com followed by
 numbers, like this: `https://vimeo.com/347381378`
