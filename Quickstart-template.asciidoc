@@ -349,6 +349,40 @@ If you don't set up domain-level privacy in Vimeo, the Tizra portion will still
 show the player only to authorized users, but anybody will be able to find your
 video to watch on the Vimeo site.
 
+=== Videos in search and browse
+
+The default search config only search books, but you can add video with this
+search config:
+
+```
+[metaTypes]
+metadata = ['Book', 'Video']
+```
+
+Similarly, browse blocks don't include video by default. You can configure
+a browse block to include videos:
+
+```
+<div id="t-smartblock-abcdef">
+</div>
+<script>
+  jQuery(function() {
+    window.tizra.smartBlocks.browse({
+      target: document.getElementById('t-smartblock-abcdef'),
+      config: {
+        metaTypes: {
+          metadata: ['Book', 'Video'],
+        },
+      },
+    })
+  })
+</script>
+```
+
+NOTE: In both cases above, search and browse, videos will appear but without
+their Vimeo-hosted thumbnail images. You can work around that by uploading
+a cover image as a free attachment and setting the CoverImage property as usual.
+
 == Versions
 
 TODO information about the different releases
