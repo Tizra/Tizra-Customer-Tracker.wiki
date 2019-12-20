@@ -345,6 +345,10 @@ When a video in Tizra is licensed, then only authorized users will see the
 player on Tizra. Other users will see a thumbnail image and their options for
 purchasing the video.
 
+If you don't set up domain-level privacy in Vimeo, the Tizra portion will still
+show the player only to authorized users, but anybody will be able to find your
+video to watch on the Vimeo site.
+
 == Versions
 
 TODO information about the different releases
