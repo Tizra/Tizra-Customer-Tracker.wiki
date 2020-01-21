@@ -290,6 +290,8 @@ image::quickstart-redemption-on-toc.jpg[screenshot,300]
 
 NOTE: Quickstart v2.7 and later supports access-controlled videos from Vimeo.
 
+NOTE: Quickstart v2.7.3 and later supports semi-access-controlled videos from YouTube.
+
 === Video site setup
 
 To enable video support on a site, the steps are:
@@ -322,7 +324,7 @@ remove it from site settings.
 image::enable-video-toc.jpg[screenshot]
 
 . In the content browser, create an empty Video object so that you can add the
-`oEmbedUrl` property, which should have a display name of `Vimeo URL`.
+`oEmbedUrl` property, which should have a display name of `Video URL`.
 +
 IMPORTANT: Make sure that the visibility settings for the `oEmbedUrl` property
 are all disabled, because the URL needs to be kept secret from unauthorized
@@ -330,10 +332,11 @@ users.
 +
 image::video-oembedurl-property.jpg[screenshot]
 
-. Create a Video with the proper Vimeo URL. It should be vimeo.com followed by
-numbers, like this: `https://vimeo.com/347381378`
+. Create a Video with the proper Video URL. For Vimeo, it should be vimeo.com
+followed by numbers, like this: `https://vimeo.com/347381378`. For YouTube,
+cutting and pasting the URL from the browser location bar works.
 
-=== Video access-control
+=== Video access-control (Vimeo)
 
 Vimeo's built-in access-control uses domain-level white-listing. To protect
 videos on Tizra from unauthorized use, you'll need to set things up properly in
@@ -348,6 +351,13 @@ purchasing the video.
 If you don't set up domain-level privacy in Vimeo, the Tizra portion will still
 show the player only to authorized users, but anybody will be able to find your
 video to watch on the Vimeo site.
+
+=== Video access-control (YouTube)
+
+YouTube doesn't provide an option to disable the player on the YouTube site or
+using native apps. So while you can set up domain white-listing similar to
+Vimeo, it only prevents other domains from embedding your video, but it doesn't
+prevent users from sharing the YouTube URL with other users.
 
 === Videos in search and browse
 
@@ -380,7 +390,7 @@ a browse block to include videos:
 ```
 
 NOTE: In both cases above, search and browse, videos will appear but without
-their Vimeo-hosted thumbnail images. You can work around that by uploading
+their Vimeo- or YouTube-hosted thumbnail images. You can work around that by uploading
 a cover image as a free attachment and setting the CoverImage property as usual.
 
 == Versions
