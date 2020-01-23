@@ -2,6 +2,8 @@
 
 As with all api operations that support both `POST` and `GET` top-level members of the JSON record and query-string parameters are equivalent. It is undefined what will happen if the same parameter appears in both places.
 
+Individual items in search results may happen to be null. This can happen due to update anomalies and/or transient conditions; code that uses the search APIs needs to be aware of this and not crash.
+
 ### Search term specifications
 
 The search api is based on the syntax used in collection definitions. A collection is defined by 3 lists of search terms: a list of required values, a list of optional values, and a list of excluded values. Each search term has the same format, described here.
