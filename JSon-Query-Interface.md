@@ -4,6 +4,8 @@ The Tizra Json interface allows a lot of information to be pulled from the Tizra
 
 The api is accessed from a site URL which may be the live site URL, or a Staging or Test site URL. In the case of published objects, the returned information will reflect the state of that object on the staging or live, as determined by the name of the server. This means that relative URLs should be used to fetch Json information relating to the the appropriate version of the site. There are a limited number of pages that are delivered by the secure server (account information delivered via `https` in response to an account update or credit card operation, for instance). If you are scripting such pages, the page base URL will not be appropriate. For these pages javascript can be included on the page to set base URL using the Tizra macros, as described in the solution to [an old Tizra navigation link issue](/Tizra/Tizra-Customer-Tracker/issues/24). While the macros will work on every page, often the relative URL solution will suffice and make for more readable markup.
 
+Individual items in search or other API results may happen to be null. This can happen due to update anomalies and/or transient conditions; code that uses the search APIs should be aware of this and not crash.
+
 ## API organization
 
 Query strings are used to select objects for information retrieval. The API currently is read-only, returning information about various objects in a Tizra site.
