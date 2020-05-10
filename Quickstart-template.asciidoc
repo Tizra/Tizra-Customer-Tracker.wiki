@@ -425,7 +425,3 @@ a browse block to include videos:
 NOTE: In both cases above, search and browse, videos will appear but without
 their Vimeo- or YouTube-hosted thumbnail images. You can work around that by uploading
 a cover image as a free attachment and setting the CoverImage property as usual.
-
-== Versions
-
-TODO information about the different releases
