@@ -35,11 +35,43 @@ scenarios out of the box:
 - tested on Chrome, Firefox, Safari, Edge, IE11
 
 
+== History
+
+.v2.8 -- better thumbnails
+[%collapsible]
+====
+- Offer an option for lower-profile homepage headers https://github.com/Tizra/quickstart-template/issues/68[#68] - reduced extraneous whitespace around intro text and overall
+- Improve UX for video access https://github.com/Tizra/quickstart-template/issues/85[#85]
+- In 2.7.4 Cart, Buy Now link is small and Remove button is BIG https://github.com/Tizra/quickstart-template/issues/97[#97]
+- Clean Up Virtual Collection Browse? https://github.com/Tizra/quickstart-template/issues/100[#100]
+- Logo Link presentation property is empty https://github.com/Tizra/quickstart-template/issues/104[#104]
+- Register link not obvious on registration pop-up https://github.com/Tizra/quickstart-template/issues/105[#105]
+- Fixed a display issue with the hamburger menu on mobile. (no GitHub issue)
+- Search: Query Term Quoting https://github.com/Tizra/search/issues/174[search #174]
+- Cubchicken: new approach to thumbnail zooming https://github.com/Tizra/cubchicken/issues/453[cubchicken #453]
+====
+
+.v2.7.3 -- YouTube
+[%collapsible]
+====
+- Make jumbotron tinting configurable https://github.com/Tizra/quickstart-template/issues/60[#60]
+- Add YouTube support https://github.com/Tizra/quickstart-template/issues/87[#87]
+- Use oembed-proxy for all case https://github.com/Tizra/quickstart-template/issues/86[#86]
+- Search hits under wrong ToC heading https://github.com/Tizra/search/issues/168[search #168]
+- Browse blocks missing video thumbnails https://github.com/Tizra/search/issues/165[search #165]
+====
+
+.v2.7.2 -- Video fixes
+[%collapsible]
+====
+- Missing My Bookshelf in nav lihks markup https://github.com/Tizra/quickstart-template/issues/84[#84]
+- Videos do not appear on collection home https://github.com/Tizra/quickstart-template/issues/83[#83]
+====
+
 == Requirements
 
 === Required site settings
 
-- maximum zoom level that will be visible for free: .31 (or higher)
 - EnableIE7Compatibility: No
 - Enable logical page numbers: Yes
 - Generate old-style Tizra markup: No
@@ -48,6 +80,11 @@ scenarios out of the box:
 image::quickstart-required-settings-1.png[screenshot,400]
 
 image::quickstart-required-settings-2.png[screenshot,400]
+
+=== Recommended site settings
+
+- firstPageThumbnailFree: true
+- maxFreeWidth: 200
 
 === Required site properties
 
@@ -238,10 +275,6 @@ metadata]
 If there’s no cover image supplied then the first page of the PDF will be
 used automatically. In the case of an excerpt, the first page of the
 excerpt range will be used.
-
-IMPORTANT: Make sure the "maximum zoom level that will be visible for free"
-is set to 0.31 or higher in site settings, otherwise the automatic cover
-images might not work.
 
 === Metadata
 
