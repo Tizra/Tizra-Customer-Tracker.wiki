@@ -3,9 +3,11 @@
 Each file in a publishing source is either an attachment (an HTTP resource, stored on the server with a content-type, just like any static file on a web server), or it's a source file for publication (the `PdfSource`) which is processed to produce the pages delivered for a document.
 
 The management URL for a source consists of the management URL for the document, followed by a path component naming the source, e.g.
-`/objects/id/PdfSource`.  The URL for a file consists of the management URL for the source, followed by the desired path for the file (just the same as is used for a `GET`. Publication sources should simply have a filename, but attachments may have multi-component path names, allowing the transparent storage and use of static HTML resources on a Tizra site.
+`/objects/id/PdfSource`.  The URL for a file consists of the management URL for the source, followed by the desired path for the file (just the same as is used for a `GET`). For example `objects/id/PdfSource/filename.pdf`.
 
-The [`PUT`](PUT-api) operation updates the content of an attachment or publication file. `POST` operations to a file's management URL change the metadata for that file (filename path, content-type, whether it should be delivered as an attachment, etc.). Publication  sources support the same medata, but additional option control the publishing behavior of a publication resource (logical page numbering, table of contents organization,  automatic creation of excerpts, etc.)
+Publication sources should simply have a filename, but attachments may have multi-component path names, allowing the transparent storage and use of static HTML resources on a Tizra site.
+
+The [`PUT`](PUT-api) operation updates the content of an attachment or publication file. `POST` operations to a file's management URL change the metadata for that file (filename path, content-type, whether it should be delivered as an attachment, etc.). Publication  sources support the same metadata, but additional option control the publishing behavior of a publication resource (logical page numbering, table of contents organization,  automatic creation of excerpts, etc.)
 
 ## update operation and JSON records
 A JSON update record for a file looks like the descriptive record returned for a file, with an operation field. The following values are allowed for `operation`:
