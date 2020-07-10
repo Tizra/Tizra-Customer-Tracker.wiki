@@ -10,6 +10,8 @@ Publication sources should simply have a filename, but attachments may have mult
 The [`PUT`](PUT-api) operation updates the content of an attachment or publication file. `POST` operations to a file's management URL change the metadata for that file (filename path, content-type, whether it should be delivered as an attachment, etc.). Publication  sources support the same metadata, but additional option control the publishing behavior of a publication resource (logical page numbering, table of contents organization,  automatic creation of excerpts, etc.)
 
 ## update operation and JSON records
+The update operation below would take a URL with a form like `objects/id/PdfSource/filename.pdf`.
+
 A JSON update record for a file looks like the descriptive record returned for a file, with an operation field. The following values are allowed for `operation`:
 
 + **`update`** This value signifies that the information about the file should be updated.
