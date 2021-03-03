@@ -7,12 +7,13 @@ The technical idea is to have a basic cross-server handshake that enables, but d
 a round-trip handshake, with all information passed in the URL itself. Tizra's server and the
 remote server share a secret key used for security. First, a description of the format and functionality of the URLs.
 
-Tizra Sites accept URLs of the form
+Tizra Sites accept URLs of the forms
 ```
 http://<server name>/<path>?<parameters>&validation_key2=<key>
+http://<server name>/<path>?validation_key2=<key>
 ```
 
-In most applications, the Tizra URLs using this validation will be to a custom authentication setup, and they will follow one of these patterns:
+In most applications, the Tizra URLs using this validation technique will be part of a custom authentication setup, and they will follow one of these patterns:
 ```
 http://<server name>/authcallback/_/internal?<parameters>&validation_key2=<key>
 http://<server name>/authcallback/_/remoteAuthenticationAgent?<parameters>&validation_key2=<key>
@@ -23,7 +24,7 @@ URLs should be Tizra `https` URLs, using the custom site name configured for a s
 
 ### General rules
 
-URLs (and any other strings used in this process) are case-sensitive, and should be represented in UTF-8 encoding before conversion to byte sequences. Tizra treats all URLs as UTF-8. Tizra does not currently apply any Unicode normalization rules to the strings. Failure to use UTF-8 can cause validation problems as user's names or other information in a validated URL may include accented letters.
+URLs (and any other strings used in this process) are case-sensitive, and should be represented in UTF-8 encoding before conversion to byte sequences. Tizra treats all URLs as UTF-8. Tizra does not currently apply any Unicode normalization rules to the strings. Failure to use UTF-8 can cause validation problems if user's names or other information in a validated URL include accented letters or non-roman scripts.
 
 ### URL Parameters
 The validation_key2 parameter is used to secure the URL, and validate its source. The basic scheme is that an authentication code
@@ -60,15 +61,14 @@ We then round this to a lower accuracy, so that validation is easy, and the URL 
 
 ### Calculating the validation key
 
-The validation key should be calculated by applying the HMAC-SHA-256 algorithm to the URL, and base64 encoding the result. If the URL already has a query string associated with it, `https://foo.com/example?param1=foo&param2=bar` the 
-
-Finally, an MD5 digest of the entire resulting string is
-calculated, and that digest is appended to the URL as the value of
-the validation_key, giving the result (code not accurate in this example):
+The validation key should be calculated by applying the HMAC-SHA-256 algorithm to the URL, and base64 encoding the result. The resulting base64-encoded string is URL-safe and can be added as a new validation_key2 parameter to the url. If the base64 result were 
+`https://sorenpoulsen.com/calculate-hmac-sha256-with-java`
 ```
 http://amonline.trb.com/authcallback/10u3t4/internal?account_email=joe@foo.com&group_ids=attendeee;member&target=http://amonline.trb.org/&u_FirstName=Joe&u_LastName=RandomUser&validation_key=75bd9486e54d36b7045513697e6080de
 ```
 The URL must be represented in UTF-8. (Default for Java, but apparently not for ASP.)
+
+There's a nice HMAC example in java [[here|https://sorenpoulsen.com/calculate-hmac-sha256-with-java]] which I've modified in the sample code below.
 
 The Tizra system will validate that the URL was correct by removing the
 validation_key and calculating the same code on the rest of the URL
