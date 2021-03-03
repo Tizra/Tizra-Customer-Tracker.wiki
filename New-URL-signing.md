@@ -1,4 +1,4 @@
-# New URL validation
+# New URL validation (Draft -- do not use yet)
 This is a  revision to the older [[Urlvalidation]] page, updating the security of hashed URL validation at Tizra. This validation technique is also used in some Tizra SSO implementations, and we will be moving to this URL validation hash technique over time.
 
 The Signed URLs can be time-limited for safety, and cannot be tampered with to change their function. Attendees arrive at the Tizra-hosted content with already logged in with appropriate access rights.
