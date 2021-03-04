@@ -82,7 +82,40 @@ The validation check is actually made with a small window in the time code
 (+/-1). This compensates for any clock skew or rollover during the calculation, as well as offering the user some time to use the URL before it expires. If validation fails that means that the URL
 is too stale, the time calculations are in error, or the URL has been tampered with.
 
-Sample code:
+# Sample code (Java functions)
 
+The following test function encrypts a URL (it takes two command line arguments, the secret, and the URL). Validating a URL is a matter of removing the `validation_key2` argument from the query string, calculating the encrypted URL, and comparing the result with the original `validation_key2` value
 ```
+import java.io.UnsupportedEncodingException;
+import java.math.BigInteger;
+import javax.crypto.Mac;
+import javax.crypto.spec.SecretKeySpec;
+import java.util.Base64;
+
+public class TestSigning {
+  public static void main(String[] args) {
+    try {
+      byte[] secret = args[0].getBytes("UTF-8");
+      String url = args[1];
+      byte[] hmacSha256 = calcHmacSha256(secret, url.getBytes("UTF-8"));
+      String question_or_ampersand =  (url.indexOf("?") == -1) ? "?" : "&";
+      System.out.println(url + question_or_ampersand + "validation_key2=" + Base64.getEncoder().encodeToString(hmacSha256)); 
+    } catch (UnsupportedEncodingException e) {
+      e.printStackTrace();
+    }
+  }
+  static public byte[] calcHmacSha256(byte[] secretKey, byte[] message) {
+    byte[] hmacSha256 = null;
+    try {
+      Mac mac = Mac.getInstance("HmacSHA256");
+      SecretKeySpec secretKeySpec = new SecretKeySpec(secretKey, "HmacSHA256");
+      mac.init(secretKeySpec);
+      hmacSha256 = mac.doFinal(message);
+    } catch (Exception e) {
+      throw new RuntimeException("Failed to calculate hmac-sha256", e);
+    }
+    return hmacSha256;
+  }
+}
+
 ```
