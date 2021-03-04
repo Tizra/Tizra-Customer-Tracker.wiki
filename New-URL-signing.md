@@ -93,13 +93,20 @@ import javax.crypto.spec.SecretKeySpec;
 import java.util.Base64;
 
 public class TestSigning {
+  private static final long TIME_VALIDITY_PERIOD = 1800000L;
   public static void main(String[] args) {
     try {
       byte[] secret = args[0].getBytes("UTF-8");
       String url = args[1];
       byte[] hmacSha256 = calcHmacSha256(secret, url.getBytes("UTF-8"));
       String question_or_ampersand =  (url.indexOf("?") == -1) ? "?" : "&";
-      System.out.println(url + question_or_ampersand + "validation_key2=" + Base64.getEncoder().encodeToString(hmacSha256)); 
+      System.out.println("perpetually-valid-url:");
+      System.out.println("    "+url + question_or_ampersand + "validation_key2=" + Base64.getEncoder().encodeToString(hmacSha256));
+      url = url + question_or_ampersand + "timecode=" + new Date().getTime()/TIME_VALIDITY_PERIOD;
+      question_or_ampersand = "&"; // no more need for conditional as we know that there's at least one query parameter
+      hmacSha256 = calcHmacSha256(secret, url.getBytes("UTF-8"));
+      System.out.println("time-limited-url:");
+      System.out.println("    "+url + question_or_ampersand + "validation_key2=" + Base64.getEncoder().encodeToString(hmacSha256)); 
     } catch (UnsupportedEncodingException e) {
       e.printStackTrace();
     }
