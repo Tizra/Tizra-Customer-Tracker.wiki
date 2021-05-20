@@ -155,7 +155,7 @@ public class TestSigning {
 
 A sample run on as Unix system looks like this:
 ```
-Prompt>:java TestSigning SecretPassword 'http://example.tizrapublisher.com/authcallback/sso/internal?account_email=joe@foo.com&group_ids=attendeee;member&target=/&u_FirstName=Joe&u_LastName=RandomUser&time=3234234&salt=235b550e-b977-11eb-b685-170f3b2e2dce'
+Prompt> java TestSigning SecretPassword 'http://example.tizrapublisher.com/authcallback/sso/internal?account_email=joe@foo.com&group_ids=attendeee;member&target=/&u_FirstName=Joe&u_LastName=RandomUser&time=3234234&salt=235b550e-b977-11eb-b685-170f3b2e2dce'
 Current time code: 900846
 Encoded Url:
     http://example.tizrapublisher.com/authcallback/sso/internal?account_email=joe@foo.com&group_ids=attendeee;member&target=/&u_FirstName=Joe&u_LastName=RandomUser&time=3234234&salt=235b550e-b977-11eb-b685-170f3b2e2dce&validation_key2=yUoadfYPKmYq7k27PWJ8YOIP7Pg6r+GNrb/SlcAsp48=
