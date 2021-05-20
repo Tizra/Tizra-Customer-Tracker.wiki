@@ -2,49 +2,50 @@
 
 These URLs are used to forward login information to the Tizra server. Any user-specific information needed for access control can be forwarded, and the Tizra access control and e-commerce facilities can use the forwarded information to control access or determine pricing and offer eligibility. The Encrypted URLs are time-limited for safety, and cannot be tampered with to change their function. Attendees arrive at the Tizra-hosted content with already logged in with appropriate access rights.
 
-The technical idea is to have a basic cross-server handshake that enables, but does not require
-a round-trip handshake, with all information passed in the URL itself. Tizra's server and the
+The technical idea is to have a basic cross-server handshake that enables remote login, but does not require
+a round-trip handshake. All needed information is passed in the URL itself. Tizra's server and the
 remote server share a secret key used for security. First, a description of the format and functionality of the URLs.
 
 Tizra Sites accept URLs of the form
 ```
-http://<server name>/authcallback/<site-id>/internal?<parameters>&validation_key=<key>
+http://<server name>/authcallback/sso/internal?<user-information-parameters>&time=<time>&salt=<randomstring>&validation_key2=<key>
 ```
-## URL contents
+## URL rules
 
-The \<site-id\> is a constant value that identifies a Tizra site. All functions are specified by URL parameters.
-
-### General rules
-
-URLs are case-sensitive, except that we normalize email addresses to
-lowercase within the Tizra system, to ease user login.
+URLs are case-sensitive, _except that we normalize email addresses to
+*lowercase*_ within the Tizra system.
 
 ### URL Parameters
-The validation_key parameter is used to secure the URL, and validate its source. It should be the last
+The `validation_key2` parameter is used to secure the URL, and validate its source. It should be the last
 parameter specified, and is generated dynamically as described below.
 
-The following parameters are used:
+The following parameters are available for a login:
 
-_account_email_
-
-* the email-address of the user. This will automatically become a Tizra account
+_account_email_ **required**
+*  the email-address of the user. This will automatically become a Tizra account
 under which the user will be granted access to the Tizra-hosted content. (This account will be
 used for tracking and access control-purposes, not for authentication). This parameter must be
 present. To register a login failure (so that we can handle the login process consistently) use
 a blank account_email value with a regular encrypted return.
 
-_group_ids_
-* a semicolon-separated list of privilege classes to be applied to this account or
+
+_time_ **required**
+* the normalized UTC time at the server as described below.
+
+_salt_ **optional but recommended**
+This string, if present is an anti-forgery measure. It should be a random string (we recommend a random UUID as it is any easy way to get some random globally-unique data. This string prevents certain attacks on URL validation, and cannot be repeated in interactions with the Tizra server, as long as the time code in the URL is valid.
+
+_group_ids_ **optional, but almost always used**
+*  a semicolon-separated list of privilege classes to be applied to this account or
 session. The access rights will be configured at the Tizra end using our normal access control
 and will determine pricing eligibility, and/or access privileges to any content hosted at Tizra.
-Any constant values are fine for this parameter, as long as it is only present for registered
-attendees.
+Any list of values are fine for this parameter, which frequently is a list of product identifiers.
 
-_target_
-* a URL-encoded URL on the tizra site that should be accessed after login by the user.
-If this is omitted, the user will go to the site home page.
+_target_ **optional**
+* a URL-encoded URL path on the tizra site that should be accessed after login by the user.
+If this is omitted, the user will go to the site home page. By a URL path, we mean that the protocol and site name should not be included in the url, just the parts of the URL following the host name.
 
-*u_name* fields
+* *u_name* fields **optional**
 * Tizra accounts can have _user information fields_ (metadata) associated with them if desired. These are useful for customer names, addresses, membership numbers,
 user groups, etc. Based on the definition at the Tizra site, this information may be public and revisable by the user, or hidden and for use in managing the site. The fields are configured at any time from the normal Tizra site management interfaces. This protocol allows any such fields to be updated whenever a user logs in.  `u_` will update a one of these fields.
 
@@ -52,10 +53,10 @@ So `u_firstName` specified in a URL would set the `firstName` field on the user 
 
 For instance:
 ```
-http://amonline.trb.com/authcallback/10u3t4/internal?account_email=joe@foo.com&group_ids=attendeee;member&target=http://amonline.trb.org/&u_FirstName=Joe&u_LastName=RandomUser&validation_key=75bd9486e54d36b7045513697e6080de
+http://example.tizrapublisher.com/authcallback/sso/internal?account_email=joe@foo.com&group_ids=attendeee;member&target=/&u_FirstName=Joe&u_LastName=RandomUser&time=3234234&salt=235b550e-b977-11eb-b685-170f3b2e2dce&validation_key2=LgwqM0D1CNdRCnuPVEFbV0/uTNLM+4scOY3wUgM71ng=
 ```
 
-Assuming that the `amonline.trb.com` site exists, and that the site-id is correct, and that the validation_key is correct, this would:
+Assuming that the `example.tizrapublisher.com` site exists, and that the site-id is correct, and that the validation_key2 is correct, this would:
 
 1. Create the joe@foo.com account if it does not already exist.
 
@@ -63,7 +64,7 @@ Assuming that the `amonline.trb.com` site exists, and that the site-id is correc
 
 3. Update user properties: `FirstName` and `LastName`
 
-4. redirect the user's browser to the page: http://amonline.trb.org/
+4. redirect the user's browser to the page: http://example.tizrapublisher.com/
 
 ## Calculation of validation codes
 
@@ -72,116 +73,89 @@ URLs are protected by a shared secret between a Tizra site and the referring sit
 ### Time base
 
 In order to keep synchronization and time zones from being a problem, we need an
-absolute time code with low resolution; we start with the Unix standard _milliseconds elapsed since January 1, 1970, 00:00:00 GMT._
+absolute time code with low resolution; we start with the Unix standard time, _milliseconds elapsed since January 1, 1970, 00:00:00 UTC._
 
-This is not affected by daylight savings, and should be obtained by the proper system call, not calculation from local system time. In cases of systems with a different starting date, the time in milliseconds can be adjusted after the GMT time is obtained.
+This is not affected by daylight savings, and should be obtained by the proper system call, not calculation from local system time. In cases of non-Unix operating systems with a different starting date, the time in milliseconds can be adjusted after the GMT time is obtained, if an appropriate library call is available.
 
 We then round this to a lower accuracy, so that validation is
-easy, and the URL is good for a reasonable period of time. Take the Unix time, divide by 1800000 (30 minutes) and truncate the result to an integer. The time code we will use in encryption is the digits of that calculation in base 10, with no leading zeros. Characters should be encoded in Unicode.
+easy, and the URL is good for a reasonable period of time. Take the Unix time, divide by 1800000 (30 minutes) and truncate the result to an integer. The time code we will use in encryption is the digits of that calculation in base 10, with no leading zeros. Characters should be encoded in Unicode. The code will be valid for the 1/2 hour time period before and the time period after this calculated time. This protects us against _clock skew_, possible differences in time setting at the different systems.
 
 ### Calculating the validation key
 
-The complete validation URL (without any validation_key) is first constructed:
+The complete login URL is first constructed:
 ```
-http://amonline.trb.com/authcallback/10u3t4/internal?account_email=joe@foo.com&group_ids=attendeee;member&target=http://amonline.trb.org/&u_FirstName=Joe&u_LastName=RandomUser
-```
-This should then be appended to the secret key, and the time code appended
-to the result, giving something like
-```
-SecretPasswordhttp://amonline.trb.com/authcallback/10u3t4/internal?account_email=joe@foo.com&group_ids=attendeee;member&target=http://amonline.trb.org/&u_FirstName=Joe&u_LastName=RandomUser384902834989
-```
+http://example.tizrapublisher.com/authcallback/sso/internal?account_email=joe@foo.com&group_ids=attendeee;member&target=/&u_FirstName=Joe&u_LastName=RandomUser&time=3234234&salt=235b550e-b977-11eb-b685-170f3b2e2dce```
 
-Finally, an MD5 digest of the entire resulting string is
-calculated, and that digest is appended to the URL as the value of
-the validation_key, giving the result (code not accurate in this example):
-```
-http://amonline.trb.com/authcallback/10u3t4/internal?account_email=joe@foo.com&group_ids=attendeee;member&target=http://amonline.trb.org/&u_FirstName=Joe&u_LastName=RandomUser&validation_key=75bd9486e54d36b7045513697e6080de
-```
-The URL must be represented in UTF-8. (Default for Java, but apparently not for ASP.)
-
-The Tizra system will validate that the URL was correct by removing the
-validation_key and calculating the same code on the rest of the URL
-combined with the current time code, and the shared secret.
-
-If the URL is expired the time codes will be different and the digest will not match and the
-validation will fail. if any of the parameters have been tampered with, the digest will not
-match and the validation will fail.
-
-The validation check is actually with a small window in the time code
-(+/-1). This compensates for any clock skew or rollover during the calculation, as well as offering the user some time to use the URL before it expires. If validation fails that means that the URL
-is too stale, the time calculations are in error, or the URL has been tampered with. In that case, the user will be presented with a Tizra login failure page, and will have a chance to log in again.
-
-If you wish the website to delegate all authentication to your servers, we need an https URL and sample login form, and we can deliver credentials to your server, and you can redirect to the site if they are in order. This last is a convenience to keep all login data in one place, but is not a requirement.
-
-The following Java class is one we use in testing the URLS:
+An SHA-256 digest of the entire resulting string is
+calculated, and that digest is converted to base64 encoding and appended to the URL as the value of
+the validation_key2, giving the result . I'm using "SecretPassword" as the shared key in the examples here:
 
 ```
+http://example.tizrapublisher.com/authcallback/sso/internal?account_email=joe@foo.com&group_ids=attendeee;member&target=/&u_FirstName=Joe&u_LastName=RandomUser&time=3234234&salt=235b550e-b977-11eb-b685-170f3b2e2dce&validation_key2=yUoadfYPKmYq7k27PWJ8YOIP7Pg6r+GNrb/SlcAsp48=
+```
 
-import com.cubchicken.common.util.CryptUtils;
+The URL must be represented in UTF-8 in your system, in order for the validation_key2 calculation to be correct.
 
-/**
- * 4995edcd5ed2dbc2d17e1c532068506e, 3694f7878ea9bc9262eaa0b4d0c564cc, cacef4a1fe723057c9b07da77acff3b1
- */
+The Tizra system will validate that the URL was correct by 
+1. removing the
+validation_key2 and calculating the same code on the rest of the URL, 
 
-/**
- * command line tool to test remote URLs by generating validation strings.
- * 
- * @author dgd
- * 
- */
-public class DateCode {
+2. checking the time code provided for validity.
 
-	/**
-	 *
-	 */
-	private static final long TIME_VALIDITY_PERIOD = 1800000L;
+3. Making sure that the salt has not been previously used.
 
-	public static void main(String[] args) {
-		if (args.length < 2) {
-			System.err.println("usage: DateCode <secret> <url> <time>? ");
-			System.exit(2);
-		}
-		java.util.Date now = new java.util.Date();
-		long time = now.getTime();
-		String key = args[0];
-		String UrlToHash = args[1];
-		if (args.length > 2) {
-			time = Integer.parseInt(args[2]);
-		}
-		calculateCode(time, key, UrlToHash);
-		calculateCode(time * TIME_VALIDITY_PERIOD, key, UrlToHash);
-	}
+If the salt is not a repeat and the time is valid, but were tampered with any any way, the validation key will be different,
+validation key will not match, and the
+validation will fail.
 
-	/**
-	 * @param time
-	 * @param key
-	 * @param UrlToHash
-	 */
-	protected static void calculateCode(long time, String key, String UrlToHash) {
-		System.out.println("raw time was: " + time);
-		System.out.println("truncated time was: " + Long.toString(time / TIME_VALIDITY_PERIOD));
-		System.out.println();
-		String hashme = key + UrlToHash + time / TIME_VALIDITY_PERIOD;
-		String md5Hex = CryptUtils.md5Hex(hashme);
-		System.out.println("\n----------\n");
-		System.out.println("Hashing string: " + hashme);
-		System.out.println("hash: " + md5Hex);
-		System.out.println();
-		System.out.println(UrlToHash + "&validation_key=" + md5Hex);
-		hashme = key + UrlToHash + ((time / TIME_VALIDITY_PERIOD) - 1);
-		md5Hex = CryptUtils.md5Hex(hashme);
-		System.out.println("\n----------\n");
-		System.out.println("Hashing string: " + hashme);
-		System.out.println("hash: " + md5Hex);
-		System.out.println("hash: " + md5Hex);
-		System.out.println(UrlToHash + "&validation_key=" + CryptUtils.md5Hex(hashme));
-		hashme = key + UrlToHash + ((time / TIME_VALIDITY_PERIOD) + 1);
-		md5Hex = CryptUtils.md5Hex(hashme);
-		System.out.println("\n----------\n");
-		System.out.println("Hashing string: " + hashme);
-		System.out.println("hash: " + md5Hex);
-		System.out.println();
-		System.out.println(UrlToHash + "&validation_key=" + CryptUtils.md5Hex(hashme));
-	}
+The validation check actually covers a a longer period than the base calculation (the current time code calculated at Tizra is valid as long as it matches exactly, or is one more or less than the code in the URL. This prevents failures if the two server clocks are not perfectly synchronized, as well as offering the user some additional time to use the URL before it expires. If validation fails that means that the URL
+is too stale, the time calculations are in error, or the URL has been tampered with. In that case, the user will be be offered a chance to log in again.
+
+If you wish the website to delegate all authentication to your servers, we need an https URL and sample login form, and we can deliver credentials to your server, and you can redirect to the site if they are in order. 
+
+Java example code for calculating an appropriate HMAC and URL. This  code can be run from the command line so that you can check your calculations of the validation_key, and as a complete example of how the calculation should be done:
+```
+import java.io.UnsupportedEncodingException;
+import java.math.BigInteger;
+import javax.crypto.Mac;
+import javax.crypto.spec.SecretKeySpec;
+import java.util.Base64;
+import java.util.Date;
+
+public class TestSigning {
+  private static final long TIME_VALIDITY_PERIOD = 1800000L;
+  public static void main(String[] args) {
+    try {
+        System.out.println("Current time code: " + new Date().getTime()/TIME_VALIDITY_PERIOD);
+      byte[] secret = args[0].getBytes("UTF-8");
+      String url = args[1];
+      byte[] hmacSha256 = calcHmacSha256(secret, url.getBytes("UTF-8"));
+      System.out.println("Encoded Url:");
+      System.out.println("    "+url  + "&validation_key2=" + Base64.getEncoder().encodeToString(hmacSha256));
+      hmacSha256 = calcHmacSha256(secret, url.getBytes("UTF-8"));
+    } catch (UnsupportedEncodingException e) {
+      e.printStackTrace();
+    }
+  }
+  static public byte[] calcHmacSha256(byte[] secretKey, byte[] message) {
+    byte[] hmacSha256 = null;
+    try {
+      Mac mac = Mac.getInstance("HmacSHA256");
+      SecretKeySpec secretKeySpec = new SecretKeySpec(secretKey, "HmacSHA256");
+      mac.init(secretKeySpec);
+      hmacSha256 = mac.doFinal(message);
+    } catch (Exception e) {
+      throw new RuntimeException("Failed to calculate hmac-sha256", e);
+    }
+    return hmacSha256;
+  }
 }
+```
+
+A sample run on as Unix system looks like this:
+```
+Prompt>:java TestSigning SecretPassword 'http://example.tizrapublisher.com/authcallback/sso/internal?account_email=joe@foo.com&group_ids=attendeee;member&target=/&u_FirstName=Joe&u_LastName=RandomUser&time=3234234&salt=235b550e-b977-11eb-b685-170f3b2e2dce'
+Current time code: 900846
+Encoded Url:
+    http://example.tizrapublisher.com/authcallback/sso/internal?account_email=joe@foo.com&group_ids=attendeee;member&target=/&u_FirstName=Joe&u_LastName=RandomUser&time=3234234&salt=235b550e-b977-11eb-b685-170f3b2e2dce&validation_key2=yUoadfYPKmYq7k27PWJ8YOIP7Pg6r+GNrb/SlcAsp48=
 ```
