@@ -84,7 +84,8 @@ easy, and the URL is good for a reasonable period of time. Take the Unix time, d
 
 The complete login URL is first constructed:
 ```
-http://example.tizrapublisher.com/authcallback/sso/internal?account_email=joe@foo.com&group_ids=attendeee;member&target=/&u_FirstName=Joe&u_LastName=RandomUser&time=3234234&salt=235b550e-b977-11eb-b685-170f3b2e2dce```
+http://example.tizrapublisher.com/authcallback/sso/internal?account_email=joe@foo.com&group_ids=attendeee;member&target=/&u_FirstName=Joe&u_LastName=RandomUser&time=3234234&salt=235b550e-b977-11eb-b685-170f3b2e2dce
+```
 
 An SHA-256 digest of the entire resulting string is
 calculated, and that digest is converted to base64 encoding and appended to the URL as the value of
