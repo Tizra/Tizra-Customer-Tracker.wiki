@@ -14,9 +14,6 @@ endif::[]
 
 == v2.99.33 -- fixes
 
-- :wrench: Fix save of block editing title
-  https://github.com/Tizra/frontend/issues/285[#285]
-
 - :wrench: Fix sign in modal to reload current page instead of redirecting. In
   contrast to the modal, the sign in block will still redirect to the home page
   by default, or to `successUrl` if given. This effectively means that either
