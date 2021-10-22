@@ -1,0 +1,39 @@
+// asciidoc config
+// ---------------
+
+// https://asciidoctor.org/docs/user-manual/#unicode-admonition-icons
+// https://gist.github.com/rxaviers/7360908
+ifdef::env-github[]
+:caution-caption: :boom:
+:important-caption: :exclamation:
+:note-caption: :information_source:
+:tip-caption: :bulb:
+:warning-caption: :warning:
+endif::[]
+
+
+== v2.99.33 -- fixes
+
+- :wrench: Fix save of block editing title
+  https://github.com/Tizra/frontend/issues/285[#285]
+
+- :wrench: Fix sign in modal to reload current page instead of redirecting. In
+  contrast to the modal, the sign in block will still redirect to the home page
+  by default, or to `successUrl` if given. This effectively means that either
+  the block or modal approach returns to the desired content after sign-in.
+
+- :wrench: Fix usage of attachments API so it works correctly during SSR. This
+  had previously been logging failures to the server log, and the client had to
+  retry the API call to fill in the missing data.
+
+- :wrench: Stop spamming the server log with "metaObj is free access"
+
+- :eyes: For sign in, registration and password reset blocks, use
+  the same width constraint on the bordered box with and without message.
+  Previously the width became unconstrained when configured with a message.
+
+- :gift: Update to React 17.0.2
+
+== v2.99.32 -- sign in
+
+- :tada: Add blocks for Sign In, Password Reset, and Register User, with modal equivalent

@@ -1,0 +1,35 @@
+// asciidoc config
+// ---------------
+
+// https://github.com/github/markup/issues/535
+:toc: macro
+// don't put a title on the toc
+:toc-title:
+// use numbered sections
+:numbered: 1
+
+// https://asciidoctor.org/docs/user-manual/#unicode-admonition-icons
+// https://gist.github.com/rxaviers/7360908
+ifdef::env-github[]
+:caution-caption: :boom:
+:important-caption: :exclamation:
+:note-caption: :information_source:
+:tip-caption: :bulb:
+:warning-caption: :warning:
+endif::[]
+
+// insert the table of contents
+toc::[]
+
+
+== Introduction
+
+Evergreen is the batteries-included Tizra front end, delivering the site as
+a configurable and upgradable product. This frees the customer to focus on their
+content, while Tizra is able to deliver features and fixes without hand-patching
+or applying a new design.
+
+Evergreen was previously known as Quickstart v3, and there are still numerous
+internal references to Quickstart. Additionally the Evergreen versioning system
+starts at 3, or at least it will once we graduate from the pre-release 2.99.x
+series.
