@@ -12,6 +12,12 @@ ifdef::env-github[]
 endif::[]
 
 
+== v2.99.34 -- color fix
+
+- :wrench: Fix branding colors to work again, broken since v2.99.29. Make sure
+  to use three- or six-digit hex notation with leading octothorpe, e.g. `#29f`
+  or `#2198fe`
+
 == v2.99.33 -- fixes
 
 - :wrench: Fix sign in modal to reload current page instead of redirecting. In
