@@ -7,6 +7,8 @@
 :toc-title:
 // use numbered sections
 :numbered: 1
+// down to...
+:toclevels: 4
 
 // https://asciidoctor.org/docs/user-manual/#unicode-admonition-icons
 // https://gist.github.com/rxaviers/7360908
@@ -38,42 +40,51 @@ series.
 
 === Authentication
 
-Evergreen supports three primary authentication flows:
+==== Built-in modal flow
 
-. Built-in email/password authentication via _modal_. The modal is the most
-streamlined built-in option, but doesn't allow for custom messaging. User
-registration and password reset are both supported, but can be configured out if
-desired.
-+
+The modal is the most streamlined built-in option, but doesn't allow for custom
+messaging. User registration and password reset are both supported, but can be
+configured out if desired.
+
 image::evergreen-signin-modal.png[screenshot,350]
 
-. Built-in email/password via _blocks_. Using blocks enables custom messaging,
-at the expense of needing to navigate between the pages that host the blocks.
-+
-image::evergreen-signin-page.png[screenshot,350]
-
-. External SSO with optional built-in backdoor.
-
-==== Configuring built-in authentication
-
-Built-in authentication is configured site-wide under *Presentation → Features
+Configuration for the modal is site-wide under *Presentation → Features
 → Authentication*
 
 image::evergreen-auth-config.png[screenshot,350]
 
-These paths exist mainly for block-based authentication. Evergreen needs to know
-the paths so that links work between pages, for example linking from Sign In to
-Password Reset or Register User. When using the modal, the form changes
-in-place without needing to navigate to a different page.
+Registration and/or password reset can be disabled, then the modal won't offer
+those options. (Beware that the underlying functionality isn't disabled, just
+the front-end flow.)
 
-The exception is the `/~registerUser` path (the "End-User Registration" view)
-which is also used for password reset in the modal flow, because the user needs
-to click on a link in their email to return to the appropriate page on the site.
+The paths don't apply much to the modal, except for `/~registerUser` (the
+"End-User Registration" view) which is used for password reset, because the user
+needs to click on a link in their email to return to the appropriate page on the
+site.
 
-==== Switching from modal to block-based authentication
+==== Built-in block flow
 
-To switch to block-based auth, first make sure the pages are configured with the
-appropriate blocks:
+Compared to the modal, using blocks enables custom messaging, at the expense of
+needing to navigate between the pages that host the blocks.
+
+image::evergreen-signin-page.png[screenshot,350]
+
+The block flow is configured in two places: site-wide under *Presentation
+→ Features → Authentication*, and in the blocks themselves.
+
+[cols="<.<300,<.<300"]
+|===
+| image::evergreen-auth-config.png[screenshot]
+| image::evergreen-signin-block-config.png[screenshot]
+|===
+
+Registration and/or password reset can be disabled, then the blocks won't offer
+links to those options. For example, if registration is disabled, then the sign
+in block won't offer the option to create an account. (Beware that the
+underlying functionality isn't disabled, just the front-end flow.)
+
+To switch from modal to block-based auth, first make sure the pages are
+configured with the appropriate blocks:
 
 - *End User Registration* should contain the *Register User* block
 +
@@ -107,10 +118,10 @@ window.tizra.customLoginUrl =
 This causes any clicks on *Sign In* and any calls to `window.tizra.login()` to
 redirect to the sign in page, with `successUrl` set properly.
 
-==== Configuring SSO authentication
+==== SSO flow
 
 Assuming you've worked with David to configure the site for SSO, you can
-configure Evergreen to use the SSO by adding the following to *Presentation ->
+configure Evergreen to use SSO flow by adding the following to *Presentation ->
 Advanced -> Global Header*
 
 ```
