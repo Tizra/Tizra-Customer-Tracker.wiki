@@ -19,14 +19,14 @@ endif::[]
   static pages.
 
 - :wrench: Fix saving of block editing title in admin.
-  [#285](https://github.com/Tizra/frontend/issues/285)
+  https://github.com/Tizra/frontend/issues/285[#285]
 
 - :wrench: Fix Register User block to honor `successUrl` and default to `/` if
   unspecified, instead of remaining on the current page.
-  [#287](https://github.com/Tizra/frontend/issues/287)
+  https://github.com/Tizra/frontend/issues/287[#287]
 
 - :wrench: Fix search results to add `?backToSearch` for reader links, as it
-  worked in Quickstart v2. [#292](https://github.com/Tizra/frontend/issues/292)
+  worked in Quickstart v2. https://github.com/Tizra/frontend/issues/292[#292]
 
 == v2.99.34 -- color fix
 
