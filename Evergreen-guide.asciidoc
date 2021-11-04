@@ -45,12 +45,12 @@ streamlined built-in option, but doesn't allow for custom messaging. User
 registration and password reset are both supported, but can be configured out if
 desired.
 +
-image::evergreen-signin-modal.png[screenshot,300]
+image::evergreen-signin-modal.png[screenshot,350]
 
 . Built-in email/password via _blocks_. Using blocks enables custom messaging,
 at the expense of needing to navigate between the pages that host the blocks.
 +
-image::evergreen-signin-page.png[screenshot,300]
+image::evergreen-signin-page.png[screenshot,350]
 
 . External SSO with optional built-in backdoor.
 
@@ -59,7 +59,7 @@ image::evergreen-signin-page.png[screenshot,300]
 Built-in authentication is configured site-wide under *Presentation → Features
 → Authentication*
 
-image::evergreen-auth-config.png[screenshot,300]
+image::evergreen-auth-config.png[screenshot,350]
 
 These paths exist mainly for block-based authentication. Evergreen needs to know
 the paths so that links work between pages, for example linking from Sign In to
@@ -77,17 +77,17 @@ appropriate blocks:
 
 - *End User Registration* should contain the *Register User* block
 +
-image::evergreen-register-user-layout.png[screenshot,300]
+image::evergreen-register-user-layout.png[screenshot,350]
 
 - *End User Password Help* should contain the *Reset Password* block
 +
-image::evergreen-password-reset-layout.png[screenshot,300]
+image::evergreen-password-reset-layout.png[screenshot,350]
 
 - A static page with the custom URL "signin" should contain the *Sign In* block
   (if you use a different custom URL, make sure to make the same change in the
   configuration under *Presentation → Features → Authentication*)
 +
-image::evergreen-signin-layout.png[screenshot,300]
+image::evergreen-signin-layout.png[screenshot,350]
 
 Second, add the following to *Presentation -> Advanced -> Global Header*
 
@@ -104,6 +104,9 @@ window.tizra.customLoginUrl =
 </script>
 ```
 
+This causes any clicks on *Sign In* and any calls to `window.tizra.login()` to
+redirect to the sign in page, with `successUrl` set properly.
+
 ==== Configuring SSO authentication
 
 Assuming you've worked with David to configure the site for SSO, you can
@@ -116,6 +119,9 @@ window.tizra.customLoginUrl = "${lib.custom_login_url()?js_string}"
 </script>
 ```
 
+This causes any clicks on *Sign In* and any calls to `window.tizra.login()` to
+redirect to the SSO.
+
 ==== Making a custom link to sign in
 
 In Markdown or HTML you can use the following to make a link that will kick off
@@ -126,5 +132,5 @@ You must <a href="#" onclick="window.tizra.login(); return false">sign in</a> to
 ```
 
 Even if you configure block-based sign in using a static page, you should use
-the code above, since it will set the `successUrl` properly so the user can
-return to the page they were on.
+the code above, since it will set the `successUrl` so the user can return to the
+page they were on.
