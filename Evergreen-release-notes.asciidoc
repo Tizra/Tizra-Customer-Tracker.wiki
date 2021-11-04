@@ -12,6 +12,22 @@ ifdef::env-github[]
 endif::[]
 
 
+== v2.99.35 -- IN DEVELOPMENT
+
+- :wrench: Fix out-of-box default signin static page URL in global config from
+  `/login` to `/signin`. The former is reserved in Tizra and can't be used for
+  static pages.
+
+- :wrench: Fix saving of block editing title in admin.
+  [#285](https://github.com/Tizra/frontend/issues/285)
+
+- :wrench: Fix Register User block to honor `successUrl` and default to `/` if
+  unspecified, instead of remaining on the current page.
+  [#287](https://github.com/Tizra/frontend/issues/287)
+
+- :wrench: Fix search results to add `?backToSearch` for reader links, as it
+  worked in Quickstart v2. [#292](https://github.com/Tizra/frontend/issues/292)
+
 == v2.99.34 -- color fix
 
 - :wrench: Fix branding colors to work again, broken since v2.99.29. Make sure
