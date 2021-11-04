@@ -74,8 +74,8 @@ The block flow is configured in two places: site-wide under *Presentation
 
 [cols="<.<300,<.<300"]
 |===
-| image::evergreen-auth-config.png[screenshot]
-| image::evergreen-signin-block-config.png[screenshot]
+| image:evergreen-auth-config.png[screenshot]
+| image:evergreen-signin-block-config.png[screenshot]
 |===
 
 Registration and/or password reset can be disabled, then the blocks won't offer
