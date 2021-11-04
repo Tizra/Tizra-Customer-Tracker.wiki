@@ -28,6 +28,9 @@ endif::[]
 - :wrench: Fix search results to add `?backToSearch` for reader links, as it
   worked in Quickstart v2. https://github.com/Tizra/frontend/issues/292[#292]
 
+- :wrench: Ignore bad color values (with dev console warning) instead of killing
+  the site. https://github.com/Tizra/frontend/issues/290[#290]
+
 == v2.99.34 -- color fix
 
 - :wrench: Fix branding colors to work again, broken since v2.99.29. Make sure

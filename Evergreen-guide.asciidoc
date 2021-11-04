@@ -22,7 +22,7 @@ endif::[]
 toc::[]
 
 
-== Introductionx
+== Introduction
 
 Evergreen is the batteries-included Tizra front end, delivering the site as
 a configurable and upgradable product. This frees the customer to focus on their
@@ -33,3 +33,5 @@ Evergreen was previously known as Quickstart v3, and there are still numerous
 internal references to Quickstart. Additionally the Evergreen versioning system
 starts at 3, or at least it will once we graduate from the pre-release 2.99.x
 series.
+
+
