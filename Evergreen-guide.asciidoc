@@ -34,4 +34,70 @@ internal references to Quickstart. Additionally the Evergreen versioning system
 starts at 3, or at least it will once we graduate from the pre-release 2.99.x
 series.
 
+== Features
 
+=== Authentication
+
+Evergreen supports three primary authentication flows:
+
+. Built-in email/password authentication via _modal_. The modal is the most
+streamlined built-in option, but doesn't allow for custom messaging. User
+registration and password reset are both supported, but can be configured out if
+desired.
+
+. Built-in email/password via _blocks_. Using blocks enables custom messaging,
+at the expense of needing to navigate between the pages that host the blocks.
+
+. External SSO with optional built-in backdoor.
+
+==== Configuring built-in authentication
+
+Built-in authentication is configured site-wide under *Presentation → Features
+→ Authentication*
+
+image::evergreen-auth-config.png[screenshot]
+
+These paths exist mainly for block-based authentication. Evergreen needs to know
+the paths so that links work between pages, for example linking from Sign In to
+Password Reset or Register User. When using the modal, the form changes
+in-place without needing to navigate to a different page.
+
+The exception is the `/~registerUser` path (the "End-User Registration" view)
+which is also used for password reset in the modal flow, because the user needs
+to click on a link in their email to return to the appropriate page on the site.
+
+==== Switching from modal to block-based authentication
+
+To switch to block-based auth, first make sure the pages are configured with the
+appropriate blocks:
+
+- *End User Registration* should contain the *Register User* block
++
+image::evergreen-register-user-layout.png[screenshot]
+
+- *End User Password Help* should contain the *Reset Password* block
++
+image::evergreen-password-reset-layout.png[screenshot]
+
+- A static page with the custom URL "signin" should contain the *Sign In* block
+  (if you use a different custom URL, make sure to make the same change in the
+  configuration under *Presentation → Features → Authentication*)
++
+image::evergreen-signin-layout.png[screenshot]
+
+Second, add the following to *Presentation -> Advanced -> Global Header*
+
+```
+<script>
+  window.tizra.customLoginUrl =
+    '/signin?' +
+    new URLSearchParams({
+      successUrl:
+        window.location.pathname +
+        window.location.search +
+        window.location.hash,
+    })
+</script>
+```
+
+== FAQ
