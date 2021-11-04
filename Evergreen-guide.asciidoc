@@ -44,9 +44,13 @@ Evergreen supports three primary authentication flows:
 streamlined built-in option, but doesn't allow for custom messaging. User
 registration and password reset are both supported, but can be configured out if
 desired.
++
+image::evergreen-signin-modal.png[screenshot]
 
 . Built-in email/password via _blocks_. Using blocks enables custom messaging,
 at the expense of needing to navigate between the pages that host the blocks.
++
+image::evergreen-signin-page.png[screenshot]
 
 . External SSO with optional built-in backdoor.
 
@@ -89,15 +93,38 @@ Second, add the following to *Presentation -> Advanced -> Global Header*
 
 ```
 <script>
-  window.tizra.customLoginUrl =
-    '/signin?' +
-    new URLSearchParams({
-      successUrl:
-        window.location.pathname +
-        window.location.search +
-        window.location.hash,
-    })
+window.tizra.customLoginUrl =
+  '/signin?' +
+  new URLSearchParams({
+    successUrl:
+      window.location.pathname +
+      window.location.search +
+      window.location.hash,
+  })
 </script>
 ```
 
-== FAQ
+==== Configuring SSO authentication
+
+Assuming you've worked with David to configure the site for SSO, you can
+configure Evergreen to use the SSO by adding the following to *Presentation ->
+Advanced -> Global Header*
+
+```
+<script>
+window.tizra.customLoginUrl = "${lib.custom_login_url()?js_string}"
+</script>
+```
+
+==== Making a custom link to sign in
+
+In Markdown or HTML you can use the following to make a link that will kick off
+authentication, by whichever of the methods above is configured:
+
+```
+You must <a href="#" onclick="window.tizra.login()">sign in</a> to continue.
+```
+
+Even if you configure block-based sign in using a static page, you should use
+the code above, since it will set the `successUrl` properly so the user can
+return to the page they were on.
