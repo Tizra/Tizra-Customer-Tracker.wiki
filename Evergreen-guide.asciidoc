@@ -45,12 +45,12 @@ streamlined built-in option, but doesn't allow for custom messaging. User
 registration and password reset are both supported, but can be configured out if
 desired.
 +
-image::evergreen-signin-modal.png[screenshot]
+image::evergreen-signin-modal.png[screenshot,300]
 
 . Built-in email/password via _blocks_. Using blocks enables custom messaging,
 at the expense of needing to navigate between the pages that host the blocks.
 +
-image::evergreen-signin-page.png[screenshot]
+image::evergreen-signin-page.png[screenshot,300]
 
 . External SSO with optional built-in backdoor.
 
@@ -59,7 +59,7 @@ image::evergreen-signin-page.png[screenshot]
 Built-in authentication is configured site-wide under *Presentation → Features
 → Authentication*
 
-image::evergreen-auth-config.png[screenshot]
+image::evergreen-auth-config.png[screenshot,300]
 
 These paths exist mainly for block-based authentication. Evergreen needs to know
 the paths so that links work between pages, for example linking from Sign In to
@@ -77,17 +77,17 @@ appropriate blocks:
 
 - *End User Registration* should contain the *Register User* block
 +
-image::evergreen-register-user-layout.png[screenshot]
+image::evergreen-register-user-layout.png[screenshot,300]
 
 - *End User Password Help* should contain the *Reset Password* block
 +
-image::evergreen-password-reset-layout.png[screenshot]
+image::evergreen-password-reset-layout.png[screenshot,300]
 
 - A static page with the custom URL "signin" should contain the *Sign In* block
   (if you use a different custom URL, make sure to make the same change in the
   configuration under *Presentation → Features → Authentication*)
 +
-image::evergreen-signin-layout.png[screenshot]
+image::evergreen-signin-layout.png[screenshot,300]
 
 Second, add the following to *Presentation -> Advanced -> Global Header*
 
@@ -122,7 +122,7 @@ In Markdown or HTML you can use the following to make a link that will kick off
 authentication, by whichever of the methods above is configured:
 
 ```
-You must <a href="#" onclick="window.tizra.login()">sign in</a> to continue.
+You must <a href="#" onclick="window.tizra.login(); return false">sign in</a> to continue.
 ```
 
 Even if you configure block-based sign in using a static page, you should use
