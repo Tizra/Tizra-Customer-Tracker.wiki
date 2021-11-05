@@ -104,20 +104,9 @@ image::evergreen-password-reset-layout.png[screenshot,350]
 +
 image::evergreen-signin-layout.png[screenshot,350]
 
-Second, add the following to *Presentation -> Advanced -> Global Header*
+Second, update the setting in *Presentation -> Features -> Authentication*:
 
-```
-<script>
-window.tizra.customLoginUrl =
-  '/signin?' +
-  new URLSearchParams({
-    successUrl:
-      window.location.pathname +
-      window.location.search +
-      window.location.hash,
-  })
-</script>
-```
+image::evergreen-auth-config-blocks.png[screenshot,350]
 
 This causes any clicks on *Sign In* and any calls to `window.tizra.login()` to
 redirect to the sign in page, with `successUrl` set properly.
@@ -126,7 +115,7 @@ redirect to the sign in page, with `successUrl` set properly.
 
 Assuming you've worked with David to configure the site for SSO, you can
 configure Evergreen to use SSO flow by adding the following to *Presentation ->
-Advanced -> Global Header*
+Advanced -> Global Header*:
 
 ```
 <script>
@@ -134,8 +123,8 @@ window.tizra.customLoginUrl = "${lib.custom_login_url()?js_string}"
 </script>
 ```
 
-This causes any clicks on *Sign In* and any calls to `window.tizra.login()` to
-redirect to the SSO.
+This overrides the modal/blocks setting, and causes any clicks on *Sign In* and
+any calls to `window.tizra.login()` to redirect to the SSO.
 
 ==== Making a custom link to sign in
 
