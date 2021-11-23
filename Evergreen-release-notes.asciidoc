@@ -12,7 +12,7 @@ ifdef::env-github[]
 endif::[]
 
 
-== v2.99.35 -- IN DEVELOPMENT
+== v3.0.0
 
 - :wrench: Fix out-of-box default signin static page URL in global config from
   `/login` to `/signin`. The former is reserved in Tizra and can't be used for
