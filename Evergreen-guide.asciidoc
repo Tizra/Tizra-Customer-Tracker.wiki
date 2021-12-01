@@ -47,14 +47,14 @@ messaging. User registration and password reset are both supported, but can be
 configured out in the admin.
 
 |===
-| image:evergreen-signin-modal.png[screenshot]
+| image:evergreen-signin-modal.png[screenshot,640]
 |===
 
 Configuration for the modal is site-wide under *Presentation → Features
 → Authentication*
 
 |===
-| image:evergreen-auth-config.png[screenshot]
+| image:evergreen-auth-config.png[screenshot,640]
 |===
 
 Registration and/or password reset can be disabled, then the modal won't offer
@@ -74,7 +74,7 @@ Compared to the modal, using blocks enables custom messaging, at the expense of
 needing to navigate between the pages that host the blocks.
 
 |===
-| image:evergreen-signin-page.png[screenshot]
+| image:evergreen-signin-page.png[screenshot,640]
 |===
 
 The block flow is configured in two places: site-wide under *Presentation
@@ -82,8 +82,8 @@ The block flow is configured in two places: site-wide under *Presentation
 
 [cols="2*"]
 |===
-| image:evergreen-auth-config.png[screenshot]
-| image:evergreen-signin-block-config.png[screenshot]
+| image:evergreen-auth-config.png[screenshot,640]
+| image:evergreen-signin-block-config.png[screenshot,640]
 |===
 
 Registration and/or password reset can be disabled, then the blocks won't offer
@@ -99,24 +99,28 @@ configured with the appropriate blocks:
 - *End User Registration* should contain the *Register User* block
 +
 |===
-| image:evergreen-register-user-layout.png[screenshot,350]
+| image:evergreen-register-user-layout.png[screenshot,480]
 |===
 
 - *End User Password Help* should contain the *Reset Password* block
 +
 |===
-| image:evergreen-password-reset-layout.png[screenshot,350]
+| image:evergreen-password-reset-layout.png[screenshot,480]
 |===
 
 - A static page with the custom URL "signin" should contain the *Sign In* block
   (if you use a different custom URL, make sure to make the same change in the
   configuration under *Presentation → Features → Authentication*)
 +
-image::evergreen-signin-layout.png[screenshot,350]
+|===
+| image:evergreen-signin-layout.png[screenshot,480]
+|===
 
 Second, update the setting in *Presentation -> Features -> Authentication*:
 
-image::evergreen-auth-config-blocks.png[screenshot,350]
+|===
+| image:evergreen-auth-config-blocks.png[screenshot,640]
+|===
 
 This causes any clicks on *Sign In* and any calls to `window.tizra.login()` to
 redirect to the sign in page, with `successUrl` set properly.
