@@ -11,7 +11,7 @@ ifdef::env-github[]
 :warning-caption: :warning:
 endif::[]
 
-.UNRELEASED
+.IN DEVELOPMENT
 [%collapsible]
 ====
 * :tada: Freemarker interpolation works in all long-form (Markdown)
