@@ -46,8 +46,9 @@ The modal is the most streamlined built-in option, but doesn't allow for custom
 messaging. User registration and password reset are both supported, but can be
 configured out in the admin.
 
+[cols="1a"]
 |===
-| image:evergreen-signin-modal.png[screenshot,640]
+| image:evergreen-signin-modal.png[screenshot,640,role="thumb"]
 |===
 
 Configuration for the modal is site-wide under *Presentation → Features
@@ -80,9 +81,11 @@ needing to navigate between the pages that host the blocks.
 The block flow is configured in two places: site-wide under *Presentation
 → Features → Authentication*, and in the blocks themselves.
 
-[cols="2*"]
+[cols="2*1a"]
 |===
-| image:evergreen-auth-config.png[screenshot,640]
+|
+.Evergreen auth config
+image::evergreen-auth-config.png[screenshot,640]
 | image:evergreen-signin-block-config.png[screenshot,640]
 |===
 
