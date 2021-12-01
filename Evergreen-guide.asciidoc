@@ -80,6 +80,7 @@ needing to navigate between the pages that host the blocks.
 The block flow is configured in two places: site-wide under *Presentation
 → Features → Authentication*, and in the blocks themselves.
 
+[cols="2*"]
 |===
 | image:evergreen-auth-config.png[screenshot]
 | image:evergreen-signin-block-config.png[screenshot]
@@ -98,12 +99,14 @@ configured with the appropriate blocks:
 - *End User Registration* should contain the *Register User* block
 +
 |===
-| image:evergreen-register-user-layout.png[screenshot]
+| image:evergreen-register-user-layout.png[screenshot,350]
 |===
 
 - *End User Password Help* should contain the *Reset Password* block
 +
-image::evergreen-password-reset-layout.png[screenshot,350]
+|===
+| image:evergreen-password-reset-layout.png[screenshot,350]
+|===
 
 - A static page with the custom URL "signin" should contain the *Sign In* block
   (if you use a different custom URL, make sure to make the same change in the
