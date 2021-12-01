@@ -14,17 +14,17 @@ endif::[]
 .UNRELEASED
 [%collapsible]
 ====
-- :tada: Freemarker interpolation works in all long-form (Markdown)
+* :tada: Freemarker interpolation works in all long-form (Markdown)
   text inputs, instead of a limited set.
 ====
 
 .v3.1.0-alpha.2
 [%collapsible]
 ====
-- :wrench: Fix missing labels in some buttons
+* :wrench: Fix missing labels in some buttons
   https://github.com/Tizra/frontend/issues/298[#298]
 
-- :tada: Bookshelf admin allows filtering content by excluded admin
+* :tada: Bookshelf admin allows filtering content by excluded admin
   tags, in addition to the required admin tags in v3.1.0-alpha.1
   https://github.com/Tizra/frontend/issues/281[#281]
 ====
@@ -32,80 +32,77 @@ endif::[]
 .v3.1.0-alpha.1
 [%collapsible]
 ====
-- :tada: Redemption Code block, handling both direct input and `?redemptionCode`
-  in URL. Supports `?successUrl` but it should be unnecessary in most cases--the
-  block will redirect to the most sensible place: Bookshelf for multiple items,
-  or detail page for individual items.
+* :tada: Redemption Code block :new:
+** Handles both direct input and `?redemptionCode=XXX` in URL
+** Supports `?successUrl=/XXX` in URL but it should be unnecessary in most
+cases--the block will detect what licenses have been added, and redirect to the
+most sensible place: Bookshelf for multiple items, or detail page for an
+individual item.
 
-- :tada: Bookshelf admin allows filtering content by required admin
-  tags.
-  https://github.com/Tizra/frontend/issues/281[#281]
+* :tada: Bookshelf block features
+** Administrator can filter content by required admin tags.
+   https://github.com/Tizra/frontend/issues/281[#281]
+** Bookshelf can be sorted by the user, and the sort options can be customized
+   by the administrator. https://github.com/Tizra/frontend/issues/281[#281]
+** Bookshelf can be renamed from "My Bookshelf" to whatever the customer
+   wants. This is a global setting so that Evergreen can use it throughout the
+   site (for example the Profile dropdown).
+   https://github.com/Tizra/frontend/issues/281[#281]
+** Redemption can be launched by a button on the Bookshelf, which can be
+   configured on or off in the admin.
 
-- :tada: Bookshelf can be sorted by the user, and the sort options can be
-  customized by the administrator.
-  https://github.com/Tizra/frontend/issues/281[#281]
-
-- :tada: Bookshelf can be renamed from "My Bookshelf" to whatever the customer
-  wants. This is a global setting so that Evergreen can use it throughout the
-  application (for example the Profile dropdown), in addition to the heading on
-  the block itself.
-  https://github.com/Tizra/frontend/issues/281[#281]
-
-- :tada: Redemption can be launched by a button on the Bookshelf, which can be
-  configured on or off in the admin.
-
-- :tada: Nav links can be added dynamically in the admin, and reordered
+* :tada: Nav links can be added dynamically in the admin, and reordered
   by dragging.
 
-- :eyes: Sign In, Password Reset, and Register User blocks use a simpler
+* :eyes: Sign In, Password Reset, and Register User blocks use a simpler
   presentation for better support of custom messaging.
   https://github.com/Tizra/frontend/issues/286[#286]
 ====
 
 == v3.0.0
 
-- :wrench: Fix out-of-box default signin static page URL in global config from
+* :wrench: Fix out-of-box default signin static page URL in global config from
   `/login` to `/signin`. The former is reserved in Tizra and can't be used for
   static pages.
 
-- :wrench: Fix saving of block editing title in admin.
+* :wrench: Fix saving of block editing title in admin.
   https://github.com/Tizra/frontend/issues/285[#285]
 
-- :wrench: Fix Register User block to honor `successUrl` and default to `/` if
+* :wrench: Fix Register User block to honor `successUrl` and default to `/` if
   unspecified, instead of remaining on the current page.
   https://github.com/Tizra/frontend/issues/287[#287]
 
-- :wrench: Fix search results to add `?backToSearch` for reader links, as it
+* :wrench: Fix search results to add `?backToSearch` for reader links, as it
   worked in Quickstart v2. https://github.com/Tizra/frontend/issues/292[#292]
 
-- :wrench: Ignore bad color values (with dev console warning) instead of killing
+* :wrench: Ignore bad color values (with dev console warning) instead of killing
   the site. https://github.com/Tizra/frontend/issues/290[#290]
 
 == v2.99.34 -- color fix
 
-- :wrench: Fix branding colors to work again, broken since v2.99.29. Make sure
+* :wrench: Fix branding colors to work again, broken since v2.99.29. Make sure
   to use three- or six-digit hex notation with leading octothorpe, e.g. `#29f`
   or `#2198fe`
 
 == v2.99.33 -- fixes
 
-- :wrench: Fix sign in modal to reload current page instead of redirecting. In
+* :wrench: Fix sign in modal to reload current page instead of redirecting. In
   contrast to the modal, the sign in block will still redirect to the home page
   by default, or to `successUrl` if given. This effectively means that either
   the block or modal approach returns to the desired content after sign-in.
 
-- :wrench: Fix usage of attachments API so it works correctly during SSR. This
+* :wrench: Fix usage of attachments API so it works correctly during SSR. This
   had previously been logging failures to the server log, and the client had to
   retry the API call to fill in the missing data.
 
-- :wrench: Stop spamming the server log with "metaObj is free access"
+* :wrench: Stop spamming the server log with "metaObj is free access"
 
-- :eyes: For sign in, registration and password reset blocks, use
+* :eyes: For sign in, registration and password reset blocks, use
   the same width constraint on the bordered box with and without message.
   Previously the width became unconstrained when configured with a message.
 
-- :gift: Update to React 17.0.2
+* :gift: Update to React 17.0.2
 
 == v2.99.32 -- sign in
 
-- :tada: Add blocks for Sign In, Password Reset, and Register User, with modal equivalent
+* :tada: Add blocks for Sign In, Password Reset, and Register User, with modal equivalent
