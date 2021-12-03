@@ -18,10 +18,34 @@ endif::[]
   text inputs, instead of a limited set.
 ====
 
+== v3.1.0
+
+* :tada: Redemption Code block :new:
+  https://github.com/Tizra/Tizra-Customer-Tracker/wiki/Evergreen-guide#redemption-codes[documentation]
+
+* :tada: Bookshelf block features
+** Administrator can filter content by required and/or excluded admin tags.
+   https://github.com/Tizra/frontend/issues/281[#281]
+** Bookshelf can be sorted by the user, and the sort options can be customized
+   by the administrator. https://github.com/Tizra/frontend/issues/281[#281]
+** Bookshelf can be renamed from "My Bookshelf" to whatever the customer
+   wants. This is a global setting so that Evergreen can use it throughout the
+   site (for example the Profile dropdown).
+   https://github.com/Tizra/frontend/issues/281[#281]
+** Redemption can be launched by a button on the Bookshelf, which can be
+   configured on or off in the admin.
+
+* :tada: Nav links can be added dynamically in the admin, and reordered
+  by dragging.
+
+* :eyes: Sign In, Password Reset, and Register User blocks use a simpler
+  presentation for better support of custom messaging.
+  https://github.com/Tizra/frontend/issues/286[#286]
+
 .v3.1.0-alpha.2
 [%collapsible]
 ====
-* :wrench: Fix missing labels in some buttons
+* :wrench: Fix missing labels in some buttons, bug in alpha.1
   https://github.com/Tizra/frontend/issues/298[#298]
 
 * :tada: Bookshelf admin allows filtering content by excluded admin
