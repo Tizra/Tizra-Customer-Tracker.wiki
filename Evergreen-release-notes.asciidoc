@@ -20,7 +20,7 @@ endif::[]
 
 == v3.1.0
 
-* :tada: Redemption Code block :new:
+* :new: Redemption Code block
   https://github.com/Tizra/Tizra-Customer-Tracker/wiki/Evergreen-guide#redemption-codes[documentation]
 
 * :tada: Bookshelf block features
@@ -56,7 +56,7 @@ endif::[]
 .v3.1.0-alpha.1
 [%collapsible]
 ====
-* :tada: Redemption Code block :new:
+* :new: Redemption Code block
 ** Handles both direct input and `?redemptionCode=XXX` in URL
 ** Supports `?successUrl=/XXX` in URL but it should be unnecessary in most
 cases--the block will detect what licenses have been added, and redirect to the
