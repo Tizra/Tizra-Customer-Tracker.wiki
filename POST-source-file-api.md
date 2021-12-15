@@ -85,6 +85,8 @@ Since this information is critical to the publication of a document, and it can 
 
 This array of strings contains the logical page identifier for each page in the document. The logical pages specified in a PDF files will be used to initialize this array on initial file upload. Updates can be made, and will be used in all Tizra operations subsequently. The logical page numbers on table of contents entries are in fact redundant with this array, and they will probably be phased out over time.
 
+Note that in some cases the logical pages array may not have entries for every page. In that case, the logical page number used for that page will be the same as the physical page number (rendered as a decimal string).
+
 #### The `toc-entries` array
 This array lists the table of contents entries for pages in this file. The fields of a toc record are as follows:
 
