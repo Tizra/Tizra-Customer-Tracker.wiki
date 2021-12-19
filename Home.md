@@ -65,10 +65,6 @@ Describes the Tizra JSON data retrieval interfaces, which can be used by javascr
 
 The Query interface is oriented to simple queries, but if you really need to make more complex searches, or enumerate field values (*e.g.* for faceting), you need these more advanced APIs. Current documentation is under revision and incomplete.
 
-### [URL-based SSO](wiki/URLValidation)
-
-Documents the techniques used to create secure URLs that update (and/or create) user accounts, and set their access privileges on the Tizra system. These urls can also log in a user and refer them to any page on a Tizra site. This provides a simple, but quite flexible, mechanism for sign-on integrations between Tizra sites and other web sites.
-
 ### [Session-based login (POST-session-login)](POST-session-login)
 
 Interface to have a remote secure server post login information to Tizra for a user; this returns a secure, limited-duration token that can be used by the user's browser to get access to the site.
