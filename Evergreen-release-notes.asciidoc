@@ -21,6 +21,10 @@ endif::[]
 .v3.1.1-alpha.1
 [%collapsible]
 ====
+* :wrench: Browse block on collection home displays all the meta-types included
+  in the collection, not just books and videos.
+  https://github.com/Tizra/frontend/issues/238[#238]
+  https://github.com/Tizra/frontend/issues/280[#280]
 * :tada: Property display names can specify plural spelling with "#" separator,
   for example "Goose#Geese", as a more powerful alternative to the existing
   "Dog(s)" syntax.
