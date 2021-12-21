@@ -16,6 +16,11 @@ endif::[]
 ====
 * :tada: Freemarker interpolation works in all long-form (Markdown)
   text inputs, instead of a limited set.
+====
+
+.v3.1.1-alpha.1
+[%collapsible]
+====
 * :tada: Property display names can specify plural spelling with "#" separator,
   for example "Goose#Geese", as a more powerful alternative to the existing
   "Dog(s)" syntax.
