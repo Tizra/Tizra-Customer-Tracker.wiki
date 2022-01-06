@@ -18,7 +18,7 @@ endif::[]
   text inputs, instead of a limited set.
 ====
 
-.v3.1.1-alpha.1
+.v3.1.1-alpha.1 (2021-12-21)
 [%collapsible]
 ====
 * :wrench: Browse block on collection home displays all the meta-types included
@@ -40,7 +40,7 @@ endif::[]
   v3.1.0. https://github.com/Tizra/frontend/issues/299[#299]
 ====
 
-== v3.1.0
+== v3.1.0 (2021-12-03)
 
 * :new: Redemption Code block
   https://github.com/Tizra/Tizra-Customer-Tracker/wiki/Evergreen-guide#redemption-codes[documentation]
@@ -64,7 +64,7 @@ endif::[]
   presentation for better support of custom messaging.
   https://github.com/Tizra/frontend/issues/286[#286]
 
-.v3.1.0-alpha.2
+.v3.1.0-alpha.2 (2021-12-01)
 [%collapsible]
 ====
 * :wrench: Fix missing labels in some buttons, bug in alpha.1
@@ -75,7 +75,7 @@ endif::[]
   https://github.com/Tizra/frontend/issues/281[#281]
 ====
 
-.v3.1.0-alpha.1
+.v3.1.0-alpha.1 (2021-11-23)
 [%collapsible]
 ====
 * :new: Redemption Code block
@@ -105,7 +105,7 @@ individual item.
   https://github.com/Tizra/frontend/issues/286[#286]
 ====
 
-== v3.0.0
+== v3.0.0 (2021-11-23)
 
 * :wrench: Fix out-of-box default signin static page URL in global config from
   `/login` to `/signin`. The former is reserved in Tizra and can't be used for
@@ -124,13 +124,13 @@ individual item.
 * :wrench: Ignore bad color values (with dev console warning) instead of killing
   the site. https://github.com/Tizra/frontend/issues/290[#290]
 
-== v2.99.34 -- color fix
+== v2.99.34 (2021-11-02)
 
 * :wrench: Fix branding colors to work again, broken since v2.99.29. Make sure
   to use three- or six-digit hex notation with leading octothorpe, e.g. `#29f`
   or `#2198fe`
 
-== v2.99.33 -- fixes
+== v2.99.33 (2021-10-22)
 
 * :wrench: Fix sign in modal to reload current page instead of redirecting. In
   contrast to the modal, the sign in block will still redirect to the home page
@@ -149,6 +149,6 @@ individual item.
 
 * :gift: Update to React 17.0.2
 
-== v2.99.32 -- sign in
+== v2.99.32 (2021-09-25)
 
 * :tada: Add blocks for Sign In, Password Reset, and Register User, with modal equivalent
