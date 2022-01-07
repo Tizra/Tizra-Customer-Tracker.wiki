@@ -16,6 +16,42 @@ endif::[]
 ====
 * :tada: Freemarker interpolation works in all long-form (Markdown)
   text inputs, instead of a limited set.
+
+* :gift: Replaced [Create React App](https://create-react-app.dev/) with
+  [Vite](https://vitejs.dev/) for modular builds.
+====
+
+== v3.1.1 (2021-01-07)
+
+* :wrench: Browse block on collection home displays all the meta-types included
+  in the collection, excluding PdfPage.
+  https://github.com/Tizra/frontend/issues/238[#238]
+  https://github.com/Tizra/frontend/issues/280[#280]
+
+* :tada: Property display names can specify plural spelling with "#" separator,
+  for example "Goose#Geese", as a more powerful alternative to the existing
+  "Dog(s)" syntax.
+
+* :tada: Use the new access API instead of the crutch in the global header. Any
+  setting of `canAccessViews` in the global header is now ignored and can be
+  removed.
+
+* :wrench: Validate `successUrl` as a host-relative URL (starts with a slash)
+  before following. This wasn't a significant issue on Evergreen because we
+  never follow `successUrl` without the user clicking a button.
+
+* :wrench: Don't shift dates to local timezone, which would lose a day in the
+  Western Hemisphere. https://github.com/Tizra/frontend/issues/300[#300]
+
+* :wrench: Restore message on bookshelf for user not signed in, regression in
+  v3.1.0. https://github.com/Tizra/frontend/issues/299[#299]
+
+.v3.1.1-alpha.3 (2021-01-07)
+[%collapsible]
+====
+* :wrench: Browse block on collection home excludes PdfPage.
+  https://github.com/Tizra/frontend/issues/238[#238]
+  https://github.com/Tizra/frontend/issues/280[#280]
 ====
 
 .v3.1.1-alpha.2 (2021-01-06)
