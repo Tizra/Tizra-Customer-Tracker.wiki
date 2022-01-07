@@ -18,6 +18,14 @@ endif::[]
   text inputs, instead of a limited set.
 ====
 
+.v3.1.1-alpha.2 (2021-01-06)
+[%collapsible]
+====
+* :wrench: Browse block on collection home excludes PdfPage.
+  https://github.com/Tizra/frontend/issues/238[#238]
+  https://github.com/Tizra/frontend/issues/280[#280]
+====
+
 .v3.1.1-alpha.1 (2021-12-21)
 [%collapsible]
 ====
