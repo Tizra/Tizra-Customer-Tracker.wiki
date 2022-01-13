@@ -21,6 +21,11 @@ endif::[]
   [Vite](https://vitejs.dev/) for modular builds.
 ====
 
+== v3.1.2 (2021-01-13)
+
+* :wrench: Revert using the new access API for now
+  https://github.com/Tizra/frontend/issues/283[#283]
+
 == v3.1.1 (2021-01-07)
 
 * :wrench: Browse block on collection home displays all the meta-types included
