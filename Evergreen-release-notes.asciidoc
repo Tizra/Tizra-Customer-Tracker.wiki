@@ -14,12 +14,23 @@ endif::[]
 .IN DEVELOPMENT
 [%collapsible]
 ====
+* TBD
+====
+
+== v3.2.0 (2022-02-17)
+
+* :wrench: Fixed rendering issues in search result "found in" clickable
+  hierarchy, and also fixed them to be clickable again.
+  https://github.com/Tizra/frontend/issues/304[#304]
+
+* :wrench: Search results and Table of Contents now use custom URL set on the
+  meta-object.
+
 * :tada: Freemarker interpolation works in all long-form (Markdown)
   text inputs, instead of a limited set.
 
 * :gift: Replaced [Create React App](https://create-react-app.dev/) with
   [Vite](https://vitejs.dev/) for modular builds.
-====
 
 == v3.1.2 (2021-01-13)
 
