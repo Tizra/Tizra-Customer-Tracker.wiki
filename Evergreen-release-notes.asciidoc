@@ -29,8 +29,8 @@ endif::[]
 * :tada: Freemarker interpolation works in all long-form (Markdown)
   text inputs, instead of a limited set.
 
-* :gift: Replaced [Create React App](https://create-react-app.dev/) with
-  [Vite](https://vitejs.dev/) for modular builds.
+* :gift: Replaced https://create-react-app.dev/[Create React App] with
+  https://vitejs.dev/[Vite] for modular builds.
 
 == v3.1.2 (2021-01-13)
 
