@@ -23,8 +23,8 @@ endif::[]
   hierarchy, and also fixed them to be clickable again.
   https://github.com/Tizra/frontend/issues/304[#304]
 
-* :wrench: Search results and Table of Contents now use custom URL set on the
-  meta-object.
+* :wrench: Table of Contents now uses custom URL set on the meta-object.
+  https://github.com/Tizra/frontend/issues/303[#303]
 
 * :tada: Freemarker interpolation works in all long-form (Markdown)
   text inputs, instead of a limited set.
