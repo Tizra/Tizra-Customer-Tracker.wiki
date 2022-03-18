@@ -82,8 +82,8 @@ The block flow is configured in two places: site-wide under *Presentation
 
 [cols="2*"]
 |===
-| image:evergreen-auth-config.png[screenshot,640]
-| image:evergreen-signin-block-config.png[screenshot,640]
+.<| image:evergreen-auth-config.png[screenshot,640]
+.<| image:evergreen-signin-block-config.png[screenshot,640]
 |===
 
 Registration and/or password reset can be disabled, then the blocks won't offer
@@ -171,8 +171,8 @@ block on its design layout.
 +
 [cols="2*"]
 |===
-| image:evergreen-redemption-static-page-properties.png[screenshot,480]
-| image:evergreen-redemption-static-page-layout.png[screenshot,480]
+.<| image:evergreen-redemption-static-page-properties.png[screenshot,480]
+.<| image:evergreen-redemption-static-page-layout.png[screenshot,480]
 |===
 
 ==== Adding content through the bookshelf
@@ -182,8 +182,8 @@ button takes the user to the static page configured above.
 
 [cols="2*"]
 |===
-| image:evergreen-bookshelf-config.png[screenshot,640]
-| image:evergreen-bookshelf-add-content-button.png[screenshot,640]
+.<| image:evergreen-bookshelf-config.png[screenshot,640]
+.<| image:evergreen-bookshelf-add-content-button.png[screenshot,640]
 |===
 
 ==== Adding content with a special URL
@@ -230,8 +230,8 @@ site:
 | Classic
 | Evergreen
 
-| image:evergreen-presentation-classic.png[screenshot,480]
-| image:evergreen-presentation-evergreen.png[screenshot,480]
+.<| image:evergreen-presentation-classic.png[screenshot,480]
+.<| image:evergreen-presentation-evergreen.png[screenshot,480]
 |===
 
 - There's a different set of blocks available for layouts.
@@ -241,8 +241,8 @@ site:
 | Classic
 | Evergreen
 
-| image:evergreen-palette-classic.png[screenshot,204]
-| image:evergreen-palette-evergreen.png[screenshot,204]
+.<| image:evergreen-palette-classic.png[screenshot,204]
+.<| image:evergreen-palette-evergreen.png[screenshot,204]
 |===
 
 This implies that the server _knows_ that it's an Evergreen site, because
@@ -277,8 +277,8 @@ Here is the configuration of these two design parameters:
 
 [cols="2*"]
 |===
-| image:evergreen-param-quickstartversion.png[screenshot,640]
-| image:evergreen-param-quickstartglobalconfig.png[screenshot,640]
+.<| image:evergreen-param-quickstartversion.png[screenshot,640]
+.<| image:evergreen-param-quickstartglobalconfig.png[screenshot,640]
 |===
 
 ==== Do these parameters need any content?
@@ -308,8 +308,8 @@ cleanup, since neither of these should ordinarily be set by a customer.
 | Normal admin
 | Super-user
 
-| image:evergreen-advanced-admin.png[screenshot,640]
-| image:evergreen-advanced-su.png[screenshot,640]
+.<| image:evergreen-advanced-admin.png[screenshot,640]
+.<| image:evergreen-advanced-su.png[screenshot,640]
 |===
 
 ==== Does Evergreen use any other design parameters?
