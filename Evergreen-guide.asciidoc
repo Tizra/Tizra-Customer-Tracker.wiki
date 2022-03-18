@@ -283,9 +283,10 @@ Here is the configuration of these two design parameters:
 
 ==== Do these parameters need any content?
 
-Nope. Evergreen will fill in `QuickstartGlobalConfig` gradually as the system is
-configured away from defaults. The `QuickstartVersion` parameter should
-typically be empty to indicate "latest stable." See <<versioning>> below.
+No, they can be left blank. Evergreen will fill in `QuickstartGlobalConfig`
+gradually as the system is configured away from defaults. The
+`QuickstartVersion` parameter should typically stay empty to indicate "latest
+stable." See <<versioning>> below.
 
 ==== Why does the server look at `QuickstartVersion` instead of `QuickstartGlobalConfig` to determine if a site is Evergreen?
 
