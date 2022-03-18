@@ -241,8 +241,8 @@ site:
 | Classic
 | Evergreen
 
-| image:evergreen-palette-classic.png[screenshot,480]
-| image:evergreen-palette-evergreen.png[screenshot,480]
+| image:evergreen-palette-classic.png[screenshot,204]
+| image:evergreen-palette-evergreen.png[screenshot,204]
 |===
 
 This implies that the server _knows_ that it's an Evergreen site, because
