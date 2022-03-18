@@ -354,6 +354,26 @@ Here is the full list on the Evertest site:
 | There is a collection of reader design parameters such as `ReaderAppEnabled`, `ReaderAppHomeLink`, `readerCSS`, `readerLogo`, and `readerMarkup`. These can be hidden from the *Advanced* pane with the double star, because Evergreen will display them separately in the *Features* pane.
 |===
 
+=== Anatomy of an Evergreen block
+
+All the blocks live here: https://github.com/Tizra/frontend/tree/master/evergreen/src/quickstart/blocks[evergreen/src/quickstart/blocks]
+
+In the parent directory, the blocks are registered into their palettes here: https://github.com/Tizra/frontend/blob/master/evergreen/src/quickstart/index.js[quickstart/index.js]
+
+Let's look inside `RedemptionBlock`. There are five files:
+
+- `admin.tsx` defines the block config, global config related to this block, and
+  the admin UI that will be rendered. For blocks that have changed the shape of
+  configuration over time, migrations are also defined here.
+- `index.tsx` is the React component for rendering the block on the site.
+- `stories.tsx` defines stories for use in https://storybook.js.org/[Storybook]
+  and https://storybook.js.org/addons/@storybook/addon-storyshots[StoryShots].
+- `test.tsx` defines tests to run in https://jestjs.io/[Jest]
+- `useRedemptionConfig.ts` defines
+  a https://reactjs.org/docs/hooks-intro.html[React hook] for retrieving the
+  slice of global configuration (from `QuickstartGlobalConfig`) related to this
+  block.
+
 === How blocks are rendered
 
 === How the admin works
