@@ -288,15 +288,15 @@ gradually as the system is configured away from defaults. The
 `QuickstartVersion` parameter should typically stay empty to indicate "latest
 stable." See <<versioning>> below.
 
-==== Why does the server look at `QuickstartVersion` instead of `QuickstartGlobalConfig` to determine if a site is Evergreen?
+==== Why not `QuickstartGlobalConfig` to determine if a site is Evergreen?
 
 During the early development of Evergreen, we needed to be able to test toggling
 back and forth. Removing and restoring the global config with its content was
-a pain, so we used the parameter that typically doesn't have anything in it.
+a pain, so we used the `QuickstartVersion` parameter that typically doesn't have
+anything in it.
 
-That argument holds less weight now than during early development, but we
-haven't changed it because every change to a system adds complexity and risk,
-and it's not compelling enough to justify.
+That's not as important now, but we haven't changed it because every change to
+a system adds complexity and risk, and it's not compelling enough to justify.
 
 ==== Why the double star on the parameter display names?
 
