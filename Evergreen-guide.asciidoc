@@ -360,19 +360,71 @@ All the blocks live here: https://github.com/Tizra/frontend/tree/master/evergree
 
 In the parent directory, the blocks are registered into their palettes here: https://github.com/Tizra/frontend/blob/master/evergreen/src/quickstart/index.js[quickstart/index.js]
 
-Let's look inside `RedemptionBlock`. There are five files:
+Let's look inside
+https://github.com/Tizra/frontend/tree/master/evergreen/src/quickstart/blocks/RedemptionBlock[`RedemptionBlock`].
+There are five files:
 
-- `admin.tsx` defines the block config, global config related to this block, and
-  the admin UI that will be rendered. For blocks that have changed the shape of
+- https://github.com/Tizra/frontend/tree/master/evergreen/src/quickstart/blocks/RedemptionBlock/admin.tsx[`admin.tsx`]
+  defines the block config, global config related to this block, and the admin
+  UI that will be rendered. For blocks that have changed the shape of
   configuration over time, migrations are also defined here.
-- `index.tsx` is the React component for rendering the block on the site.
-- `stories.tsx` defines stories for use in https://storybook.js.org/[Storybook]
+- https://github.com/Tizra/frontend/tree/master/evergreen/src/quickstart/blocks/RedemptionBlock/index.tsx[`index.tsx`]
+  is the React component for rendering the block on the site.
+- https://github.com/Tizra/frontend/tree/master/evergreen/src/quickstart/blocks/RedemptionBlock/stories.tsx[`stories.tsx`]
+  defines stories for use in https://storybook.js.org/[Storybook]
   and https://storybook.js.org/addons/@storybook/addon-storyshots[StoryShots].
-- `test.tsx` defines tests to run in https://jestjs.io/[Jest]
-- `useRedemptionConfig.ts` defines
-  a https://reactjs.org/docs/hooks-intro.html[React hook] for retrieving the
-  slice of global configuration (from `QuickstartGlobalConfig`) related to this
-  block.
+- https://github.com/Tizra/frontend/tree/master/evergreen/src/quickstart/blocks/RedemptionBlock/text.tsx[`test.tsx`]
+  defines tests to run in https://jestjs.io/[Jest]
+- https://github.com/Tizra/frontend/tree/master/evergreen/src/quickstart/blocks/RedemptionBlock/useRedemptionConfig.tsx[`useRedemptionConfig.tsx`]
+  defines a https://reactjs.org/docs/hooks-intro.html[React hook] for retrieving
+  the slice of global configuration (from `QuickstartGlobalConfig`) related to
+  this block.
+
+This is pretty typical for a block. The `index.tsx` isn't very complicated,
+either. It receives its own `config` as a prop, then collects some additional
+information for passing to components:
+
+```ts
+const authConfig = useAuthConfig()
+const bookshelfConfig = useBookshelfConfig()
+const userData = B.useUserData()
+
+// Unlike the auth forms, never default successUrl for redemption, because
+// RedemptionForm will do better defaulting depending on what is added to
+// the account.
+const successUrl = B.useSuccessUrl()
+
+// Handle ?redemptionCode=XXX by attempting to submit immediately.
+const {redemptionCode} = B.useRedemptionParams()
+```
+
+At the bottom, it delegates to other components for actual rendering:
+
+```ts
+return (
+  <B.Section>
+    {userData ? (
+      <B.RedemptionForm
+        autoFocus={true}
+        bookshelfConfig={bookshelfConfig}
+        heading={heading}
+        message={message || defaultMessage}
+        redemptionCode={redemptionCode}
+        successUrl={successUrl}
+      />
+    ) : userData === false ? (
+      <B.FormShell header={heading}>
+        <B.Text>{signInMessage}</B.Text>
+      </B.FormShell>
+    ) : null}
+  </B.Section>
+)
+```
+
+The main job of blocks is often to receive configuration (local and global)
+along with context (things like the `tizraId` and `metaType` for the current
+page, the `pubType`, etc) and arrange that as props for presentational
+components that don't otherwise have access to that information.
 
 === How blocks are rendered
 
