@@ -224,8 +224,26 @@ site:
 
 - There's a different set of headings in the *Presentation* area, with a number
   of things moved around.
++
+[%header,cols="2*"]
+|===
+| Classic
+| Evergreen
 
-- There's an entirely different set of blocks available for layouts.
+| image:evergreen-presentation-classic.png[screenshot,480]
+| image:evergreen-presentation-evergreen.png[screenshot,480]
+|===
+
+- There's a different set of blocks available for layouts.
++
+[%header,cols="2*"]
+|===
+| Classic
+| Evergreen
+
+| image:evergreen-presentation-classic.png[screenshot,480]
+| image:evergreen-presentation-evergreen.png[screenshot,480]
+|===
 
 This implies that the server _knows_ that it's an Evergreen site, because
 normally designs can't make these sorts of deep changes to the admin.
@@ -330,8 +348,7 @@ Here is the full list on the Evertest site:
 | Optional
 | See <<hacks>>
 
-| ReaderAppEnabled** +
-Various reader
+| Various reader**
 | Optional
 | There is a collection of reader design parameters such as `ReaderAppEnabled`, `ReaderAppHomeLink`, `readerCSS`, `readerLogo`, and `readerMarkup`. These can be hidden from the *Advanced* pane with the double star, because Evergreen will display them separately in the *Features* pane.
 |===
