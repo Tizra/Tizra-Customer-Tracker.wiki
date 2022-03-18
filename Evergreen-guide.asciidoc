@@ -210,3 +210,150 @@ However in most cases the success URL shouldn't be necessary. If the given
 redemption code adds access for a single item, Evergreen will automatically use
 the item's detail page for the success URL. If the redemption code adds access
 for multiple items, Evergreen will use the Bookshelf as the success URL.
+
+== Under the hood
+
+This section aims to demystify how Evergreen works, especially how it integrates
+with the Tizra server, so that it's easier for Tizra devs to manage and debug
+the system.
+
+=== How a site becomes "Evergreen"
+
+An Evergreen site admin is substantially different from a traditional Tizra
+site:
+
+- There's a different set of headings in the *Presentation* area, with a number
+  of things moved around.
+
+- There's an entirely different set of blocks available for layouts.
+
+This implies that the server _knows_ that it's an Evergreen site, because
+normally designs can't make these sorts of deep changes to the admin.
+
+The way the server recognizes an Evergreen site is by calling
+`isQuickstart()` supplied by `quickstartMacros.ftl`. That function checks for
+the presence of the `QuickstartVersion` design parameter which signals an
+Evergreen site (regardless of its content).
+
+```
+[#-- Check if Quickstart v3 is enabled for this design. This is controlled by
+     the presence of the QuickstartVersion design parameter. Unless the customer
+     is controlling their own Quickstart pinning, this parameter should have
+     a displayName of 'QuickstartVersion**' so that it only appears in the
+     super-user section of Presentation/Advanced. --]
+[#function isQuickstart]
+    [#return com.designParameterExists('QuickstartVersion') /]
+[/#function]
+```
+
+There is currently no mechanism in Java or Clojure to check if a site is
+Evergreen, because we haven't needed it. In general we've tried to avoid
+the proliferation of conditionalized code--even in Freemarker, there are only 15
+total calls to `isQuickstart()`.
+
+Other than the `QuickstartVersion` design parameter, the only other required
+parameter is `QuickstartGlobalConfig` which stores the full accumulated set of
+Evergreen global (not block) configuration.
+
+Here is the configuration of these two design parameters:
+
+[cols="2*"]
+|===
+| image:evergreen-param-quickstartversion.png[screenshot,640]
+| image:evergreen-param-quickstartglobalconfig.png[screenshot,640]
+|===
+
+==== Do these parameters need any content?
+
+Nope. Evergreen will fill in `QuickstartGlobalConfig` gradually as the system is
+configured away from defaults. The `QuickstartVersion` parameter should
+typically be empty to indicate "latest stable." See <<versioning>> below.
+
+==== Why does the server look at `QuickstartVersion` instead of `QuickstartGlobalConfig` to determine if a site is Evergreen?
+
+During the early development of Evergreen, we needed to be able to test toggling
+back and forth. Removing and restoring the global config with its content was
+a pain, so we used the parameter that typically doesn't have anything in it.
+
+That argument holds less weight now than during early development, but we
+haven't changed it because every change to a system adds complexity and risk,
+and it's not compelling enough to justify.
+
+==== Why the double star on the parameter display names?
+
+The double star hides the design parameter from ordinary admins, so it's only
+visible to super-user. This isn't a security mechanism, just a usability
+cleanup, since neither of these should ordinarily be set by a customer.
+
+[%header,cols="2*"]
+|===
+| Normal admin
+| Super-user
+
+| image:evergreen-advanced-admin.png[screenshot,640]
+| image:evergreen-advanced-su.png[screenshot,640]
+|===
+
+==== Does Evergreen use any other design parameters?
+
+Here is the full list on the Evertest site:
+
+[%header,cols="4"]
+|===
+| Name
+| DisplayName
+| Status
+| Purpose
+
+| `QuickstartVersion`
+| `QuickstartVersion**`
+| *Required*
+| This should ordinarily be empty and hidden from normal admins via double star. See <<versioning>>.
+
+| `QuickstartGlobalConfig`
+| `QuickstartGlobalConfig**`
+| *Required*
+| This should start empty and be hidden from normal admins with the double star. Evergreen will write to this.
+
+| `QuickstartGlobalHeader`
+| `Global Header`
+| Recommended
+| In Evergreen sites, the underlying global header should contain simply `${contextUtils.getDesignParameterValue("QuickstartGlobalHeader", "")}` so that this design parameter is effective. We hide the global header tab so this is only present in *Advanced*, but you can reveal it temporarily, see <<hacks>>.
+
+| `siteFavicon`
+| `Site Favicon`
+| Recommended
+| Technically not an Evergreen param, just one that is commonly used by all customers.
+
+| `doctypeDeclaration`
+| `doctypeDeclaration**`
+| Recommended
+| This should be set on Evergreen sites to `<!DOCTYPE html>` to indicate HTML5.
+
+| `QuickstartHacks`
+| `QuickstartHacks**`
+| Optional
+| See <<hacks>>
+
+| Various reader
+| `**`
+| Optional
+| There is a collection of reader design parameters such as `ReaderAppEnabled`, `ReaderAppHomeLink`, `readerCSS`, `readerLogo`, and `readerMarkup`. These can be hidden from the *Advanced* pane with the double star, because Evergreen will display them separately in the *Features* pane.
+|===
+
+=== How blocks are rendered
+
+=== How the admin works
+
+[#ssr]
+=== How SSR works
+
+=== How upgrading works
+
+[#versioning]
+=== Versioning
+
+[#hacks]
+=== Debugging and hacks
+
+=== Release process
