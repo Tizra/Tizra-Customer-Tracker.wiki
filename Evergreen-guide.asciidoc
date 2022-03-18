@@ -298,45 +298,40 @@ cleanup, since neither of these should ordinarily be set by a customer.
 
 Here is the full list on the Evertest site:
 
-[%header,cols="4"]
+[cols="3"]
 |===
-| Name
-| DisplayName
-| Status
-| Purpose
-
-| `QuickstartVersion`
-| `QuickstartVersion**`
+| QuickstartVersion** +
+`QuickstartVersion`
 | *Required*
 | This should ordinarily be empty and hidden from normal admins via double star. See <<versioning>>.
 
-| `QuickstartGlobalConfig`
-| `QuickstartGlobalConfig**`
+| QuickstartGlobalConfig** +
+`QuickstartGlobalConfig`
 | *Required*
 | This should start empty and be hidden from normal admins with the double star. Evergreen will write to this.
 
-| `QuickstartGlobalHeader`
-| `Global Header`
+| Global Header +
+`QuickstartGlobalHeader`
 | Recommended
 | In Evergreen sites, the underlying global header should contain simply `${contextUtils.getDesignParameterValue("QuickstartGlobalHeader", "")}` so that this design parameter is effective. We hide the global header tab so this is only present in *Advanced*, but you can reveal it temporarily, see <<hacks>>.
 
-| `siteFavicon`
-| `Site Favicon`
+| Site Favicon +
+`siteFavicon`
 | Recommended
 | Technically not an Evergreen param, just one that is commonly used by all customers.
 
-| `doctypeDeclaration`
-| `doctypeDeclaration**`
+| doctypeDeclaration** +
+`doctypeDeclaration`
 | Recommended
 | This should be set on Evergreen sites to `<!DOCTYPE html>` to indicate HTML5.
 
-| `QuickstartHacks`
-| `QuickstartHacks**`
+| QuickstartHacks** +
+`QuickstartHacks`
 | Optional
 | See <<hacks>>
 
-| Various reader
-| `**`
+| ReaderAppEnabled** +
+Various reader
 | Optional
 | There is a collection of reader design parameters such as `ReaderAppEnabled`, `ReaderAppHomeLink`, `readerCSS`, `readerLogo`, and `readerMarkup`. These can be hidden from the *Advanced* pane with the double star, because Evergreen will display them separately in the *Features* pane.
 |===
