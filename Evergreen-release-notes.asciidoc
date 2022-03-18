@@ -17,6 +17,23 @@ endif::[]
 * TBD
 ====
 
+== v3.2.2 (2022-03-18)
+
+* :wrench: Fixed scrambling of attachment display names and links.
+  https://github.com/Tizra/frontend/issues/306[#306]
+
+== v3.2.1 (2022-03-10)
+
+* :wrench: Fixed global config migrations, which sometimes meant that various
+  global config UI didn't appear (bookshelf, redemptions, etc)
+  hierarchy, and also fixed them to be clickable again.
+  https://github.com/Tizra/frontend/issues/305#issuecomment-1064364741[#305]
+
+* :wrench: Handle already-redeemed codes as success, so the user doesn't get
+  stuck on the redemptions page with an error message. This especially applies
+  to redemption links, because users might click them repeatedly from email.
+  https://github.com/Tizra/frontend/issues/305[#305]
+
 == v3.2.0 (2022-02-17)
 
 * :wrench: Fixed rendering issues in search result "found in" clickable
