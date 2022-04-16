@@ -17,6 +17,27 @@ endif::[]
 * TBD
 ====
 
+== v3.3.1 (2022-04-16) BAD
+
+* :tada: New configuration for Header Block, with support for offers.
+
+* :tada: Cart block with checkout flow for PayPal
+
+== v3.2.3 (2022-04-13) UNSTABLE
+
+* :tada: Enable login via `remoteAuthenticationAgent`, with global config and
+  block-local overrides.
+
+* :wrench: Fixed Markdown block to refrain from hiding if there's any HTML
+  content, even if it doesn't appear to be visible. Especially for embeds.
+  https://github.com/Tizra/frontend/issues/307[#307]
+
+* :wrench: Fixed Markdown block to honor alignment option.
+
+* :wrench: Improve styling of buttons in customer HTML, including secondary
+  button styling when there's more than one button in a parent element.
+  https://github.com/Tizra/frontend/issues/284[#284]
+
 == v3.2.2 (2022-03-18)
 
 * :wrench: Fixed scrambling of attachment display names and links.
