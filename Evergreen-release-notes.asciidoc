@@ -11,12 +11,6 @@ ifdef::env-github[]
 :warning-caption: :warning:
 endif::[]
 
-.IN DEVELOPMENT
-[%collapsible]
-====
-* TBD
-====
-
 == v3.3.2 (2022-05-05) UNSTABLE
 
 * :tada: Add a visual indicator to the cart icon.
