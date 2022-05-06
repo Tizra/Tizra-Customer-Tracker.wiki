@@ -11,8 +11,15 @@ ifdef::env-github[]
 :warning-caption: :warning:
 endif::[]
 
-== v3.3.2 (2022-05-05) UNSTABLE
+== v3.3.3 (2022-05-06) UNSTABLE
 
+* :wrench: Omit the word "collections" because excerpts can be purchased as part
+  of their containing books.
+  https://github.com/Tizra/frontend/issues/325[#325]
+
+.v3.3.2 (2022-05-05) UNSTABLE
+[%collapsible]
+====
 * :tada: Add a visual indicator to the cart icon.
   https://github.com/Tizra/frontend/issues/324[#324]
 
@@ -37,6 +44,7 @@ endif::[]
 * :wrench: Only hide the Markdown Block if it's truly empty after Freemarker
   interpolation. This avoids hiding a block that consists mainly of a script.
   https://github.com/Tizra/frontend/issues/307[#307]
+====
 
 .v3.3.1 (2022-04-16) BAD
 [%collapsible]
