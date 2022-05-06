@@ -34,6 +34,10 @@ endif::[]
 * :wrench: Move browse heading above filters
   https://github.com/Tizra/frontend/issues/318[#318]
 
+* :wrench: Only hide the Markdown Block if it's truly empty after Freemarker
+  interpolation. This avoids hiding a block that consists mainly of a script.
+  https://github.com/Tizra/frontend/issues/307[#307]
+
 .v3.3.1 (2022-04-16) BAD
 [%collapsible]
 ====
