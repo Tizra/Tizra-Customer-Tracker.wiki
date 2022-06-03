@@ -253,6 +253,10 @@ Examples from https://github.com/Tizra/evergreen/issues/310[#310]
 }
 ```
 
+(Beware caveats mentioned in
+https://github.com/Tizra/evergreen/issues/310#issuecomment-1130065252[Abe's
+comment in the issue])
+
 === Ecommerce
 
 == Under the hood
