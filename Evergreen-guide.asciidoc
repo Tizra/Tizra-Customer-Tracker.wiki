@@ -211,6 +211,50 @@ redemption code adds access for a single item, Evergreen will automatically use
 the item's detail page for the success URL. If the redemption code adds access
 for multiple items, Evergreen will use the Bookshelf as the success URL.
 
+=== Search
+
+Search in Evergreen consists of a single Search block that should be placed on
+two layouts: `Advanced Search` and `Search Results`.
+
+|===
+| image:evergreen-search-block.png[screenshot,640]
+|===
+
+There's no configuration in the block itself, because the configuration needs to
+be common between those layouts, as well as other places that call search such
+as the Nav. Instead, the configuration is global in *Presentation → Features
+→ Search*
+
+|===
+| image:evergreen-search-global-config.png[screenshot,640]
+|===
+
+==== What can I put in the `Custom search config JSON`?
+
+That field is mainly for specifying terms that should apply to _all_ searches.
+Only the `all` and `excluded` fields are valid here. The `any` field doesn't
+work because it can't be effectively combined with user-supplied search terms.
+
+Examples from https://github.com/Tizra/evergreen/issues/310[#310]
+
+```
+{
+  "pre": {
+    "excluded": ["parentMetaType:Chapter"]
+  }
+}
+```
+
+```
+{
+  "pre": {
+    "excluded": ["Title:SearchExclude:true"]
+  }
+}
+```
+
+=== Ecommerce
+
 == Under the hood
 
 This section aims to demystify how Evergreen works, especially how it integrates
