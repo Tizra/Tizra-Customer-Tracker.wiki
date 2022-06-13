@@ -11,11 +11,84 @@ ifdef::env-github[]
 :warning-caption: :warning:
 endif::[]
 
-== v3.3.3 (2022-05-06) UNSTABLE
+.IN DEVELOPMENT
+====
+* :wrench: Fix svg logo from disappearing on Firefox.
+  https://github.com/Tizra/frontend/issues/328[#328]
+====
 
+.v3.4.0 (2022-06-13) UNSTABLE
+[%collapsible]
+====
+* :wrench: Stay in checkout after sign in, instead of returning to the cart.
+  This change also makes the browser back and forward buttons work between the
+  cart and checkout.
+
+* :wrench: Don't show Add to Cart on the Header Block when the offer is already
+  in the cart. Previously, this only worked immediately after adding, now it
+  also works when loading the detail page again later.
+  https://github.com/Tizra/frontend/issues/337[#337]
+
+* :eyes: Prevent long options from overlapping the dropdown arrow in the Select
+  component.
+
+* :rocket: Defer rendering of ToC component in SSR, so that large tables of
+  contents don't slow down initial page delivery.
+  https://github.com/Tizra/frontend/issues/302[#302]
+
+* :rocket: Defer rendering of Search component in SSR, so that we get page
+  display while the search is running and results are fetching.
+
+* :wrench: Fix the unclickable area in the Select dropdown.
+
+* :gift: Switch from yarn to pnpm, update storybook, update msw, fix
+  storybook/msw not working in Chrome.
+====
+
+== v3.3.3 (2022-06-09)
+
+* :tada: Stable release of new e-commerce features: offers in Header Block, new
+  Cart Block with support for checkout via PayPal, and cart indicator in Nav
+  Block.
+
+* :tada: Enable login via `remoteAuthenticationAgent`, with global config and
+  block-local overrides.
+
+* :wrench: Omit excerpts from the bookshelf that are licensed indirectly by
+  a licensed book.
+  https://github.com/Tizra/frontend/issues/323[#323]
+
+* :wrench: Enable read online button for Excerpt ToC. This came as a byproduct
+  of the overall Header Block rework.
+  https://github.com/Tizra/frontend/issues/321[#321]
+
+* :wrench: Enable keyword checklist for browse filters and details block
+  https://github.com/Tizra/frontend/issues/317[#317]
+
+* :wrench: Move browse heading above filters
+  https://github.com/Tizra/frontend/issues/318[#318]
+
+* :wrench: Only hide the Markdown Block if it's truly empty after Freemarker
+  interpolation. This avoids hiding a block that consists mainly of a script.
+  https://github.com/Tizra/frontend/issues/307[#307]
+
+* :wrench: Fixed Markdown block to refrain from hiding if there's any HTML
+  content, even if it doesn't appear to be visible. Especially for embeds.
+  https://github.com/Tizra/frontend/issues/307[#307]
+
+* :wrench: Fixed Markdown block to honor alignment option.
+
+* :wrench: Improve styling of buttons in customer HTML, including secondary
+  button styling when there's more than one button in a parent element.
+  https://github.com/Tizra/frontend/issues/284[#284]
+
+.v3.3.3 (2022-05-06) UNSTABLE
+[%collapsible]
+====
 * :wrench: Omit the word "collections" because excerpts can be purchased as part
   of their containing books.
   https://github.com/Tizra/frontend/issues/325[#325]
+====
 
 .v3.3.2 (2022-05-05) UNSTABLE
 [%collapsible]
@@ -32,7 +105,7 @@ endif::[]
   https://github.com/Tizra/frontend/issues/323[#323]
 
 * :wrench: Enable read online button for Excerpt ToC. This came as a byproduct
-  of the overall Header Block rework. 
+  of the overall Header Block rework.
   https://github.com/Tizra/frontend/issues/321[#321]
 
 * :wrench: Enable keyword checklist for browse filters and details block
