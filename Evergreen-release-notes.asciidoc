@@ -12,6 +12,7 @@ ifdef::env-github[]
 endif::[]
 
 .IN DEVELOPMENT
+[%collapsible]
 ====
 * :wrench: Fix svg logo from disappearing on Firefox.
   https://github.com/Tizra/frontend/issues/328[#328]
