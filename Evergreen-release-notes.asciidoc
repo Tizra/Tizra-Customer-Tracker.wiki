@@ -11,14 +11,14 @@ ifdef::env-github[]
 :warning-caption: :warning:
 endif::[]
 
-.IN DEVELOPMENT
+.IN DEVELOPMENT _(click for details)_
 [%collapsible]
 ====
 * :wrench: Fix svg logo from disappearing on Firefox.
   https://github.com/Tizra/frontend/issues/328[#328]
 ====
 
-.v3.4.0 (2022-06-13) UNSTABLE
+.v3.4.0 (2022-06-13) UNSTABLE _(click for details)_
 [%collapsible]
 ====
 * :wrench: Stay in checkout after sign in, instead of returning to the cart.
@@ -83,7 +83,7 @@ endif::[]
   button styling when there's more than one button in a parent element.
   https://github.com/Tizra/frontend/issues/284[#284]
 
-.v3.3.3 (2022-05-06) UNSTABLE
+.v3.3.3 (2022-05-06) UNSTABLE _(click for details)_
 [%collapsible]
 ====
 * :wrench: Omit the word "collections" because excerpts can be purchased as part
@@ -91,7 +91,7 @@ endif::[]
   https://github.com/Tizra/frontend/issues/325[#325]
 ====
 
-.v3.3.2 (2022-05-05) UNSTABLE
+.v3.3.2 (2022-05-05) UNSTABLE _(click for details)_
 [%collapsible]
 ====
 * :tada: Add a visual indicator to the cart icon.
@@ -120,7 +120,7 @@ endif::[]
   https://github.com/Tizra/frontend/issues/307[#307]
 ====
 
-.v3.3.1 (2022-04-16) BAD
+.v3.3.1 (2022-04-16) BAD _(click for details)_
 [%collapsible]
 ====
 * :tada: New configuration for Header Block, with support for offers.
@@ -128,7 +128,7 @@ endif::[]
 * :tada: Cart block with checkout flow for PayPal
 ====
 
-.v3.2.3 (2022-04-13) UNSTABLE
+.v3.2.3 (2022-04-13) UNSTABLE _(click for details)_
 [%collapsible]
 ====
 * :tada: Enable login via `remoteAuthenticationAgent`, with global config and
@@ -207,7 +207,7 @@ endif::[]
 * :wrench: Restore message on bookshelf for user not signed in, regression in
   v3.1.0. https://github.com/Tizra/frontend/issues/299[#299]
 
-.v3.1.1-alpha.3 (2021-01-07)
+.v3.1.1-alpha.3 (2021-01-07) _(click for details)_
 [%collapsible]
 ====
 * :wrench: Browse block on collection home excludes PdfPage.
@@ -215,7 +215,7 @@ endif::[]
   https://github.com/Tizra/frontend/issues/280[#280]
 ====
 
-.v3.1.1-alpha.2 (2021-01-06)
+.v3.1.1-alpha.2 (2021-01-06) _(click for details)_
 [%collapsible]
 ====
 * :wrench: Browse block on collection home excludes PdfPage.
@@ -223,7 +223,7 @@ endif::[]
   https://github.com/Tizra/frontend/issues/280[#280]
 ====
 
-.v3.1.1-alpha.1 (2021-12-21)
+.v3.1.1-alpha.1 (2021-12-21) _(click for details)_
 [%collapsible]
 ====
 * :wrench: Browse block on collection home displays all the meta-types included
@@ -269,7 +269,7 @@ endif::[]
   presentation for better support of custom messaging.
   https://github.com/Tizra/frontend/issues/286[#286]
 
-.v3.1.0-alpha.2 (2021-12-01)
+.v3.1.0-alpha.2 (2021-12-01) _(click for details)_
 [%collapsible]
 ====
 * :wrench: Fix missing labels in some buttons, bug in alpha.1
@@ -280,7 +280,7 @@ endif::[]
   https://github.com/Tizra/frontend/issues/281[#281]
 ====
 
-.v3.1.0-alpha.1 (2021-11-23)
+.v3.1.0-alpha.1 (2021-11-23) _(click for details)_
 [%collapsible]
 ====
 * :new: Redemption Code block
