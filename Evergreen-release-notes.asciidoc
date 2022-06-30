@@ -33,7 +33,9 @@ endif::[]
 * :gift: Update to React 18
 ====
 
-== v3.4.0 (2022-06-30) _previously 2022-06-13 UNSTABLE_
+== v3.4.0 (2022-06-30)
+
+* :calendar: Previously released UNSTABLE on 2022-06-13.
 
 * :wrench: Stay in checkout after sign in, instead of returning to the cart.
   This change also makes the browser back and forward buttons work between the
