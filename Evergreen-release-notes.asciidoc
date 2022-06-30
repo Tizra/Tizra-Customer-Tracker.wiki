@@ -14,13 +14,27 @@ endif::[]
 .IN DEVELOPMENT _(click for details)_
 [%collapsible]
 ====
-* :wrench: Fix svg logo from disappearing on Firefox.
-  https://github.com/Tizra/frontend/issues/328[#328]
+* :wrench: TBD
 ====
 
-.v3.4.0 (2022-06-13) UNSTABLE _(click for details)_
+.v3.5.0 (2022-06-30) UNSTABLE _(click for details)_
 [%collapsible]
 ====
+* :wrench: Fix svg logo from disappearing on Firefox.
+  https://github.com/Tizra/frontend/issues/328[#328]
+
+* :wrench: Run embedded scripts in customer Markdown and HTML, even when
+  rendered client-side without SSR.
+  https://github.com/Tizra/evergreen/issues/341[#341]
+
+* :rocket: Improve rendering times (especially avoiding extra rendering related
+  to hydration of server-rendered content)
+
+* :gift: Update to React 18
+====
+
+== v3.4.0 (2022-06-30) _previously 2022-06-13 UNSTABLE_
+
 * :wrench: Stay in checkout after sign in, instead of returning to the cart.
   This change also makes the browser back and forward buttons work between the
   cart and checkout.
@@ -44,7 +58,6 @@ endif::[]
 
 * :gift: Switch from yarn to pnpm, update storybook, update msw, fix
   storybook/msw not working in Chrome.
-====
 
 == v3.3.3 (2022-06-09)
 
