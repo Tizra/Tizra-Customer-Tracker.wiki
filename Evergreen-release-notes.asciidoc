@@ -30,7 +30,7 @@ endif::[]
 
 * :lady_beetle: Add tools for investigating and debugging SSR,
   `?quickstart-ssr=on` and `?quickstart-ssr=off` as well as specific blocks, for
-  example `?quickstart-ssr=nav,content-header`. Client-side rendering can also
+  example `?quickstart-ssr=nav,content-cover`. Client-side rendering can also
   be disabled with `?quickstart-csr=off` to see the pure server-rendered output.
   These flags do not stick in the browser or session, they are per-request only.
   (Technically these debugging features rre not in Evergreen v3.5.1, but rather
