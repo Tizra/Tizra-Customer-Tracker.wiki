@@ -17,6 +17,18 @@ endif::[]
 * :wrench: TBD
 ====
 
+.v3.5.1 (2022-07-06) UNSTABLE _(click for details)_
+[%collapsible]
+====
+* :tada: Add support for non-USD currencies in offers and cart.
+
+* :rocket: Improve SSR performance by disabling SSR for the Browse block
+  (reduces typical home page rendering by 70%)
+
+* :wrench: Fix SSR issues from React upgrade (polyfill for TextEncoder in
+  GraalVM, and hydration mismatches in the Nav block)
+====
+
 .v3.5.0 (2022-06-30) UNSTABLE _(click for details)_
 [%collapsible]
 ====
