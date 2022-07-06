@@ -27,6 +27,14 @@ endif::[]
 
 * :wrench: Fix SSR issues from React upgrade (polyfill for TextEncoder in
   GraalVM, and hydration mismatches in the Nav block)
+
+* :lady_beetle: Add tools for investigating and debugging SSR,
+  `?quickstart-ssr=on` and `?quickstart-ssr=off` as well as specific blocks, for
+  example `?quickstart-ssr=nav,content-header`. Client-side rendering can also
+  be disabled with `?quickstart-csr=off` to see the pure server-rendered output.
+  These flags do not stick in the browser or session, they are per-request only.
+  (Technically these debugging features rre not in Evergreen v3.5.1, but rather
+  were added to the server at the same time as the release.)
 ====
 
 .v3.5.0 (2022-06-30) UNSTABLE _(click for details)_
