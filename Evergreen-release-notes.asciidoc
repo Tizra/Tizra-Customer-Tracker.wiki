@@ -17,10 +17,18 @@ endif::[]
 * :wrench: TBD
 ====
 
+.v3.5.3 (2022-07-07) UNSTABLE _(click for details)_
+[%collapsible]
+====
+* :wrench: Don't mis-report "Added to Cart" for distributive offers. [original
+  fix in v3.5.2 didn't work]
+====
+
 .v3.5.2 (2022-07-07) UNSTABLE _(click for details)_
 [%collapsible]
 ====
-* :wrench: Don't mis-report "Added to Cart" for distributive offers.
+* :wrench: Don't mis-report "Added to Cart" for distributive offers. [didn't
+  work, re-fixed in v3.5.3]
 ====
 
 .v3.5.1 (2022-07-06) UNSTABLE _(click for details)_
