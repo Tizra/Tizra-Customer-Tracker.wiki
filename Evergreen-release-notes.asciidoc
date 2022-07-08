@@ -14,6 +14,12 @@ endif::[]
 .IN DEVELOPMENT _(click for details)_
 [%collapsible]
 ====
+* :wrench: TBD
+====
+
+.v3.5.4 (2022-07-08) UNSTABLE _(click for details)_
+[%collapsible]
+====
 * :tada: Image block can be configured with a link URL
   https://github.com/Tizra/evergreen/issues/301[#301]
 
