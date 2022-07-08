@@ -16,6 +16,8 @@ endif::[]
 ====
 * :tada: Image block can be configured with a link URL
   https://github.com/Tizra/evergreen/issues/301[#301]
+
+* :wrench: Fix property-based exercise action labels and destinations. https://github.com/Tizra/evergreen/issues/339[#339]
 ====
 
 .v3.5.3 (2022-07-07) UNSTABLE _(click for details)_
