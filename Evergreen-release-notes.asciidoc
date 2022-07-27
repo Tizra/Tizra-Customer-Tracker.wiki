@@ -26,6 +26,7 @@ endif::[]
   https://github.com/Tizra/evergreen/issues/301[#301]
 
 * :tada: Add support for non-USD currencies in offers and cart.
+  https://github.com/Tizra/evergreen/issues/343[#343]
 
 * :rocket: Improve rendering times (especially avoiding extra rendering related
   to hydration of server-rendered content)
@@ -33,9 +34,11 @@ endif::[]
 * :rocket: Improve SSR performance by disabling SSR for the Browse block
   (reduces typical home page rendering by 70%)
 
-* :wrench: Fix property-based exercise action labels and destinations. https://github.com/Tizra/evergreen/issues/339[#339]
+* :wrench: Fix property-based exercise action labels and destinations.
+  https://github.com/Tizra/evergreen/issues/339[#339]
 
 * :wrench: Don't mis-report "Added to Cart" for distributive offers.
+  https://github.com/Tizra/evergreen/issues/337[#337]
 
 * :wrench: Omit Search Within block from palettes. This block is still a work in
   progress, and was unintentionally included in palettes in the production
