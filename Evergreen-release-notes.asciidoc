@@ -17,6 +17,14 @@ endif::[]
 * :wrench: TBD
 ====
 
+.v3.5.5 (2022-07-27) UNSTABLE _(click for details)_
+[%collapsible]
+====
+* :wrench: Omit Search Within block from palettes. This block is still a work in
+  progress, and was unintentionally included in palettes in the production
+  build.
+====
+
 .v3.5.4 (2022-07-08) UNSTABLE _(click for details)_
 [%collapsible]
 ====
