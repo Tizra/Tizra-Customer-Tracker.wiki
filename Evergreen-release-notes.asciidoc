@@ -17,6 +17,50 @@ endif::[]
 * :wrench: TBD
 ====
 
+== v3.5.5 (2022-07-27)
+
+* :calendar: Previously released UNSTABLE on as a series starting on 2022-06-30
+  with v3.5.0
+
+* :tada: Image block can be configured with a link URL
+  https://github.com/Tizra/evergreen/issues/301[#301]
+
+* :tada: Add support for non-USD currencies in offers and cart.
+
+* :rocket: Improve rendering times (especially avoiding extra rendering related
+  to hydration of server-rendered content)
+
+* :rocket: Improve SSR performance by disabling SSR for the Browse block
+  (reduces typical home page rendering by 70%)
+
+* :wrench: Fix property-based exercise action labels and destinations. https://github.com/Tizra/evergreen/issues/339[#339]
+
+* :wrench: Don't mis-report "Added to Cart" for distributive offers.
+
+* :wrench: Omit Search Within block from palettes. This block is still a work in
+  progress, and was unintentionally included in palettes in the production
+  build.
+
+* :wrench: Fix SSR issues from React upgrade (polyfill for TextEncoder in
+  GraalVM, and hydration mismatches in the Nav block)
+
+* :wrench: Fix svg logo from disappearing on Firefox.
+  https://github.com/Tizra/frontend/issues/328[#328]
+
+* :wrench: Run embedded scripts in customer Markdown and HTML, even when
+  rendered client-side without SSR.
+  https://github.com/Tizra/evergreen/issues/341[#341]
+
+* :lady_beetle: Add tools for investigating and debugging SSR,
+  `?quickstart-ssr=on` and `?quickstart-ssr=off` as well as specific blocks, for
+  example `?quickstart-ssr=nav,content-cover`. Client-side rendering can also
+  be disabled with `?quickstart-csr=off` to see the pure server-rendered output.
+  These flags do not stick in the browser or session, they are per-request only.
+  (Technically these debugging features are not in Evergreen, but rather
+  were added to the server at the same time as the v3.5.1 unstable release.)
+
+* :gift: Update to React 18
+
 .v3.5.5 (2022-07-27) UNSTABLE _(click for details)_
 [%collapsible]
 ====
@@ -64,7 +108,7 @@ endif::[]
   example `?quickstart-ssr=nav,content-cover`. Client-side rendering can also
   be disabled with `?quickstart-csr=off` to see the pure server-rendered output.
   These flags do not stick in the browser or session, they are per-request only.
-  (Technically these debugging features rre not in Evergreen v3.5.1, but rather
+  (Technically these debugging features are not in Evergreen v3.5.1, but rather
   were added to the server at the same time as the release.)
 ====
 
