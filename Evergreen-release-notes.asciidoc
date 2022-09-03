@@ -11,10 +11,37 @@ ifdef::env-github[]
 :warning-caption: :warning:
 endif::[]
 
-.IN DEVELOPMENT _(click for details)_
+// .IN DEVELOPMENT _(click for details)_
+// [%collapsible]
+// ====
+// * :wrench: TBD
+// ====
+
+.v3.6.0 (2022-09-03) UNSTABLE _(click for details)_
 [%collapsible]
 ====
-* :wrench: TBD
+* :tada: Footer block can have a copyright value specific in the global
+  configuration. https://github.com/Tizra/evergreen/issues/352[#352]
+
+* :tada: Browse filter values can be reversed, especially for years and decades. 
+  For explicit filters, configure in the Browse block config. For filters
+  defined on a collection, prefix the `BrowseFilter1` or `BrowseFilter2` value
+  with a minus sign, for example `-Decade` https://github.com/Tizra/evergreen/issues/336[#336]
+
+* :wrench: Fix auto-complete dropdown on mobile to be black-on-white instead of
+  white-on-white. https://github.com/Tizra/evergreen/issues/279[#279]
+
+* :wrench: Ensure HTML ids are unique blocks using React 18's useId with
+  identifierPrefix
+
+* :rocket: Improved non-SSR performance on ToC pages by delivering the
+  meta-object API response in the block context instead of waiting to call back
+  to the API https://github.com/Tizra/evergreen/issues/348[#348]
+
+* :hammer: Updated react-query from v1 to v4 (significant tech debt cleanup)
+  https://github.com/Tizra/evergreen/issues/348[#348]
+
+* :hammer: Increased TypeScript coverage from 36% to 48%
 ====
 
 == v3.5.5 (2022-07-27)
