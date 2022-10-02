@@ -17,6 +17,16 @@ endif::[]
 // * :wrench: TBD
 // ====
 
+.v3.7.0 (2022-10-02) UNSTABLE _(click for details)_
+[%collapsible]
+====
+* :tada: Nav menu tech preview. Enable with `nestedNav` in `QuickstartHacks`,
+  then configure with JSON. Will be UI-configurable in the future.
+
+* :tada: Change sans font from Open Sans to Merriweather Sans in prep for
+  pairing with Merriweather (Serif) in the future.
+====
+
 .v3.6.0 (2022-09-03) UNSTABLE _(click for details)_
 [%collapsible]
 ====
