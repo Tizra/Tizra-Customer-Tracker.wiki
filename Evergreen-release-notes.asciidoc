@@ -22,9 +22,6 @@ endif::[]
 * :tada: Nav menu tech preview. Enable with `nestedNav` in `QuickstartHacks`,
   then configure with JSON. Will be UI-configurable in the future.
 
-* :tada: Change sans font from Open Sans to Merriweather Sans in prep for
-  pairing with Merriweather (Serif) in the future.
-
 * :tada: Footer block can have a copyright value specific in the global
   configuration. https://github.com/Tizra/evergreen/issues/352[#352]
 
