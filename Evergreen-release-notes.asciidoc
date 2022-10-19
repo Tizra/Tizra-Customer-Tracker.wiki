@@ -20,6 +20,13 @@ endif::[]
 .v3.7.1 (2022-10-19) UNSTABLE _(click for details)_
 [%collapsible]
 ====
+* :wrench: Fixed bug in NavBlock config migration that forced the default
+  configuration unless you were using the `nestedNav` hack.
+====
+
+.v3.7.1 (2022-10-19) UNSTABLE _(click for details)_
+[%collapsible]
+====
 * :tada: Handle new CoverImage meta-source.
   https://github.com/Tizra/evergreen/issues/191[#191]
 
@@ -32,10 +39,7 @@ endif::[]
 * :hammer: Update dependency to styled-components v6 (forked beta).
 ====
 
-== v3.7.0 (2022-10-18)
-
-* :tada: Nav menu tech preview. Enable with `nestedNav` in `QuickstartHacks`,
-  then configure with JSON. Will be UI-configurable in the future.
+== v3.6.0 (2022-10-18)
 
 * :tada: Footer block can have a copyright value specific in the global
   configuration. https://github.com/Tizra/evergreen/issues/352[#352]
