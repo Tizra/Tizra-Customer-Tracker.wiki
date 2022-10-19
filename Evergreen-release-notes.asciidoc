@@ -17,7 +17,7 @@ endif::[]
 // * :wrench: TBD
 // ====
 
-.v3.7.1 (2022-10-19) UNSTABLE _(click for details)_
+.v3.7.2 (2022-10-19) UNSTABLE _(click for details)_
 [%collapsible]
 ====
 * :wrench: Fixed bug in NavBlock config migration that forced the default
