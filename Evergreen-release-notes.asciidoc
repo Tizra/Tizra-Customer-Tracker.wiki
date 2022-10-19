@@ -17,6 +17,19 @@ endif::[]
 // * :wrench: TBD
 // ====
 
+.v3.7.1 (2022-10-19) UNSTABLE _(click for details)_
+[%collapsible]
+====
+* :fix: constrain image height in search results to 8.5/11 ratio
+
+* :fix: reversed logic prevented meta-object search results from including the
+  authors line automatically
+
+* :feat: handle new CoverImage meta-source
+
+* :hammer: Update dependency to styled-components v6 (forked beta)
+====
+
 == v3.7.0 (2022-10-18)
 
 * :tada: Nav menu tech preview. Enable with `nestedNav` in `QuickstartHacks`,
