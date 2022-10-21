@@ -1,1 +1,1 @@
-This page has been replaced by [[administrative-apis]]]
+This page has been replaced by [[administrative-apis]]
