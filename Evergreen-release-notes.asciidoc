@@ -17,6 +17,23 @@ endif::[]
 // * :wrench: TBD
 // ====
 
+.v3.7.3 (2022-10-29) UNSTABLE _(click for details)_
+[%collapsible]
+====
+* :tada: ImageBlock admin now provides a select dropdown for uploaded Image
+  meta-objects. Alt text works for Image meta-objects using the Description
+  field, and for custom URLs using alt text configured in the block.
+  https://github.com/Tizra/evergreen/issues/354[#354]
+
+* :wrench: ctrl/cmd click on Browse cards and covers now open in a new tab.
+
+* :wrench: Fix bug causing text in cart to render outside its container. This
+  was caused by the changes in v3.7.1 for styled-components v6.
+
+* :wrench: Avoid sending some React component props to the DOM where they are
+  invalid HTML attributes.
+====
+
 .v3.7.2 (2022-10-19) UNSTABLE _(click for details)_
 [%collapsible]
 ====
