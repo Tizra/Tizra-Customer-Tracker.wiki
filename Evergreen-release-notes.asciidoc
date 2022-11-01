@@ -17,6 +17,14 @@ endif::[]
 // * :wrench: TBD
 // ====
 
+.v3.7.5 (2022-11-01) UNSTABLE _(click for details)_
+[%collapsible]
+====
+* :wrench: Fixed BrowseBlock admin, was broken in production build by
+  recent changes to the utility functions to build lists of options for the
+  select dropdown.
+===
+
 .v3.7.4 (2022-10-29) UNSTABLE _(click for details)_
 [%collapsible]
 ====
