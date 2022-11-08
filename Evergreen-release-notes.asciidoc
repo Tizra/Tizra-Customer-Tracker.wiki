@@ -17,6 +17,32 @@ endif::[]
 // * :wrench: TBD
 // ====
 
+== v3.7.5 (2022-11-08)
+
+* :tada: ImageBlock admin now provides a select dropdown for uploaded Image
+  meta-objects. Alt text works for Image meta-objects using the Description
+  field, and for custom URLs using alt text configured in the block.
+  https://github.com/Tizra/evergreen/issues/354[#354]
+
+* :tada: Handle new CoverImage meta-source.
+  https://github.com/Tizra/evergreen/issues/191[#191]
+
+* :wrench: Constrain image height in search results to minimum 8.5/11 ratio.
+  https://github.com/Tizra/evergreen/issues/360[#360]
+
+* :wrench: ctrl/cmd click on Browse cards and covers now open in a new tab.
+
+* :wrench: Avoid sending some React component props to the DOM where they are
+  invalid HTML attributes.
+
+* :wrench: Fixed bug in NavBlock config migration that forced the default
+  configuration unless you were using the `nestedNav` hack.
+
+* :wrench: Reversed logic prevented meta-object search results from including the
+  authors line automatically.
+
+* :hammer: Update dependency to styled-components v6 (forked beta).
+
 .v3.7.5 (2022-11-01) UNSTABLE _(click for details)_
 [%collapsible]
 ====
