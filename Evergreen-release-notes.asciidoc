@@ -23,14 +23,14 @@ endif::[]
 * :wrench: Fixed BrowseBlock admin, was broken in production build by
   recent changes to the utility functions to build lists of options for the
   select dropdown.
-===
+====
 
 .v3.7.4 (2022-10-29) UNSTABLE _(click for details)_
 [%collapsible]
 ====
 * :wrench: Fixed ImageBlock admin, was broken in production build by
   accidentally referring to useMemo hook from storybook instead of react.
-===
+====
 
 .v3.7.3 (2022-10-29) UNSTABLE _(click for details)_
 [%collapsible]
