@@ -17,6 +17,77 @@ endif::[]
 // * :wrench: TBD
 // ====
 
+.v3.8.3 (2022-12-14) UNSTABLE _(click for details)_
+[%collapsible]
+====
+* :eyes: Only use a single divider line below Nav, and above Footer. There were
+  accidentally two of them in each case, making a thicker line.
+
+* :eyes: Repair the mobile search bar to color its background fully to the edge,
+  rather than stopping at the container boundary.
+
+* :wrench: Don't choke rendering a thumbnail for toc-entry. Broken in v3.8.2 by
+  the changes to OEmbed handling, affected ASNT search results.
+
+* :wrench: Fix the conversion of prop-values to search facets. Broken in v3.8.2
+  by the rambdax refactoring, noticed by Shiseido.
+====
+
+.v3.8.2 (2022-12-13) UNSTABLE _(click for details)_
+[%collapsible]
+====
+* :wrench: Respect the CoverImage property for excerpts, instead of always using
+  a page image. https://github.com/Tizra/evergreen/issues/373[#373]
+
+* :wrench: Filter available meta-types in the search/browse/bookshelf admins by
+  the is-internal flag. https://github.com/Tizra/evergreen/issues/368[#368]
+
+* :runner: Faster thumbnail rendering when a meta-object doesn't have OEmbed.
+
+* :tada: Use metaObj.props.CoverImageInfo if available.
+  https://github.com/Tizra/evergreen/issues/191[#191]
+
+* :runner: Major refactor to use
+  https://github.com/selfrefactor/rambdax[rambdax] instead of
+  https://ramdajs.com/[ramda], for the sake of
+  performance and better TypeScript typings
+
+* :hammer: Update to vite 3, along with many minor deps: eslint, prettier,
+  typescript, msw, react-final-form, react-beautiful-dnd
+====
+
+.v3.8.1 (2022-11-23) UNSTABLE _(click for details)_
+[%collapsible]
+====
+* :eyes: Added border around tiled cover images in Browse.
+====
+
+.v3.8.0 (2022-11-22) UNSTABLE _(click for details)_
+[%collapsible]
+====
+* :tada: Body text and headings can be configured independently for serif or
+  sans-serif.
+
+* :tada: Type sizes adjust responsively to browser width.
+
+* :eyes: Wider site container makes better use of large screens.
+
+* :eyes: Text container ensures readable line lengths and proportional line
+  heights on long-form text areas such as Abstract, Markdown, Post, and Static
+  Page Content.
+
+* :tada: Browse block text-only and tile display options, with slot
+  configuration.
+
+* :tada: Browse block required/excluded tags.
+
+* :tada: Headline block for magazine-style sites.
+
+* :tada: Post block for digitial-native articles.
+
+* :wrench: Details block was missing colons.
+====
+
 == v3.7.5 (2022-11-08)
 
 * :tada: ImageBlock admin now provides a select dropdown for uploaded Image
