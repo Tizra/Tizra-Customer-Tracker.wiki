@@ -17,6 +17,20 @@ endif::[]
 // * :wrench: TBD
 // ====
 
+.v3.8.4 (2022-12-17) UNSTABLE _(click for details)_
+[%collapsible]
+====
+* :tada: New block: Search Within. Put this on a collection home or document toc
+  to search within the current object.
+
+* :wrench: Ensure that Headline block doesn't cut off a title on the right side.
+  It should always stop at a discrete boundary, fitting what it can (might be
+  less than the max items configured).
+
+* :eyes: Increase the primary heading size on the Headline block to give the
+  page a sense of hierarchy.
+====
+
 .v3.8.3 (2022-12-14) UNSTABLE _(click for details)_
 [%collapsible]
 ====
