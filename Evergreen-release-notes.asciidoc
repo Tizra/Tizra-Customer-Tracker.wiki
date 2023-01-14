@@ -17,7 +17,7 @@ endif::[]
 // * :wrench: TBD
 // ====
 
-.v3.8.7 (2023-01-14) UNSTABLE _(click for details)_
+.v3.8.8 (2023-01-14) UNSTABLE _(click for details)_
 [%collapsible]
 ====
 * Stable release candidate for end of January.
@@ -36,6 +36,13 @@ endif::[]
    The first with content will be used. This is a more explicit way of handling
    the fallback, for example `CardAuthors;Editors;Authors` to choose the first
    that has content for a browse item.
+====
+
+.v3.8.7 (2023-01-14) UNSTABLE _(click for details)_
+[%collapsible]
+====
+* This release had a bug in the Browse block migration that affected ASNT, so it
+  was immediately superceded by v3.8.8
 ====
 
 .v3.8.6 (2023-01-04) UNSTABLE _(click for details)_
