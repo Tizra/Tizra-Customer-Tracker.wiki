@@ -17,11 +17,18 @@ endif::[]
 // * :wrench: TBD
 // ====
 
-.v3.8.8 (2023-01-14) UNSTABLE _(click for details)_
+.v3.8.9 (2023-01-16) UNSTABLE _(click for details)_
 [%collapsible]
 ====
 * Stable release candidate for end of January.
 
+* :wrench: Fixed a bug in Browse migration where the titles would accidentally
+  be enabled when migrating from "Images only" to "Tiles."
+====
+
+.v3.8.8 (2023-01-14) UNSTABLE _(click for details)_
+[%collapsible]
+====
 * :tada: Improved Browse block config:
 ** Tiles can be configured with specific cover image treatment options, meaning how
    they should be cropped (portrait, landscsape, square, full) and what part of
