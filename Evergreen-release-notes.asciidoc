@@ -32,7 +32,7 @@ endif::[]
 ** Slot property column can handle multiple properties separated by semi-colon. The first with content will be used. This is a more explicit way of handling the fallback, for example `CardAuthors;Editors;Authors` to choose the first that has content for a browse item.
 * Pre-filter content by required/excluded tags.
 
-=== :tada: New blocks
+=== :black_square_button: New blocks
 * Headline block for magazine-style sites.
 * Post block for digital-native articles.
 * Search Within on a collection home or document toc to search within the current object.
