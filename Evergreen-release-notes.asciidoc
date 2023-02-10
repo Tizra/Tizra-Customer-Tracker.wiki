@@ -20,8 +20,8 @@ endif::[]
 .v3.9.0 (2023-02-10) UNSTABLE _(click for details)_
 [%collapsible]
 ====
-* :tada: Option more link on browse blocks to associated collection home.
-* :tada: apaState and titleGroup search field types, for eventual APA upgrade.
+* :tada: Optional more link on browse blocks to associated collection home.
+* :tada: New search field types for eventual APA upgrade: apaState and titleGroup.
 * :eyes: Remove extra padding in search facets, also in mobile search results.
 * :wrench: Set search results window title to include search terms, like it did in Quickstart v2.
 * :runner: Deliver quickSearchFields from server in block context instead of needing an additional API call.
