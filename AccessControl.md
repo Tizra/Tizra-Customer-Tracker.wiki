@@ -16,19 +16,57 @@ The following summarizes some of the basic facts in bullet form:
      + as a final component preceded by a tilde `~`, e.g. `~registerUser`;
      + downloads and site assets are usually represented by a viewID with two tildes `~~` based on the name of the `source` or attachment area, e.g. `~~Attachments/download.xls`, `~~PdfSource/0`
   + The ViewId for a request may be determined by the server based on various checks, as for instance, `~accessDenied`, which is normally not visible in the URL, and which represents the page displayed when an attempt is made to access something to which a user does not have access.
-  + If the URL does not contain a `tizra-id` or custom URL for a piece of content, the view is applied to the Site Object.
-  + If no view is specified, the view used is `~toc`.
+  + If the URL does not contain a `tizra-id` or custom URL for a piece of content, the view is applied to the Site Object. 
+  + If no view is specified, the view used is `~toc` or `~default`.
 
-Site settings for access control (and modifications to them) are all based on two lists:
-  + `freeUserViews` a list of views that are explicitly permitted.
-  + `restrictedUserViews`, a list of views that must be authorized by a `License`, which must be attached to either the `User` or an active `Account Set`.
+
+## View Ids
+Here are some generally useful `ViewIds` that don't show up in URLs, but are good to know:
+  + `sourceDownload`: Ability to download an entire document.
+  + `pdfdownload`: Ability to download a PDF file created for an Excerpt of the document.
+  + `attachment/FreeAttachments`, `attachment/Attachments`: All _sources_ (attachment areas) have a unique view. All individual files in a source have the same access rules.
+  + `printview`: ability to go to the reader "print page" function, which allows printing multiple pages. 
+  + `page`: Ability to view the content in the reader, by viewing pages.
+
+## Site access control options
+Site settings for access control (and modifications to them) are all based on two lists. Items in each list are patterns that are matched against the view that the server is attempting to deliver.:
+  + `freeUserViews`: a list of views that are explicitly permitted.
+  + `restrictedUserViews`: a list of views that must be authorized by a `License`, which must be attached to either the `User` or an active `Account Set`.
+
+There are several types of patterns in the free and restricted lists:
+  + A simple pattern matches a viewId directly, e.g. `searchResults`, `passwordReset`, `toc`. 
+  + A complex `ViewId` (containing a `/`). Currently these are only used for access to files, e.g. `attachment/FreeAttachments` `attachment/Attachments`. Note that the simple pattern `FreeAttachments` will also match requests for `attachment/FreeAttachments`, and the simple pattern `attachment` will match all sources/attachment sreas.
+  + A type-restricted `ViewId` (containing a `:`). These match only if the MetaType of the object matches the bit before the colon, e.g. `StaticPage:toc`
+  + A wildcard pattern:
+     + `*`, which matches all or many views, e.g. `*` matches all views,
+     + `Post:*` matches all views on a blog post, based on the meta-type.
 
 The selection of site access options in the Site Settings allows a choice between four preconfigured options, with different free and restricted views:
   + open (no restrictions)
-     + `freeUserViews`: 
-     + `restrictedUserViews`:
-  + block access to documents only (unauthorized visitors can see site pages and abstracts but not documents)
+     + `freeUserViews`: `*`; this matches _all views_; see below for a list of the standard views.
+     + `restrictedUserViews`: "" An empty value, representing no restrictions.
+  + block access to documents only (unauthorized visitors can see site pages and abstracts but not documents):
+     + `freeUserViews`: Generally free views (see below) +  `searchResults`, `advancedSearch`, `bookindex`, `titleindex`, `commerce`, `contactUs`, `redeem`, `redeemCode`, `~redeemCode`, `attachment/CoverImage`, `attachment/PropSource`, `registerUser`, `SiteDisplay:toc`, `SiteDisplay:default`, `commerce`, `stream`, `redeem`, `redeemCode`, `~redeemCode`,
+                                                 `StaticPage:toc`, `StaticPage:default`.
+     + `restrictedUserViews`: `*` By default, all views are restricted unless specifically enabled above.
   + block access to documents and metadata (unauthorized visitors can see site pages only)
+     + `freeUserViews`: Generally free views (see below) +  `registerUser`, `SiteDisplay:toc`, `SiteDisplay:default`, `commerce`, `stream`,
+                                                 `redeem`, `redeemCode`, `~redeemCode`,
+                                                 `StaticPage:toc`, `StaticPage:default`.
+     + `restrictedUserViews`: `*` By default, all views are restricted unless specifically enabled above.
   + private (everything is restricted to unauthorized users, including the home page)
+     + `freeUserViews`: "" An empty value, representing no free views at all.
+     + `restrictedUserViews`: `*`; this matches _all views_.
 
-It is possible for a single object to override the site view settings for 
+## How the site view access options change for particular `Users` or `Content`:
+
+Licenses and individual objects affect the site's default access control settings by either extending access or restricting it further. `Licenses` Will grant access to all views of an object, except for an explicit list of `ViewIds`. Tizra default `Offers` will only restrict `SourceDownload`.
+
+If an object has a `freeUserViews` property, site restrictions will be removed for an views matching one of these values. This will extend access, just for this particular objects.
+
+If an object has a `restrictedUserViews` property, views matching these patterns will be restricted for that object, even if the site would normally allow the `ViewId` for other objects.
+
+## Generally free views
+These are only restricted in the No Access site setting:
+
+`css`, `passwordHelp`, `logout`, `accessDenied`, `userInfo`, `userLicenses`, `attachment/FreeAttachments`, `activeAdminLoginForm`, `activeLogin`, `editUserInfo`, `editUserPersonalization`, `userPersonalization`, `passiveLogin`, `refresh`, `generateValidationCallback`, `SSOlogin`, `remoteAccess`, `thumbNail`, `userOrderHistory`
