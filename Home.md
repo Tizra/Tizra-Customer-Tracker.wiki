@@ -8,6 +8,9 @@ How to configure the Search app.
 
 # Advanced customization
 
+### [[Access Control]]
+This is an outline of how Site-level access control is configured and controlled, and how that affects what a user can see. Tizra generally consults when a site is going live to get things set up properly. However, this may be useful if you want to make changes, or need an unusual kind of access control, or if you just want to understand in more detail exactly how things work.
+
 ### [[Design Parameters]]
 In addition to design parameters that are created to enable easy variation of a Tizra design, there are special built-in design parameters that control special features.
 
