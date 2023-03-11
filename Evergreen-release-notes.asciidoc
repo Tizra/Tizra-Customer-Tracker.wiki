@@ -33,16 +33,14 @@ endif::[]
 ** Custom destination for browse more link (Browse Block → Presentation when max items is set)
 ** Configurable link color for text summaries (Browse Block → Presentation when display is text-only summaries)
 ** Allow number properties to be configured as browse filters
-
-=== :tada: Other features
-* Abstract and Markdown blocks support text positioning in addition to justification
-* Support new CoverImage file property (automatic when configured on server and metadata)
-* Release script automatic versioning for features/fixes
-
-=== :wrench: Fixes
-* Kill extra space between icon and "See tips"
-* Modal title bar accidentally shrinking and grow depending on available space
-* Thumbnails accidentally showing on mobile search results
+* :tada: Other features
+** Abstract and Markdown blocks support text positioning in addition to justification
+** Support new CoverImage file property (automatic when configured on server and metadata)
+** Release script automatic versioning for features/fixes
+* :wrench: Fixes
+** Kill extra space between icon and "See tips"
+** Modal title bar accidentally shrinking and grow depending on available space
+** Thumbnails accidentally showing on mobile search results
 ====
 
 .v3.9.0 (2023-02-10) UNSTABLE _(click for details)_
