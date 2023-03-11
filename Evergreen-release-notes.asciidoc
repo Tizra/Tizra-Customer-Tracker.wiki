@@ -17,6 +17,29 @@ endif::[]
 // * :wrench: TBD
 // ====
 
+.v3.9.6 (2023-03-11) UNSTABLE _(click for details)_
+[%collapsible]
+====
+* :tada: Configurable search tips (Presentation → Features → Search)
+* :tada: Search results sort control (no config)
+* :tada: Page thumbnails can be configured off in search results (Presentation → Features → Search)
+* :tada: Custom destination for browse more link (Browse Block → Presentation when max items is set)
+* :tada: Show helpful message for no search results (no config)
+* :tada: Configurable link color for text summaries (Browse Block → Presentation when display is text-only summaries)
+* :tada: Abstract and Markdown blocks support text positioning in addition to justification
+* :tada: Support new CoverImage file property (automatic when configured on server and metadata)
+* :tada: Open all search facets by default
+* :wrench: Allow number properties in browse filters
+* :wrench: Modal title bar accidentally shrinking and grow depending on available space
+* :wrench: Thumbnails accidentally showing on mobile search results
+* :eyes: Shrink facets width from 30% to 25%
+* :eyes: Constrain advanced search to 75% container
+* :eyes: Kill extra space between icon and "See tips"
+* :eyes: Use lighter black for page number in search results, to distinguish from snippet
+* :hammer: Release script automatic versioning for features/fixes
+* Releases 3.9.1 through 3.9.4 were special "bad" releases for testing on APA staging
+====
+
 .v3.9.0 (2023-02-10) UNSTABLE _(click for details)_
 [%collapsible]
 ====
