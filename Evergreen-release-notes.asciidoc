@@ -20,21 +20,19 @@ endif::[]
 .v3.9.6 (2023-03-11) UNSTABLE _(click for details)_
 [%collapsible]
 ====
-
-=== :tada: Search features
-* Configurable search tips (Presentation → Features → Search)
-* Search results sort control (no config)
-* Page thumbnails can be configured off in search results (Presentation → Features → Search)
-* Show helpful message for no search results (no config)
-* Open all search facets by default
-* Shrink facets width from 30% to 25%
-* Constrain advanced search to 75% container
-* Use lighter black for page number in search results, to distinguish from snippet
-
-=== :tada: Browse features
-* Custom destination for browse more link (Browse Block → Presentation when max items is set)
-* Configurable link color for text summaries (Browse Block → Presentation when display is text-only summaries)
-* Allow number properties to be configured as browse filters
+* :tada: Search features
+** Configurable search tips (Presentation → Features → Search)
+** Search results sort control (no config)
+** Page thumbnails can be configured off in search results (Presentation → Features → Search)
+** Show helpful message for no search results (no config)
+** Open all search facets by default
+** Shrink facets width from 30% to 25%
+** Constrain advanced search to 75% container
+** Use lighter black for page number in search results, to distinguish from snippet
+* :tada: Browse features
+** Custom destination for browse more link (Browse Block → Presentation when max items is set)
+** Configurable link color for text summaries (Browse Block → Presentation when display is text-only summaries)
+** Allow number properties to be configured as browse filters
 
 === :tada: Other features
 * Abstract and Markdown blocks support text positioning in addition to justification
