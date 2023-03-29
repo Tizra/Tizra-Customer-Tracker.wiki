@@ -17,11 +17,20 @@ endif::[]
 // * :wrench: TBD
 // ====
 
+.v3.9.7 (2023-03-29) UNSTABLE _(click for details)_
+[%collapsible]
+====
+Plan to mark stable by EOD 3/29
+
+* :wrench: Fixes
+** Don't apologize before fetching search results https://github.com/Tizra/evergreen/issues/384[#384]
+** Don't ask user to change password after email validation https://github.com/Tizra/evergreen/issues/385[#385]
+** Return to code redemption after email validation https://github.com/Tizra/evergreen/issues/345[#345]
+====
+
 .v3.9.6 (2023-03-11) UNSTABLE _(click for details)_
 [%collapsible]
 ====
-If everything goes well, this version will be marked stable on 2023-03-28.
-
 * :tada: Search features
 ** Configurable search tips (Presentation → Features → Search)
 ** Search results sort control (no config)
@@ -81,7 +90,7 @@ If everything goes well, this version will be marked stable on 2023-03-28.
 * Respect the CoverImage property for excerpts, instead of always using a page image. https://github.com/Tizra/evergreen/issues/373[#373]
 * Only use a single divider line below Nav, and above Footer. There were accidentally two of them in each case, making a thicker line.
 * Autocomplete was failing in search input.
-* Search facets weren't supported by sortField https://github.com/Tizra/evergreen/issues/365[#375]
+* Search facets weren't supported by sortField https://github.com/Tizra/evergreen/issues/375[#375]
 
 === :runner: Updates and optimizations
 * Update to vite 3, along with many minor deps: eslint, prettier, typescript, msw, react-final-form, react-beautiful-dnd
