@@ -55,7 +55,7 @@ endif::[]
 .v3.10.0 (2023-04-05) UNSTABLE _(click for details)_
 [%collapsible]
 ====
-* :wrench: fix admin-side header block migration of [#ftl] directive for SMACNA
+* :wrench: fix admin-side header block migration of [#ftl] directive for SMACNA https://github.com/Tizra/evergreen/issues/386[#386]
 * :wrench: handle free purchase through tizra fulfiller https://github.com/Tizra/evergreen/issues/374[#374]
 * :hammer: volta for common node and pnpm versions
 * :hammer: convert to monorepo for eventual reader/sdk/components packages
