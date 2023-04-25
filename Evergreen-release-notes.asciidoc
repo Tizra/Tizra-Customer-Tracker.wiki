@@ -50,7 +50,6 @@ endif::[]
 === :runner: Updates and optimizations
 * Release script automatic versioning for features/fixes
 * Deliver quickSearchFields from server in block context instead of needing an additional API call.
-====
 
 === :construction: Unstable development leading to this release
 .v3.9.7 (2023-03-29) UNSTABLE _(click for details)_
