@@ -17,11 +17,45 @@ endif::[]
 // * :wrench: TBD
 // ====
 
+== v3.9.7 (2023-03-29)
+
+=== :tada: Search features
+* Configurable search tips (Presentation → Features → Search)
+* Search results sort control (no config)
+* Page thumbnails can be configured off in search results (Presentation → Features → Search)
+* Show helpful message for no search results (no config)
+* Open all search facets by default
+* Shrink facets width from 30% to 25%
+* Constrain advanced search to 75% container
+* Use lighter black for page number in search results, to distinguish from snippet
+* New search field types for APA upgrade: apaState and titleGroup.
+* Title bar includes search terms, like it did in Quickstart v2.
+
+=== :tada: Browse features
+* Customizable more link, default to Collection Home (Browse Block → Presentation when max items is set)
+* Configurable link color for text summaries (Browse Block → Presentation when display is text-only summaries)
+* Allow number properties to be configured as browse filters
+
+=== :tada: Other features
+* Abstract and Markdown blocks support text positioning in addition to justification
+* Support new CoverImage file property (automatic when configured on server and metadata)
+
+=== :wrench: Fixes
+* Don't ask user to change password after email validation https://github.com/Tizra/evergreen/issues/385[#385]
+* Return to code redemption after email validation https://github.com/Tizra/evergreen/issues/345[#345]
+* Kill extra space between icon and "See tips"
+* Modal title bar accidentally shrinking and grow depending on available space
+* Thumbnails accidentally showing on mobile search results
+
+=== :runner: Updates and optimizations
+* Release script automatic versioning for features/fixes
+* Deliver quickSearchFields from server in block context instead of needing an additional API call.
+====
+
+=== :construction: Unstable development leading to this release
 .v3.9.7 (2023-03-29) UNSTABLE _(click for details)_
 [%collapsible]
 ====
-Plan to mark stable by EOD 3/29
-
 * :wrench: Fixes
 ** Don't apologize before fetching search results https://github.com/Tizra/evergreen/issues/384[#384]
 ** Don't ask user to change password after email validation https://github.com/Tizra/evergreen/issues/385[#385]
