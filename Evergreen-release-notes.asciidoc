@@ -17,6 +17,52 @@ endif::[]
 // * :wrench: TBD
 // ====
 
+.v3.11.0 (2023-04-25) UNSTABLE _(click for details)_
+[%collapsible]
+====
+* :lady_beetle: new debugging features with `?debug`
+* :hammer: new typesafe API client
+====
+
+== v3.10.3 (2023-04-25)
+
+=== :wrench: Fixes
+
+* handle session licenses in useLicenses https://github.com/Tizra/evergreen/issues/323[#323]
+* honor required tags set in header block config for offers
+* fix admin-side header block migration of [#ftl] directive for SMACNA
+* handle free purchase through tizra fulfiller https://github.com/Tizra/evergreen/issues/374[#374]
+
+=== :construction: Unstable development leading to this release
+.v3.10.3 (2023-04-18) UNSTABLE _(click for details)_
+[%collapsible]
+====
+* :wrench: handle session licenses in useLicenses https://github.com/Tizra/evergreen/issues/323[#323]
+====
+
+.v3.10.2 (2023-04-06) UNSTABLE _(click for details)_
+[%collapsible]
+====
+* :wrench: fix SSR broken by polyfills dependency on sdk
+====
+
+.v3.10.1 (2023-04-06) UNSTABLE _(click for details)_
+[%collapsible]
+====
+* :wrench: send required-tags to relevant-offers API
+====
+
+.v3.10.0 (2023-04-05) UNSTABLE _(click for details)_
+[%collapsible]
+====
+* :wrench: fix admin-side header block migration of [#ftl] directive for SMACNA
+* :wrench: handle free purchase through tizra fulfiller https://github.com/Tizra/evergreen/issues/374[#374]
+* :hammer: volta for common node and pnpm versions
+* :hammer: convert to monorepo for eventual reader/sdk/components packages
+* :hammer: typescript 5.0.2
+* :hammer: storybook v7.0.0-rc.10
+====
+
 == v3.9.7 (2023-03-29)
 
 === :tada: Search features
