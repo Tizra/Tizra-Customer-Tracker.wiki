@@ -62,9 +62,11 @@ The selection of site access options in the Site Settings allows a choice betwee
 
 Licenses and individual objects affect the site's default access control settings by either extending access or restricting it further. `Licenses` Will grant access to all views of an object, except for an explicit list of `ViewIds`. Tizra default `Offers` will only restrict `SourceDownload`.
 
-If an object has a `freeUserViews` property, site restrictions will be removed for an views matching one of these values. This will extend access, just for this particular objects.
+If an object has a `freeUserViews` property, site restrictions will be removed for any views matching one of these values. This will extend access, just for this particular object.
 
 If an object has a `restrictedUserViews` property, views matching these patterns will be restricted for that object, even if the site would normally allow the `ViewId` for other objects.
+
+If a site has the `freeUserViews` or `restrictedUserViews` (or both) set as an advanced property, they will modify the standard access settings made by the standard site access control.
 
 ## Generally free views
 These are only restricted in the No Access site setting:
