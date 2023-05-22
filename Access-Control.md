@@ -34,7 +34,7 @@ Site settings for access control (and modifications to them) are all based on tw
   + `restrictedUserViews`: a list of views that must be authorized by a `License`, which must be attached to either the `User` or an active `Account Set`.
 
 There are several types of patterns in the free and restricted lists:
-  + A simple pattern matches a viewId directly, e.g. `searchResults`, `passwordReset`, `toc`. 
+  + A simple pattern matches a viewId directly, e.g. `searchResults`, `passwordHelp`, `toc`. 
   + A complex `ViewId` (containing a `/`). Currently these are only used for access to files, e.g. `attachment/FreeAttachments` `attachment/Attachments`. Note that the simple pattern `FreeAttachments` will also match requests for `attachment/FreeAttachments`, and the simple pattern `attachment` will match all sources/attachment sreas.
   + A type-restricted `ViewId` (containing a `:`). These match only if the MetaType of the object matches the bit before the colon, e.g. `StaticPage:toc`
   + A wildcard pattern:
@@ -69,4 +69,4 @@ If an object has a `restrictedUserViews` property, views matching these patterns
 ## Generally free views
 These are only restricted in the No Access site setting:
 
-`css`, `passwordHelp`, `logout`, `accessDenied`, `userInfo`, `userLicenses`, `attachment/FreeAttachments`, `activeAdminLoginForm`, `activeLogin`, `editUserInfo`, `editUserPersonalization`, `userPersonalization`, `passiveLogin`, `refresh`, `generateValidationCallback`, `SSOlogin`, `remoteAccess`, `thumbNail`, `userOrderHistory`
+`css`, `passwordHelp`, `passwordhelp`, `logout`, `accessDenied`, `userInfo`, `userLicenses`, `attachment/FreeAttachments`, `activeAdminLoginForm`, `activeLogin`, `editUserInfo`, `editUserPersonalization`, `userPersonalization`, `passiveLogin`, `refresh`, `generateValidationCallback`, `SSOlogin`, `remoteAccess`, `thumbNail`, `userOrderHistory`
