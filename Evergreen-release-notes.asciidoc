@@ -17,6 +17,29 @@ endif::[]
 // * :wrench: TBD
 // ====
 
+== v3.11.2 (2023-06-20)
+
+* :wrench: bookshelf cover images align at bottom instead of top
+* :lady_beetle: new debugging features with `?debug`
+
+=== :construction: Unstable development leading to this release
+.v3.11.2 (2023-05-25) UNSTABLE _(click for details)_
+[%collapsible]
+====
+* :wrench: bookshelf cover images align at bottom
+* :lady_beetle: new logging feature log.once() to avoid duplicate messages
+* :book: scrolling XML reader in development
+* :hammer: add chromatic for full UI visual snapshots
+* :hammer: dependency updates: ariakit 0.1.7
+====
+
+.v3.11.1 (2023-04-26) UNSTABLE _(click for details)_
+[%collapsible]
+====
+* :wrench: don't ship tizra admin css embedded in evergreen js
+* :hammer: dependency updates: jsdom, msw, storybook, vite, vitest
+====
+
 .v3.11.0 (2023-04-25) UNSTABLE _(click for details)_
 [%collapsible]
 ====
