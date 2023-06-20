@@ -17,6 +17,12 @@ endif::[]
 // * :wrench: TBD
 // ====
 
+.v3.11.3 (2023-06-20) UNSTABLE _(click for details)_
+[%collapsible]
+====
+* :wrench: increase search facets limit from 50 to 400 items
+====
+
 == v3.11.2 (2023-06-20)
 
 * :wrench: bookshelf cover images align at bottom instead of top
