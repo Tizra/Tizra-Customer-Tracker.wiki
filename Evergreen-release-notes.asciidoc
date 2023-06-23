@@ -17,6 +17,25 @@ endif::[]
 // * :wrench: TBD
 // ====
 
+.v3.11.6 (2023-06-22) UNSTABLE _(click for details)_
+[%collapsible]
+====
+* :tada: send virtual pageviews when search terms change, or switch to/from advanced search https://github.com/Tizra/cubchicken/issues/648[#648]
+====
+
+.v3.11.5 (2023-06-22) UNSTABLE _(click for details)_
+[%collapsible]
+====
+* :wrench: switch from `searchParam-terms=` to `s=` for GA4 https://github.com/Tizra/cubchicken/issues/648[#648]
+====
+
+.v3.11.4 (2023-06-22) BAD _(click for details)_
+[%collapsible]
+====
+* :wrench: attempt to switch from `searchParam-terms=` to `s=` for GA4, but
+  there was a bug, so I marked this BAD
+====
+
 .v3.11.3 (2023-06-20) UNSTABLE _(click for details)_
 [%collapsible]
 ====
