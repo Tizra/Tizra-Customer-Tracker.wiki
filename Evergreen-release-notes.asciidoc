@@ -17,6 +17,30 @@ endif::[]
 // * :wrench: TBD
 // ====
 
+== v3.11.9 (2023-07-05)
+
+=== :wrench: Fixes
+
+* body had 8px default margin applied by browser (regression in v3.11.2)
+* mobile nav menu didn't open https://github.com/Tizra/evergreen/issues/395[#395] (regression in v3.11.2)
+* handle old search bookmarks with JSON search.params https://github.com/Tizra/cubchicken/issues/648#issuecomment-1613825810[#648]
+* increase search facets limit from 50 to 400 items
+
+=== :tada: ToC features
+
+* ToC block can be configured to display free labels https://github.com/Tizra/evergreen/issues/237[#237]
+* ToC entries wrap instead of truncating (works for all display options: plain, lined, bars)
+
+=== :tada: Analytics features
+
+* :tada: switch from `searchParam-terms=` to `s=` for GA4 https://github.com/Tizra/cubchicken/issues/648[#648]
+* :tada: send virtual pageviews to Google Analytics when search terms change, or switch to/from advanced search https://github.com/Tizra/cubchicken/issues/648[#648]
+
+=== :eyes: Visual tweaks
+
+* :eyes: smaller typesize for tiles and digests https://github.com/Tizra/evergreen/issues/391[#391]
+
+=== :construction: Unstable development leading to this release
 .v3.11.9 (2023-07-04) UNSTABLE _(click for details)_
 [%collapsible]
 ====
