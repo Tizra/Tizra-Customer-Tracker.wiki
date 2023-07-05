@@ -33,12 +33,12 @@ endif::[]
 
 === :tada: Analytics features
 
-* :tada: switch from `searchParam-terms=` to `s=` for GA4 https://github.com/Tizra/cubchicken/issues/648[#648]
-* :tada: send virtual pageviews to Google Analytics when search terms change, or switch to/from advanced search https://github.com/Tizra/cubchicken/issues/648[#648]
+* switch from `searchParam-terms=` to `s=` for GA4 https://github.com/Tizra/cubchicken/issues/648[#648]
+* send virtual pageviews to Google Analytics when search terms change, or switch to/from advanced search https://github.com/Tizra/cubchicken/issues/648[#648]
 
 === :eyes: Visual tweaks
 
-* :eyes: smaller typesize for tiles and digests https://github.com/Tizra/evergreen/issues/391[#391]
+* smaller typesize for tiles and digests https://github.com/Tizra/evergreen/issues/391[#391]
 
 === :construction: Unstable development leading to this release
 .v3.11.9 (2023-07-04) UNSTABLE _(click for details)_
