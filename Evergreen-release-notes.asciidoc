@@ -17,6 +17,18 @@ endif::[]
 // * :wrench: TBD
 // ====
 
+.v3.11.9 (2023-07-04) UNSTABLE _(click for details)_
+[%collapsible]
+====
+* :wrench: body had 8px default margin applied by browser (regression in v3.11.2)
+====
+
+.v3.11.8 (2023-07-04) UNSTABLE _(click for details)_
+[%collapsible]
+====
+* :wrench: mobile nav menu didn't open https://github.com/Tizra/evergreen/issues/395[#395] (regression in v3.11.2)
+====
+
 .v3.11.7 (2023-06-30) UNSTABLE _(click for details)_
 [%collapsible]
 ====
