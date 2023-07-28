@@ -17,6 +17,20 @@ endif::[]
 // * :wrench: TBD
 // ====
 
+.v3.12.1 (2023-07-28) UNSTABLE _(click for details)_
+[%collapsible]
+====
+* :wrench: nested nav didn't wrap properly https://github.com/Tizra/evergreen/issues/371[#371]
+* :wrench: wide filter could blow browser width, especially on mobile https://github.com/Tizra/quickstart-v2/issues/125[v2 #125]
+====
+
+.v3.12.0 (2023-07-25) UNSTABLE _(click for details)_
+[%collapsible]
+====
+* :wrench: print offer not showing when session has ebook access https://github.com/Tizra/evergreen/issues/396[#396]
+* :hammer: dependency updates: linaria, vite, styled-components v6 release
+====
+
 == v3.11.9 (2023-07-05)
 
 === :wrench: Fixes
