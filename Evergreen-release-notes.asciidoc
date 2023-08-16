@@ -17,7 +17,13 @@ endif::[]
 // * :wrench: TBD
 // ====
 
-.v3.13.0 (2023-07-28) UNSTABLE _(click for details)_
+.v3.13.1 (2023-08-16) UNSTABLE _(click for details)_
+[%collapsible]
+====
+* :wrench: profile menu didn't migrate properly
+====
+
+.v3.13.0 (2023-08-16) UNSTABLE _(click for details)_
 [%collapsible]
 ====
 * :tada: new editor for nav tree
