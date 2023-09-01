@@ -17,6 +17,17 @@ endif::[]
 // * :wrench: TBD
 // ====
 
+.v3.14.0 (2023-09-01) UNSTABLE _(click for details)_
+[%collapsible]
+====
+* :tada: first pass Header Block for posts, using `QuickstartHacks=post`
+* :tada: simple HTML formatting for titles (bold/italics/sup/sub) https://github.com/Tizra/evergreen/issues/308[#308]
+* :tada: QuickstartHacks is now case-insensitive
+* :wrench: load italic variations and proper bold weights of google fonts
+* :wrench: search within book shouldn't search metadata, only toc/fulltext
+* :hammer: lots of refactoring older code to TypeScript
+====
+
 .v3.13.1 (2023-08-16) UNSTABLE _(click for details)_
 [%collapsible]
 ====
