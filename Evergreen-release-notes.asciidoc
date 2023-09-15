@@ -11,9 +11,17 @@ ifdef::env-github[]
 :warning-caption: :warning:
 endif::[]
 
-.IN DEVELOPMENT _(click for details)_
+// .IN DEVELOPMENT _(click for details)_
+// [%collapsible]
+// ====
+// * :wrench: post header showing `by` even with zero authors https://github.com/Tizra/evergreen/issues/399[#399]
+// ====
+
+.v3.14.1 (2023-09-15) UNSTABLE _(click for details)_
 [%collapsible]
 ====
+* :tada: linking strategies for post authors and tags
+* :tada: browse items aren't requird to link to something https://github.com/Tizra/evergreen/issues/398[#398]
 * :wrench: post header showing `by` even with zero authors https://github.com/Tizra/evergreen/issues/399[#399]
 ====
 
