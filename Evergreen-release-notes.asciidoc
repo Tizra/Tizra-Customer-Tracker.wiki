@@ -21,7 +21,7 @@ endif::[]
 [%collapsible]
 ====
 * :tada: linking strategies for post authors and tags
-* :tada: browse items aren't requird to link to something https://github.com/Tizra/evergreen/issues/398[#398]
+* :tada: browse items aren't required to link to something https://github.com/Tizra/evergreen/issues/398[#398]
 * :wrench: post header showing `by` even with zero authors https://github.com/Tizra/evergreen/issues/399[#399]
 ====
 
