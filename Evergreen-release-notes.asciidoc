@@ -17,6 +17,12 @@ endif::[]
 // * :wrench: post header showing `by` even with zero authors https://github.com/Tizra/evergreen/issues/399[#399]
 // ====
 
+.v3.16.2 (2023-10-17) UNSTABLE _(click for details)_
+[%collapsible]
+====
+* :wrench: markdown centering now cooperates with text container https://github.com/Tizra/evergreen/issues/405[#405]
+====
+
 .v3.16.1 (2023-10-13) UNSTABLE _(click for details)_
 [%collapsible]
 ====
