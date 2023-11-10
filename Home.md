@@ -1,7 +1,7 @@
 # Getting started
 
-### [[Quickstart template]]
-How to configure the Quickstart template.
+### [[Evergreen guide]]
+How to configure the Evergreen sites.
 
 ### [[Search app]]
 How to configure the Search app.
