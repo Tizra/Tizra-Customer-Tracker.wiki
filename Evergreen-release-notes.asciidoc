@@ -17,6 +17,26 @@ endif::[]
 // * :wrench: post header showing `by` even with zero authors https://github.com/Tizra/evergreen/issues/399[#399]
 // ====
 
+== v3.17.0 (2023-11-15)
+
+=== :tada: Features
+
+* Configurable text container width in Markdown, Abstract, and Static Content blocks
+* Abstract block can have image/color background like Markdown block
+* Markdown preserves newlines (can be disabled with `nobr` feature flag)
+* Markdown supports https://github.blog/changelog/2021-09-30-footnotes-now-supported-in-markdown-fields/[footnotes] (especially for Posts)
+
+=== :wrench: Fixes
+
+* Remove from cart works gain (broken since v3.11.1)
+* Disallow adding to cart different offers for the same item https://github.com/Tizra/evergreen/issues/337[#337]
+
+=== :hammer: Improvements
+
+* Start migrating from styled-components to https://linaria.dev/[Linara] so we can deliver CSS earlier
+* Finish migration from Reakit to https://ariakit.org/[Ariakit]
+
+=== :construction: Unstable development leading to this release
 .v3.17.0 (2023-11-09) UNSTABLE _(click for details)_
 [%collapsible]
 ====
