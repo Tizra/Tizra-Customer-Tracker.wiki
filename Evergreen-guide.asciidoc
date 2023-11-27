@@ -489,4 +489,5 @@ components that don't otherwise have access to that information.
 [#hacks]
 === Debugging and hacks
 
+adding `palettes` to `QuickstartHacks` will enable old-style Tizra blocks.
 === Release process
