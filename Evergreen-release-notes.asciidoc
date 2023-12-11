@@ -17,6 +17,33 @@ endif::[]
 // * :wrench: post header showing `by` even with zero authors https://github.com/Tizra/evergreen/issues/399[#399]
 // ====
 
+== v3.18.6 (2023-12-11)
+
+=== :tada: Features
+
+* boost metadata search results if BoostSearchTop=true (requires `QuickstartHacks=boost`) https://github.com/Tizra/evergreen/issues/406[#406]
+* search facets can be closed by default with `{"defaultOpen": false}` https://github.com/Tizra/evergreen/issues/411[#411]
+* first pass markdown editor (requires `QuickstartHacks=lexical`)
+
+=== :wrench: Fixes
+
+* fixed some issues with teardown of admin dialogs
+
+=== :construction: Unstable development leading to this release
+.v3.18.6 (2023-12-09) UNSTABLE _(click for details)_
+[%collapsible]
+====
+* :tada: require `QuickstartHacks=boost` for boost feature
+* :wrench: don't check if BoostSearchTop is searchable, because that means it appears in advanced search
+* :wrench: don't apply boost to other callers of useSearch
+====
+
+.v3.18.5 (2023-12-09) UNSTABLE _(click for details)_
+[%collapsible]
+====
+* :tada: boost metadata search results if BoostSearchTop=true https://github.com/Tizra/evergreen/issues/406[#406]
+====
+
 .v3.18.4 (2023-12-08) UNSTABLE _(click for details)_
 [%collapsible]
 ====
@@ -45,6 +72,7 @@ endif::[]
 .v3.18.0 (2023-12-04) UNSTABLE _(click for details)_
 [%collapsible]
 ====
+* :tada: search facets can be closed by default with `{"defaultOpen": false}` https://github.com/Tizra/evergreen/issues/411[#411]
 * :tada: markdown editor in progress, enable with `QuickstartHacks=lexical`
 * :wrench: fixed some issues with teardown of admin dialogs
 ====
