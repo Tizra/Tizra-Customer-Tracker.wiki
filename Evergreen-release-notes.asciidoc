@@ -27,7 +27,7 @@ endif::[]
 
 === :wrench: Fixes
 
-* fixed some issues with teardown of admin dialogs
+* fixed some issues with teardown of admin dialogs https://github.com/Tizra/evergreen/issues/327[#327]
 
 === :construction: Unstable development leading to this release
 .v3.18.6 (2023-12-09) UNSTABLE _(click for details)_
