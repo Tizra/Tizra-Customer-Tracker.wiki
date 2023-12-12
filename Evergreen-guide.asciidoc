@@ -416,7 +416,7 @@ Under Settings -> Advanced Site Properties select
 items as shown:
 
 |===
-| image:su-settings-advanced-compat-markup.png[screenshot,640]
+| image:su-settings-advanced-compat-markup.png[screenshot,480]
 |===
 
 The most important item to select here and then change is
