@@ -487,7 +487,58 @@ components that don't otherwise have access to that information.
 === Versioning
 
 [#hacks]
-=== Debugging and hacks
+=== Feature flags
 
-adding `palettes` to `QuickstartHacks` will enable old-style Tizra blocks.
+The `QuickstartHacks` design parameter can contain a comma-separated list of
+feature flags. The available flags are constantly in flux. You can find the
+current list of known hacks by searching for `useHack` in the evergreen sources,
+along with `isQuickstartHack` in the cubchicken sources.
+
+|===
+| image:evergreen-param-quickstarthacks.png[screenshot,480]
+|===
+
+Within cubchicken, the default value for each flag is off, and specifiying it in
+the list turns it on.
+
+Within evergreen, the default value can be on or off, and flags can be prefixed
+with `no` to shut them off. For example, `nobr` disables GitHub-style linebreaks
+in Markdown.
+
+Here is the list at time of writing:
+
+[%header,cols="1,1,1,4"]
+|===
+| Flag | Environment | Default | Description
+
+| boost | evergreen | off | honor BoostSearchTop in metadata https://github.com/Tizra/evergreen/issues/406[#406]
+
+| br | evergreen | on | preserve linebreaks in Markdown
+
+| disable-csr | cubchicken | off | DANGEROUS: don't run client-side rendering
+
+| disable-freemarker | cubchicken | off | DANGEROUS: don't run Freemarker substitutions on configs
+
+| disable-ssr | cubchicken | off | don't run SSR (even if server policy is on)
+
+| disable-ssr-entirely | cubchicken | off | don't run SSR even for Google bot
+
+| head | cubchicken | off | enable Presentation → Global Header and Stylesheet tabs
+
+| lexical | evergreen | off | enable Markdown editor in the admin
+
+| nestednavui | evergreen | on | enable nested nav UI in the admin
+
+| palettes | cubchicken | off | enable classic Tizra blocks
+
+| post | evergreen | off | enable post mode for the Header block
+|===
+
+[#debug]
+=== Debugging
+
+The easiest debug for Evergreen is to pass `?debug` in the URL. That turns on
+a bunch of extra buttons on the page where you can review the internal state.
+For example, see https://evertest.scampersand.com/?debug
+
 === Release process
