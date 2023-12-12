@@ -406,7 +406,7 @@ Here is the full list on the Evertest site:
 
 All the blocks live here: https://github.com/Tizra/frontend/tree/master/evergreen/src/quickstart/blocks[evergreen/src/quickstart/blocks]
 
-In the parent directory, the blocks are registered into their palettes here: https://github.com/Tizra/frontend/blob/master/evergreen/src/quickstart/index.js[quickstart/index.js]
+In the parent directory, the blocks are registered into their palettes here: https://github.com/Tizra/frontend/blob/master/evergreen/src/quickstart/index.ts[quickstart/index.ts]
 
 Let's look inside
 https://github.com/Tizra/frontend/tree/master/evergreen/src/quickstart/blocks/RedemptionBlock[`RedemptionBlock`].
