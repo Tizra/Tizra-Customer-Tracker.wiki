@@ -410,23 +410,14 @@ In the parent directory, the blocks are registered into their palettes here: htt
 
 Let's look inside
 https://github.com/Tizra/frontend/tree/master/evergreen/src/quickstart/blocks/RedemptionBlock[`RedemptionBlock`].
-There are five files:
+There are six files:
 
-- https://github.com/Tizra/frontend/tree/master/evergreen/src/quickstart/blocks/RedemptionBlock/admin.tsx[`admin.tsx`]
-  defines the block config, global config related to this block, and the admin
-  UI that will be rendered. For blocks that have changed the shape of
-  configuration over time, migrations are also defined here.
-- https://github.com/Tizra/frontend/tree/master/evergreen/src/quickstart/blocks/RedemptionBlock/index.tsx[`index.tsx`]
-  is the React component for rendering the block on the site.
-- https://github.com/Tizra/frontend/tree/master/evergreen/src/quickstart/blocks/RedemptionBlock/stories.tsx[`stories.tsx`]
-  defines stories for use in https://storybook.js.org/[Storybook]
-  and https://storybook.js.org/addons/@storybook/addon-storyshots[StoryShots].
-- https://github.com/Tizra/frontend/tree/master/evergreen/src/quickstart/blocks/RedemptionBlock/text.tsx[`test.tsx`]
-  defines tests to run in https://jestjs.io/[Jest]
-- https://github.com/Tizra/frontend/tree/master/evergreen/src/quickstart/blocks/RedemptionBlock/useRedemptionConfig.tsx[`useRedemptionConfig.tsx`]
-  defines a https://reactjs.org/docs/hooks-intro.html[React hook] for retrieving
-  the slice of global configuration (from `QuickstartGlobalConfig`) related to
-  this block.
+- https://github.com/Tizra/frontend/tree/master/evergreen/src/quickstart/blocks/RedemptionBlock/admin.tsx[`admin.tsx`] defines the block config and global config related to this block, and the admin UI that will be rendered. For blocks that have changed the shape of configuration over time, migrations are also defined here.
+- https://github.com/Tizra/frontend/tree/master/evergreen/src/quickstart/blocks/RedemptionBlock/admin.stories.tsx[`admin.stories.tsx`] defines admin-rendering stories for use in https://storybook.js.org/[Storybook] and https://www.chromatic.com/[Chromatic].
+- https://github.com/Tizra/frontend/tree/master/evergreen/src/quickstart/blocks/RedemptionBlock/admin.test.tsx[`admin.test.tsx`] defines admin tests to run in https://vitest.dev/[Vitest].
+- https://github.com/Tizra/frontend/tree/master/evergreen/src/quickstart/blocks/RedemptionBlock/index.tsx[`index.tsx`] is the React component for rendering the block on the site.
+- https://github.com/Tizra/frontend/tree/master/evergreen/src/quickstart/blocks/RedemptionBlock/index.stories.tsx[`index.stories.tsx`] defines block-rendering stories for use in https://storybook.js.org/[Storybook] and https://www.chromatic.com/[Chromatic].
+- https://github.com/Tizra/frontend/tree/master/evergreen/src/quickstart/blocks/RedemptionBlock/test.tsx[`test.tsx`] defines block tests to run in https://vitest.dev/[Vitest].
 
 This is pretty typical for a block. The `index.tsx` isn't very complicated,
 either. It receives its own `config` as a prop, then collects some additional
