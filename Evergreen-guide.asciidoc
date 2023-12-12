@@ -541,11 +541,17 @@ The easiest debug for Evergreen is to pass `?debug` in the URL. That turns on
 a bunch of extra buttons on the page where you can review the internal state.
 For example, see https://evertest.scampersand.com/?debug
 
-You can debug SSR by passing `?quickstart-ssr=VALUE` in the URL. This overrides
-site/server policy unless `disable-ssr-entirely` is set in `QuickstartHacks`:
+You can debug SSR by passing `?quickstart-ssr=VALUE` and/or
+`?quickstart-csr=VALUE` in the URL. These override site/server policy for
+server-side and client-side rendering, respectively:
 
-- `?quickstart-ssr=on` turns on SSR
+- `?quickstart-ssr=on` turns on SSR (unless `QuickstartHacks=disable-ssr-entirely`)
 - `?quickstart-ssr=off` turns off SSR
 - `?quickstart-ssr=nav,footer` turns on SSR for named blocks
+- `?quickstart-csr=off` turns off client-side rendering
+
+Here's an example of testing SSR of specific blocks, with client-side rendering
+disabled so we can see the raw result: https://evertest.scampersand.com/?quickstart-ssr=nav,footer&quickstart-csr=off
+
 
 === Release process
