@@ -329,6 +329,10 @@ Here is the configuration of these two design parameters:
 .<| image:evergreen-param-quickstartglobalconfig.png[screenshot,640]
 |===
 
+Design parameters are configured in the Presentation -> Properties
+section of the Classic admin interface and in the Presentation ->
+Advanced section of the Evergreen admin interface.
+
 ==== Do these parameters need any content?
 
 No, they can be left blank. Evergreen will fill in `QuickstartGlobalConfig`
@@ -401,6 +405,14 @@ Here is the full list on the Evertest site:
 | Optional
 | There is a collection of reader design parameters such as `ReaderAppEnabled`, `ReaderAppHomeLink`, `readerCSS`, `readerLogo`, and `readerMarkup`. These can be hidden from the *Advanced* pane with the double star, because Evergreen will display them separately in the *Features* pane.
 |===
+
+==== Does Evergreen require any Advanced Site Features?
+
+Yes.  In order for Evergreen to work properly, you have to go into
+Settings -> Advanced Site Properties then select Define new Advanced
+Properties and under _Compatibility and markup settings_ enable the
+"Support old <div class=\"wrapper\">" setting and make sure to turn it
+off.
 
 === Anatomy of an Evergreen block
 
