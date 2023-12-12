@@ -299,7 +299,8 @@ normally designs can't make these sorts of deep changes to the admin.
 The way the server recognizes an Evergreen site is by calling
 `isQuickstart()` supplied by `quickstartMacros.ftl`. That function checks for
 the presence of the `QuickstartVersion` design parameter which signals an
-Evergreen site (regardless of its content).
+Evergreen site (regardless of its content).  In addition, some advanced site
+settings changes in <<advanced-properties>> are required.
 
 ```
 [#-- Check if Quickstart v3 is enabled for this design. This is controlled by
@@ -406,13 +407,31 @@ Here is the full list on the Evertest site:
 | There is a collection of reader design parameters such as `ReaderAppEnabled`, `ReaderAppHomeLink`, `readerCSS`, `readerLogo`, and `readerMarkup`. These can be hidden from the *Advanced* pane with the double star, because Evergreen will display them separately in the *Features* pane.
 |===
 
-==== Does Evergreen require any Advanced Site Features?
+[#advanced-properties]
+==== Advanced Site Properties required for Evergreen
 
-Yes.  In order for Evergreen to work properly, you have to go into
-Settings -> Advanced Site Properties then select Define new Advanced
-Properties and under _Compatibility and markup settings_ enable the
-"Support old <div class=\"wrapper\">" setting and make sure to turn it
-off.
+Under Settings -> Advanced Site Properties select
+"Define new Advanced Properties". Scroll down to the
+"Compatibility and markup settings" section and select the
+items as shown:
+
+|===
+| image:su-settings-advanced-compat-markup.png[screenshot,640]
+|===
+
+The most important item to select here and then change is
+"supportOldWrapperBounds", which maps to "Support old <div
+class="wrapper">" below and must be turned off for Evergreen
+to work.
+
+Save the changes.  Then on the same page, ensure that the new
+advanced site properties are set as follows:
+
+|===
+| image:su-settings-advanced-toggles.png[screenshot,640]
+|===
+
+Save the changes again.
 
 === Anatomy of an Evergreen block
 
