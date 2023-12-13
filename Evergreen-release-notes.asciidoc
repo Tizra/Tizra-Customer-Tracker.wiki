@@ -17,6 +17,18 @@ endif::[]
 // * :wrench: post header showing `by` even with zero authors https://github.com/Tizra/evergreen/issues/399[#399]
 // ====
 
+.v3.19.1 (2023-12-13) UNSTABLE _(click for details)_
+[%collapsible]
+====
+* :wrench: fix preview of relative image URLs in Markdown editor https://github.com/Tizra/evergreen/issues/409[#409]
+====
+
+.v3.19.0 (2023-12-12) UNSTABLE _(click for details)_
+[%collapsible]
+====
+* :tada: hide static content and post content blocks when there's no content https://github.com/Tizra/evergreen/issues/413[#413]
+====
+
 == v3.18.6 (2023-12-11)
 
 === :tada: Features
