@@ -34,15 +34,6 @@ endif::[]
 * :hammer: update storybook, node, msw, chromatic, vite, vitest, typescript
 ====
 
-.v3.20.0 (2024-01-02) UNSTABLE _(click for details)_
-[%collapsible]
-====
-* :tada: Details block: ensure prop value doesn't break between columns
-* :rocket: faster rendering overall by switching Text component from styled-components to CSS modules
-* :rocket: faster rendering of Table of Contents block
-* :hammer: update storybook, node, msw, chromatic, vite, vitest, typescript
-====
-
 == v3.19.2 (2024-01-02)
 
 === :tada: Features
