@@ -17,6 +17,28 @@ endif::[]
 // * :wrench: post header showing `by` even with zero authors https://github.com/Tizra/evergreen/issues/399[#399]
 // ====
 
+.v3.21.3 (2024-03-01) UNSTABLE _(click for details)_
+[%collapsible]
+====
+* :wrench: handle html props (titles) in browse filters https://github.com/Tizra/evergreen/issues/424[#424]
+* :wrench: squelch warnings about missing configs in SSR
+* :hammer: add tests for rendering with broken API
+* :hammer: update babel and chromatic deps
+====
+
+.v3.21.2 (2024-02-28) UNSTABLE _(click for details)_
+[%collapsible]
+====
+* :wrench: avoid render shift after hydration
+* :wrench: fix hydration mismatch with persistent API client
+====
+
+.v3.21.1 (2024-02-26) UNSTABLE _(click for details)_
+[%collapsible]
+====
+* :rocket: tweak persistent API cache to invalidate instead of bust
+====
+
 .v3.21.0 (2024-02-26) UNSTABLE _(click for details)_
 [%collapsible]
 ====
