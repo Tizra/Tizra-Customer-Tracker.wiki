@@ -17,6 +17,14 @@ endif::[]
 // * :wrench: post header showing `by` even with zero authors https://github.com/Tizra/evergreen/issues/399[#399]
 // ====
 
+.v3.21.4 (2024-03-06) UNSTABLE _(click for details)_
+[%collapsible]
+====
+* :wrench: don't alert on bad filterCollectionId in browse configuration https://github.com/Tizra/evergreen/issues/427[#427]
+* :wrench: force cache invalidation on logout
+* :tada: enable TOTP entry for admins (depends on server update) https://github.com/Tizra/cubchicken/issues/711[#711]
+====
+
 .v3.21.3 (2024-03-01) UNSTABLE _(click for details)_
 [%collapsible]
 ====
