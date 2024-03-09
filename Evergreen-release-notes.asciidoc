@@ -17,6 +17,18 @@ endif::[]
 // * :wrench: post header showing `by` even with zero authors https://github.com/Tizra/evergreen/issues/399[#399]
 // ====
 
+== v3.21.7 (2024-03-09)
+
+=== :wrench: Fixes
+
+* off-by-one errors in labeling free toc entries https://github.com/Tizra/evergreen/issues/429[#429]
+
+== v3.21.5 (2024-03-09)
+
+=== :wrench: Fixes
+
+* default staletime to zero so that SSO sessions don't get stale data https://github.com/Tizra/evergreen/issues/428[#428]
+
 == v3.21.4 (2024-03-07)
 
 === :tada: Features
