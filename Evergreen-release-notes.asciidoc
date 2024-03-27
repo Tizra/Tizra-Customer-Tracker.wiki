@@ -23,6 +23,17 @@ endif::[]
 * :hammer: update lots of deps
 ====
 
+== v3.23.0 (2024-03-27)
+
+=== :tada: Features
+
+* track usage of block context, prep for SSR caching
+
+=== :wrench: Fixes
+
+* don't depend on API cache passed by server https://github.com/Tizra/evergreen/issues/433[#433]
+
+=== :construction: Unstable development leading to this release
 .v3.23.0 (2024-03-25) UNSTABLE _(click for details)_
 [%collapsible]
 ====
