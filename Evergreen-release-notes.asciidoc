@@ -17,10 +17,29 @@ endif::[]
 // * :wrench: post header showing `by` even with zero authors https://github.com/Tizra/evergreen/issues/399[#399]
 // ====
 
+.v3.23.1 (2024-03-27) UNSTABLE _(click for details)_
+[%collapsible]
+====
+* :hammer: update lots of deps
+====
+
+.v3.23.0 (2024-03-25) UNSTABLE _(click for details)_
+[%collapsible]
+====
+* :tada: track usage of block context, prep for SSR caching
+====
+
+== v3.22.0 (2024-03-25)
+
+=== :wrench: Fixes
+
+* bust cache when session changes https://github.com/Tizra/evergreen/issues/428[#428]
+
+=== :construction: Unstable development leading to this release
 .v3.22.0 (2024-03-14) UNSTABLE _(click for details)_
 [%collapsible]
 ====
-* :fix: bust cache when session changes https://github.com/Tizra/evergreen/issues/428[#428]
+* :wrench: bust cache when session changes https://github.com/Tizra/evergreen/issues/428[#428]
 ====
 
 == v3.21.7 (2024-03-09)
