@@ -115,3 +115,7 @@ The code `delete` will cause the matching user to be deleted entirely from the s
 ### Note on Multiple Attempts To Import The Same File
 
 To prevent accidental duplicate imports, the second and subsequent times you upload the same file it is ignored.  For Tizra engineers developing a feature related to imports or testing imports locally, you can bypass this safeguard.  To bypass it, create an text file which contains only one whitespace character (a ' ' or '\n' is fine).  Then before each attempt to upload your actual tab-separated-values file, upload the single whitespace character file.
+
+### Troubleshooting
+
+The upload result will usually appear in a new tab as a plain text message.  Your web browser may not warn you or alert you if the message is updated or changed.  You may have to check the tab manually.
