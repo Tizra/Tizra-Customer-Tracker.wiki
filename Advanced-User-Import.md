@@ -29,7 +29,7 @@ This line, and the following header lines specify the fields to be interpreted o
 
 The values on this line are the names of the properties for the Tizra accounts. You should not put spaces in the property names (although it is allowed), as that will make some kinds of processing codes impossible to specify, as space is the main delimiter in the processing codes.
 
-The field name EmailAddress is special for user accounts, and will define the user account name. It is not checked syntactically, so it does not need to be an email address, but if it is not, system-generated mail will not work for that account.
+The field name EmailAddress is special for user accounts, and will define the user account name. It is not checked syntactically, so it does not need to be an email address, but if it is not, system-generated mail will not work for that account. _Note_: The value will be converted to lower case on import, which is important for checking whether the import worked properly.
 
 ### Line 3: Property types
 These are the same as Tizra property types (there are actually a few additional ones that we don't currently show in the user interface. The types are:
@@ -46,6 +46,8 @@ These are the same as Tizra property types (there are actually a few additional 
 + List values `keyword-list`, `string-list`, etc. adding -list to the name of any type other than `html` or `text` specifies a property that is a list of values of the specified type. `keyword-list` is one of the most common types in Tizra, as in user tags and AdminTags. `string-list` is the type used for things like the "Authors" field on books.
 
 As the first step of the input process, a property will be created with that name and type -- if the property already exists, the type of that property will be changed. The types of system properties can't be redefined -- attempts will be ignored.
+
+If you only need the property temporarily, such as one to determine if the account is active or to set up licenses, you still have to define it with a type.  After the import is finished you can delete all of the unnecessary fields.
 
 Data is stored in string form internally, so data will not be lost if you change the type of a property, but subsequent editing or use of those fields may be affected if the type definition has changed. A lot of overlap is possible, so `string-list` is interchangeable with `string` *except* when the string may contain a `;`.
 
@@ -110,3 +112,6 @@ The conditional code is `when:fieldame=value:anothertag` or `when:fieldame!value
 ##### deleting a record
 The code `delete` will cause the matching user to be deleted entirely from the system. It is most likely that this will be prefixed by a conditional code to check for a value, but could be used with a list of identifiers, for instance, to mass delete a list of users.
 
+### Note on Multiple Attempts To Import The Same File
+
+To prevent accidental duplicate imports, the second and subsequent times you upload the same file it is ignored.  For Tizra engineers developing a feature related to imports or testing imports locally, you can bypass this safeguard.  To bypass it, create an text file which contains only one whitespace character (a ' ' or '\n' is fine).  Then before each attempt to upload your actual tab-separated-values file, upload the single whitespace character file.
