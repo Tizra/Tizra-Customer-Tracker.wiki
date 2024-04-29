@@ -11,11 +11,58 @@ ifdef::env-github[]
 :warning-caption: :warning:
 endif::[]
 
-// .IN DEVELOPMENT _(click for details)_
-// [%collapsible]
-// ====
-// * :wrench: post header showing `by` even with zero authors https://github.com/Tizra/evergreen/issues/399[#399]
-// ====
+.IN DEVELOPMENT _(click for details)_
+[%collapsible]
+====
+* :wrench: incorporate fixes from lexical playground (clear formatting)
+* :hammer: update lexical to v0.14.5
+====
+
+.v3.24.0 (2024-04-24) UNSTABLE _(click for details)_
+[%collapsible]
+====
+* :tada: initial support for custom elements in markdown: `<t-image>`, `<t-cover>`, and `<t-video>`
+====
+
+== v3.23.6 (2024-04-24)
+
+=== :tada: Features
+
+* refer to `user.props.CheckoutName` in places where we need an unambiguous user display (contrast to `user.props.ProfileName` for informal, shortened contexts)
+* right-click context menu in lexical for paste-as-plain-text
+
+=== :wrench: Fixes
+
+* fix bookshelf sort dropdown https://github.com/Tizra/evergreen/issues/436[#436]
+* don't filter admins on `-test`, so that admin can sign in and out of test site
+* on access denied, look up relevant offers by page id https://github.com/Tizra/evergreen/issues/430[#430]
+* on access denied, link excerpt offer to excerpt toc, not directly to reader page https://github.com/Tizra/evergreen/issues/430[#430]
+* numerous small fixes for markdown editor (lexical)
+
+=== :construction: Unstable development leading to this release
+.v3.23.6 (2024-04-13) UNSTABLE _(click for details)_
+[%collapsible]
+====
+* :tada: refer to `user.props.CheckoutName` in places where we need an unambiguous user display (contrast to `user.props.ProfileName` for informal, shortened contexts)
+====
+
+.v3.23.5 (2024-04-12) UNSTABLE _(click for details)_
+[%collapsible]
+====
+* :tada: right-click context menu in lexical for paste-as-plain-text
+* :wrench: fix bookshelf sort dropdown https://github.com/Tizra/evergreen/issues/436[#436]
+* :hammer: work around storybook regression with `window.IS_STORYBOOK`
+* :hammer: update lexical
+====
+
+.v3.23.4 (2024-04-03) UNSTABLE _(click for details)_
+[%collapsible]
+====
+* :wrench: don't filter admins on `-test`, so that admin can sign in and out of test site
+* :wrench: on access denied, link excerpt offer to excerpt toc, not directly to reader page https://github.com/Tizra/evergreen/issues/430[#430]
+* :wrench: incorporate fixes from lexical playground (prevent `file:///` img conversion; don't show edit link modal when selection speans further than the link; and unbullet one list item, not the whole list)
+* :hammer: update lexical
+====
 
 .v3.23.3 (2024-04-01) UNSTABLE _(click for details)_
 [%collapsible]
