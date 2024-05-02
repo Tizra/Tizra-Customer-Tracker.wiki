@@ -11,9 +11,25 @@ ifdef::env-github[]
 :warning-caption: :warning:
 endif::[]
 
-.IN DEVELOPMENT _(click for details)_
+//.IN DEVELOPMENT _(click for details)_
+//[%collapsible]
+//====
+//* :wrench: incorporate fixes from lexical playground (clear formatting)
+//* :hammer: update lexical to v0.14.5
+//====
+
+.v3.24.2 (2024-05-02) UNSTABLE _(click for details)_
 [%collapsible]
 ====
+* :tada: tizra.ready() to defer custom functions until Evergreen loads
+* :tada: improved styling of lists and sublists in markdown
+====
+
+.v3.24.1 (2024-04-29) UNSTABLE _(click for details)_
+[%collapsible]
+====
+* :tada: tab/shift-tab to adjust bullet indents in lexical
+* :tada: window.tizra.api provides access to Evergreen's API client
 * :wrench: incorporate fixes from lexical playground (clear formatting)
 * :hammer: update lexical to v0.14.5
 ====
