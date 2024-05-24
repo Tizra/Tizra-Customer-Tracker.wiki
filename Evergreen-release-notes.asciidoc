@@ -18,7 +18,13 @@ endif::[]
 //* :hammer: update lexical to v0.14.5
 //====
 
-.v3.25.0 (2024-05-24) UNSTABLE _(click for details)_
+.v3.25.1 (2024-05-24) UNSTABLE _(click for details)_
+[%collapsible]
+====
+* :wrench: fix crash when brand colors omit octothorpe
+====
+
+.v3.25.0 (2024-05-23) UNSTABLE _(click for details)_
 [%collapsible]
 ====
 * :tada: Markdown: added styling for blockquotes https://github.com/Tizra/evergreen/issues/423[#evergreen/423]
