@@ -18,6 +18,48 @@ endif::[]
 //* :hammer: update lexical to v0.14.5
 //====
 
+.v3.25.4 (2024-05-31) UNSTABLE _(click for details)_
+[%collapsible]
+====
+* :tada: disable infinite scroll on browse for bots https://github.com/Tizra/cubchicken/issues/754[#cubchicken/754]
+====
+
+== v3.25.3 (2024-05-29)
+
+=== :tada: Features
+
+* markdown editor
+** tab/shift-tab to adjust bullet indents https://github.com/Tizra/evergreen/issues/423[#evergreen/423]
+* markdown render
+** initial support for custom elements: `<t-image>`, `<t-cover>`, and `<t-player>`
+** improved styling of ordered and unordered lists, as well as nested lists https://github.com/Tizra/evergreen/issues/423[#evergreen/423]
+** added styling for block quotes https://github.com/Tizra/evergreen/issues/423[#evergreen/423]
+* oEmbed
+** smoother, faster rendering of thumbnails
+** improved responsive iframes for video and podcasts
+* offers https://github.com/Tizra/evergreen/issues/430[#evergreen/430]
+** display excerpt offers directly on access denied
+** display offers for other objects when they can be shown one-dimensionally
+
+=== :wrench: Fixes
+
+* radio buttons now align horizontally with their labels
+
+=== :construction: Unstable development leading to this release
+.v3.25.3 (2024-05-29) UNSTABLE _(click for details)_
+[%collapsible]
+====
+* :wrench: for markdown block with custom background/foreground, don't override with typographic variations
+====
+
+.v3.25.2 (2024-05-29) UNSTABLE _(click for details)_
+[%collapsible]
+====
+* :wrench: fixed alignment of radio buttons
+* :wrench: better internal handling of excerpt links
+* :hammer: convert radio css from styled-components to linaria
+====
+
 .v3.25.1 (2024-05-24) UNSTABLE _(click for details)_
 [%collapsible]
 ====
