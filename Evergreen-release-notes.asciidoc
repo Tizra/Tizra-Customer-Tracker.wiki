@@ -18,6 +18,31 @@ endif::[]
 //* :hammer: update lexical to v0.14.5
 //====
 
+.v3.26.0 (2024-06-21) UNSTABLE _(click for details)_
+[%collapsible]
+====
+* :tada: add `coverFallback` hack to check for `1.jpg` https://github.com/Tizra/cubchicken/issues/764[#cubchicken/764]
+* :hammer: partial internal migration from styled-components to linaria
+* :hammer: update linaria, vite, etc.
+====
+
+== v3.25.5 (2024-06-05)
+
+=== :tada: Features
+
+* disable infinite scroll on browse for bots https://github.com/Tizra/cubchicken/issues/754[#cubchicken/754]
+
+=== :wrench: Fixes
+
+* fix stray dollar sign in Header block https://github.com/Tizra/evergreen/issues/444[#evergreen/444]
+
+=== :construction: Unstable development leading to this release
+.v3.25.5 (2024-06-05) UNSTABLE _(click for details)_
+[%collapsible]
+====
+* :wrench: fix stray dollar sign in Header block https://github.com/Tizra/evergreen/issues/444[#evergreen/444]
+====
+
 .v3.25.4 (2024-05-31) UNSTABLE _(click for details)_
 [%collapsible]
 ====
