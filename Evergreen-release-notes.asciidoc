@@ -18,6 +18,69 @@ endif::[]
 //* :hammer: update lexical to v0.14.5
 //====
 
+.v3.26.7 (2024-09-13) UNSTABLE _(click for details)_
+[%collapsible]
+====
+* :wrench: if bookshelf is configured to show collections, then don't display
+  any indirectly-licensed content, so that we aren't showing both collections
+  and their contents. This is especially for sites with a lot of free member
+  content, where the bookshelf becomes effectively unusable. https://github.com/Tizra/evergreen/issues/454[#evergreen/454]
+====
+
+== v3.26.6 (2024-09-13)
+
+=== :tada: Features
+
+* add `coverFallback` hack to check for `1.jpg` https://github.com/Tizra/cubchicken/issues/764[#cubchicken/764]
+* link Add To Bag to remote cart via AddToCartLinkProp https://github.com/Tizra/evergreen/issues/447[#evergreen/447]
+* display session errors, such as SSO failure https://github.com/Tizra/evergreen/issues/445[#evergreen/445]
+
+=== :wrench: Fixes
+
+* fix search within when URL doesn't have trailing slash https://github.com/Tizra/evergreen/issues/457[#evergreen/457]
+* prevent oEmbed fetch from canceling itself https://github.com/Tizra/evergreen/issues/451[#evergreen/451]
+* allow collection home browse to be limited in config https://github.com/Tizra/evergreen/issues/449[#evergreen/449]
+
+== :construction: Unstable development leading to this release
+.v3.26.6 (2024-09-05) UNSTABLE _(click for details)_
+[%collapsible]
+====
+* :wrench: fix search within when URL doesn't have trailing slash https://github.com/Tizra/evergreen/issues/457[#evergreen/457]
+* :wrench: bust API cache on session error https://github.com/Tizra/evergreen/issues/445[#evergreen/445]
+====
+
+.v3.26.5 (2024-07-25) UNSTABLE _(click for details)_
+[%collapsible]
+====
+* :tada: display session errors, such as SSO failure https://github.com/Tizra/evergreen/issues/445[#evergreen/445]
+====
+
+.v3.26.4 (2024-07-12) UNSTABLE _(click for details)_
+[%collapsible]
+====
+* :tada: AddToCartLinkProp for linking Add To Bag to remote cart https://github.com/Tizra/evergreen/issues/447[#evergreen/447]
+* :tada: use cart/size API for nav icon
+====
+
+.v3.26.3 (2024-07-10) UNSTABLE _(click for details)_
+[%collapsible]
+====
+* :eyes: prevent accordion title from centering when wrapped https://github.com/Tizra/evergreen/issues/451[#evergreen/451]
+====
+
+.v3.26.2 (2024-07-10) UNSTABLE _(click for details)_
+[%collapsible]
+====
+* :wrench: prevent oEmbed fetch from canceling itself https://github.com/Tizra/evergreen/issues/451[#evergreen/451]
+====
+
+.v3.26.1 (2024-07-02) UNSTABLE _(click for details)_
+[%collapsible]
+====
+* :wrench: allow collection home browse to be limited in config https://github.com/Tizra/evergreen/issues/449[#evergreen/449]
+* :eyes: when rendering customer content, add space between `<button>` and paragraph
+====
+
 .v3.26.0 (2024-06-21) UNSTABLE _(click for details)_
 [%collapsible]
 ====
