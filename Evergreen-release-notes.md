@@ -1,0 +1,1 @@
+The release notes have moved to https://support.tizra.com/evergreen-release-notes/
