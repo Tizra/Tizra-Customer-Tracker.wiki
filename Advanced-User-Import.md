@@ -99,6 +99,7 @@ These are the license processing codes:
 + `license.end` This will set the end date for a given license from the value of the field.
 + `license.controlled` This will set the product controlled by the license. The value of the field must be the *TizraId* of an object that the license is to apply to. It can be any type of Tizra object: Collection, Book, Excerpt, Static Page, whatever.
 + `license.concurrency` will set the number of concurrent sessions allowed by the license.
++ `license.match=(field name)` will create a license linking to a MetaObject based on the MetaTag/field value of the MetaObject matching the column value.
 
 ### Advanced processing codes
 
