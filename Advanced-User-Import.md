@@ -29,7 +29,7 @@ This line, and the following header lines specify the fields to be interpreted o
 
 The values on this line are the names of the properties for the Tizra accounts. You should not put spaces in the property names (although it is allowed), as that will make some kinds of processing codes impossible to specify, as space is the main delimiter in the processing codes.
 
-The field name EmailAddress is special for user accounts, and will define the user account name. It is not checked syntactically, so it does not need to be an email address, but if it is not, system-generated mail will not work for that account. _Note_: The value will be converted to lower case on import, which is important for checking whether the import worked properly.
+The field name UserName is special for user accounts, and will define the user account name. It is not checked syntactically, so it does not need to be an email address, but if it is not, system-generated mail will not work for that account. _Note_: The value will be converted to lower case on import, which is important for checking whether the import worked properly.
 
 ### Line 3: Property types
 These are the same as Tizra property types (there are actually a few additional ones that we don't currently show in the user interface. The types are:
