@@ -15,7 +15,7 @@ Request:
 ```
 {
 	"operation": "staging",
-	"update-published-date": true,
+	"update-publishing-date": true,
 	"allow-async": true
 }
 ```
@@ -44,7 +44,7 @@ Request:
 	},
 	{
 		"operation": "staging",
-		"update-published-date": true,
+		"update-publishing-date": true,
 	}
 ]
 ```
@@ -74,7 +74,7 @@ Request:
 	},
 	{
 		"operation": "staging",
-		"update-published-date": true,
+		"update-publishing-date": true,
 		"metadata-only": true,
 		"tizra-id": "51ni5l"
 	}
@@ -91,7 +91,7 @@ Request URL:
 ```
 {
 	operation: "staging",
-	update-published-date: false,
+	update-publishing-date: false,
 	allow-async: true,
 	tizra-id: "51ni5l"
 }
